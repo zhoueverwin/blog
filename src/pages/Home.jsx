@@ -221,11 +221,11 @@ export default function Home() {
                     <div className="bg-white rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-gray-100">
                       <div className="flex flex-col lg:flex-row lg:items-center lg:space-x-8">
                         {post.cover_image && (
-                          <div className="w-full lg:w-48 h-32 bg-gray-200 rounded-xl overflow-hidden mb-6 lg:mb-0 flex-shrink-0">
+                          <div className="w-full aspect-[3/2] lg:w-48 lg:aspect-auto lg:h-32 bg-gray-200 rounded-xl overflow-hidden mb-6 lg:mb-0 flex-shrink-0">
                             <img
                               src={post.cover_image}
                               alt={post.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                             />
                           </div>
                         )}

@@ -50,7 +50,8 @@ export default function Layout({ children, currentPageName }) {
   const adminPages = [
     { name: "Dashboard", path: "/Dashboard" },
     { name: "PostEditor", path: "/PostEditor" },
-    { name: "Messages", path: "/Messages" }
+    { name: "Messages", path: "/Messages" },
+    { name: "ProfileEditor", path: "/ProfileEditor" }
   ];
 
   const isActivePage = (path) => {

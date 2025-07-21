@@ -6,7 +6,7 @@ import { Post } from "@/api/entities";
 import { User } from "@/api/entities";
 import { ContactSubmission } from "@/api/entities";
 import { motion } from "framer-motion";
-import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Edit3, Mail } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Edit3, Mail, User as UserIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -97,12 +97,20 @@ export default function Dashboard() {
             <h1 className="font-heading font-bold text-4xl mb-2">Dashboard</h1>
             <p className="font-body text-gray-600">Manage your content and view site statistics.</p>
           </div>
-          <Link to={createPageUrl("PostEditor")}>
-            <Button className="bg-black hover:bg-gray-800 text-white font-body mt-4 md:mt-0">
-              <Plus className="w-4 h-4 mr-2" />
-              Create New Post
-            </Button>
-          </Link>
+          <div className="flex items-center space-x-4 mt-4 md:mt-0">
+             <Link to={createPageUrl("ProfileEditor")}>
+                <Button variant="outline" className="font-body">
+                  <UserIcon className="w-4 h-4 mr-2" />
+                  Edit Profile
+                </Button>
+              </Link>
+            <Link to={createPageUrl("PostEditor")}>
+              <Button className="bg-black hover:bg-gray-800 text-white font-body">
+                <Plus className="w-4 h-4 mr-2" />
+                Create New Post
+              </Button>
+            </Link>
+          </div>
         </motion.div>
 
         {/* Stats Cards */}
@@ -141,7 +149,7 @@ export default function Dashboard() {
 
         {/* Posts Table */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
-          <h2 className="font-heading font-bold text-2xl mb-6">Recent Content</h2>
+          <h2 className="font-heading font-bold text-2xl mb-6">All Content</h2>
           <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
             <Table>
               <TableHeader>
@@ -164,7 +172,7 @@ export default function Dashboard() {
                       <TableCell><div className="h-8 bg-gray-200 rounded w-full"></div></TableCell>
                     </TableRow>
                   ))
-                ) : posts.slice(0, 5).map(post => (
+                ) : posts.map(post => (
                   <TableRow key={post.id} className="font-body">
                     <TableCell className="font-medium max-w-xs truncate">{post.title}</TableCell>
                     <TableCell className="capitalize">{post.type}</TableCell>

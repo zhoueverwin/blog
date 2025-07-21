@@ -4,56 +4,191 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Post } from "@/api/entities";
 import { motion } from "framer-motion";
-import { Headphones, ArrowRight, Search, ExternalLink } from "lucide-react";
+import { Headphones, ArrowRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+
+// --- Helper Functions for Safety ---
+
+const stripHtml = (html) => {
+  if (!html || typeof html !== 'string') return '';
+  return html.replace(/<[^>]*>?/gm, '');
+};
+
+const formatDate = (dateString) => {
+  if (!dateString) return "";
+  try {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  } catch {
+    return "";
+  }
+};
+
+// --- Improved Podcast Card Component ---
+
+const PodcastCard = ({ podcast }) => {
+  // Defensively check if podcast object is valid
+  if (!podcast || !podcast.id) {
+    return null; // Don't render anything if the data is malformed
+  }
+
+  // Loosened the check to show any non-empty embed code
+  const hasEmbed = podcast.podcast_embed && 
+                   typeof podcast.podcast_embed === 'string' && 
+                   podcast.podcast_embed.trim() !== '';
+
+  return (
+    <motion.div 
+      key={podcast.id} 
+      className="group"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+    >
+      <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-500">
+        {/* Image Section - Fixed 16:9 Aspect Ratio */}
+        {podcast.cover_image && (
+          <div className="w-full aspect-video bg-gray-200 overflow-hidden">
+            <img
+              src={podcast.cover_image}
+              alt={podcast.title || "Podcast cover"}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+        )}
+
+        {/* Content Section */}
+        <div className="p-4 sm:p-6 lg:p-8">
+          <div className="flex items-center space-x-3 mb-4">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-700">
+              <Headphones className="w-4 h-4 mr-2" />
+              Podcast
+            </span>
+            <time className="text-sm text-gray-500 font-body">
+              {formatDate(podcast.created_date)}
+            </time>
+          </div>
+
+          <h3 className="font-heading font-bold text-xl sm:text-2xl lg:text-3xl mb-4 group-hover:text-gray-700 transition-colors">
+            {podcast.title || "Untitled Podcast"}
+          </h3>
+
+          {podcast.excerpt && (
+            <div className="text-gray-600 leading-relaxed mb-6 text-base sm:text-lg">
+              {stripHtml(podcast.excerpt)}
+            </div>
+          )}
+
+          {/* Podcast Player Section - Mobile Responsive */}
+          {hasEmbed && (
+            <div className="mb-8 bg-gray-50 rounded-xl p-2 sm:p-4 overflow-hidden">
+              <div 
+                className="w-full overflow-hidden"
+                style={{
+                  maxWidth: '100%',
+                  height: 'auto'
+                }}
+              >
+                <div
+                  className="w-full [&>iframe]:w-full [&>iframe]:max-w-full [&>iframe]:h-auto [&>iframe]:min-h-[200px] sm:[&>iframe]:min-h-[300px] [&>iframe]:rounded-lg"
+                  dangerouslySetInnerHTML={{ __html: podcast.podcast_embed }}
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Tags Section */}
+          {podcast.tags && Array.isArray(podcast.tags) && podcast.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-6">
+              {podcast.tags.map((tag, tagIndex) => (
+                <span
+                  key={tagIndex}
+                  className="text-sm px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-body hover:bg-gray-200 transition-colors"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Action Button */}
+          <div className="pt-4 border-t border-gray-100">
+            <Link to={createPageUrl(`Post?id=${podcast.id}`)}>
+              <div className="flex items-center justify-center w-full bg-black text-white py-3 sm:py-4 px-4 sm:px-6 rounded-xl font-body font-semibold hover:bg-gray-800 transition-all duration-300 group-hover:translate-y-1 text-sm sm:text-base">
+                Read Full Show Notes
+                <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 ml-2" />
+              </div>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+
+// --- Main Page Component ---
 
 export default function Podcasts() {
   const [podcasts, setPodcasts] = useState([]);
   const [filteredPodcasts, setFilteredPodcasts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     loadPodcasts();
   }, []);
 
   useEffect(() => {
-    filterPodcasts();
+    let filtered = podcasts;
+    if (searchTerm) {
+      const searchLower = searchTerm.toLowerCase();
+      filtered = podcasts.filter(p => 
+        (p.title && p.title.toLowerCase().includes(searchLower)) ||
+        (p.excerpt && stripHtml(p.excerpt).toLowerCase().includes(searchLower))
+      );
+    }
+    setFilteredPodcasts(filtered);
   }, [podcasts, searchTerm]);
 
   const loadPodcasts = async () => {
+    setIsLoading(true);
+    setError(null);
     try {
-      const allPodcasts = await Post.filter({
+      const podcastPosts = await Post.filter({
         status: "published",
         type: "podcast"
       }, "-created_date");
-      setPodcasts(allPodcasts);
-    } catch (error) {
-      console.error("Error loading podcasts:", error);
+      setPodcasts(podcastPosts || []);
+    } catch (err) {
+      console.error("Error loading podcasts:", err);
+      setError("Failed to load podcasts. Please try again later.");
+      setPodcasts([]);
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
-  const filterPodcasts = () => {
-    if (!searchTerm) {
-      setFilteredPodcasts(podcasts);
-      return;
-    }
-
-    const filtered = podcasts.filter(podcast =>
-      podcast.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      podcast.excerpt?.toLowerCase().includes(searchTerm.toLowerCase())
+  if (error) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center text-center px-4">
+        <div>
+            <h1 className="text-2xl font-bold mb-4">An Error Occurred</h1>
+            <p className="text-gray-600 mb-4">{error}</p>
+            <button 
+                onClick={() => window.location.reload()} 
+                className="bg-black text-white px-4 py-2 rounded"
+            >
+                Retry
+            </button>
+        </div>
+      </div>
     );
-    setFilteredPodcasts(filtered);
-  };
-
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
+  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -69,10 +204,10 @@ export default function Podcasts() {
             <div className="w-16 h-16 bg-black rounded-2xl mx-auto mb-6 flex items-center justify-center">
               <Headphones className="w-8 h-8 text-white" />
             </div>
-            <h1 className="font-heading font-bold text-5xl lg:text-6xl mb-6">
+            <h1 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-6">
               Podcast Recommendations
             </h1>
-            <p className="font-body text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
+            <p className="font-body text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
               Curated episodes and conversations that have sparked new ideas,
               challenged perspectives, and provided valuable insights worth sharing.
             </p>
@@ -98,11 +233,11 @@ export default function Podcasts() {
 
       {/* Podcasts List */}
       <section className="py-16">
-        <div className="max-w-4xl mx-auto px-8">
+        <div className="max-w-5xl mx-auto px-8">
           {isLoading ? (
-            <div className="space-y-8">
-              {Array(5).fill(0).map((_, i) => (
-                <div key={i} className="bg-gray-100 rounded-2xl h-48 animate-pulse"></div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="bg-gray-100 rounded-2xl h-96 animate-pulse"></div>
               ))}
             </div>
           ) : filteredPodcasts.length === 0 ? (
@@ -122,86 +257,9 @@ export default function Podcasts() {
               </motion.div>
             </div>
           ) : (
-            <div className="space-y-8">
-              {filteredPodcasts.map((podcast, index) => (
-                <motion.article
-                  key={podcast.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="group"
-                >
-                  <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-500">
-                    <div className="flex flex-col lg:flex-row">
-                      {podcast.cover_image && (
-                        <div className="w-full lg:w-64 h-48 lg:h-auto bg-gray-200 overflow-hidden flex-shrink-0">
-                          <img
-                            src={podcast.cover_image}
-                            alt={podcast.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        </div>
-                      )}
-
-                      <div className="flex-1 p-8">
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="flex-1">
-                            <div className="flex items-center space-x-3 mb-3">
-                              <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-700">
-                                <Headphones className="w-4 h-4 mr-2" />
-                                Podcast
-                              </span>
-                              <time className="text-sm text-gray-500 font-body">
-                                {formatDate(podcast.created_date)}
-                              </time>
-                            </div>
-
-                            <h3 className="font-heading font-bold text-2xl mb-3 group-hover:text-gray-700 transition-colors">
-                              {podcast.title}
-                            </h3>
-
-                            {podcast.excerpt && (
-                              <div className="prose prose-sm max-w-none text-gray-600 leading-relaxed mb-6" dangerouslySetInnerHTML={{ __html: podcast.excerpt }} />
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Podcast Embed */}
-                        {podcast.podcast_embed && (
-                          <div className="mb-6">
-                            <div
-                              className="w-full"
-                              dangerouslySetInnerHTML={{ __html: podcast.podcast_embed }}
-                            />
-                          </div>
-                        )}
-
-                        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-                          <Link to={createPageUrl(`Post?id=${podcast.id}`)}>
-                            <div className="flex items-center text-black font-body font-semibold hover:translate-x-1 transition-transform">
-                              Read Full Notes
-                              <ArrowRight className="w-4 h-4 ml-2" />
-                            </div>
-                          </Link>
-
-                          {podcast.tags && podcast.tags.length > 0 && (
-                            <div className="flex flex-wrap gap-2">
-                              {podcast.tags.slice(0, 3).map(tag => (
-                                <span
-                                  key={tag}
-                                  className="text-xs px-3 py-1 bg-gray-100 text-gray-600 rounded-full font-body"
-                                >
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.article>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+              {filteredPodcasts.map((podcast) => (
+                <PodcastCard key={podcast.id} podcast={podcast} />
               ))}
             </div>
           )}

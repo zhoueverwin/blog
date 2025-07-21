@@ -1,12 +1,47 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Calendar, Heart } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { AuthorProfile } from "@/api/entities";
 import ContactForm from "../components/about/ContactForm";
 
 export default function About() {
   const [dialogOpen, setDialogOpen] = React.useState(false);
+  const [profile, setProfile] = React.useState(null);
+  const [isLoading, setIsLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    loadProfile();
+  }, []);
+
+  const loadProfile = async () => {
+    try {
+      const profiles = await AuthorProfile.list();
+      if (profiles.length > 0) {
+        setProfile(profiles[0]);
+      }
+    } catch (e) {
+      console.error("Could not load author profile", e);
+    }
+    setIsLoading(false);
+  };
+  
+  const defaultProfile = {
+      author_name: "Author Name",
+      profile_image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face",
+      about_intro: "Writer, thinker, and perpetual learner...",
+      about_story: "<p>Welcome to my corner of the internet...</p>",
+      location: "City, Country",
+      tagline: "Sharing Value",
+      hobby: "A fun hobby",
+      email: "your@email.com"
+  }
+
+  const displayProfile = profile || defaultProfile;
+
+  if (isLoading) {
+      return <div className="min-h-screen flex items-center justify-center">Loading...</div>
+  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -19,19 +54,18 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <div className="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-8 overflow-hidden">
+            <div className="relative w-32 h-32 bg-gray-200 rounded-full mx-auto mb-8 overflow-hidden group">
               <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face"
+                src={displayProfile.profile_image}
                 alt="Profile"
                 className="w-full h-full object-cover"
               />
             </div>
             <h1 className="font-heading font-bold text-5xl lg:text-6xl mb-6">
-              Hello, I'm Alex
+              Hello, I'm {displayProfile.author_name}
             </h1>
             <p className="font-body text-xl lg:text-2xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
-              Writer, thinker, and perpetual learner sharing insights on technology, 
-              literature, and the intersection of ideas that shape our world.
+              {displayProfile.about_intro}
             </p>
           </motion.div>
         </div>
@@ -50,34 +84,7 @@ export default function About() {
                 className="prose prose-lg max-w-none"
               >
                 <h2 className="font-heading font-bold text-3xl mb-6">My Story</h2>
-                <div className="font-body text-gray-700 leading-relaxed space-y-6">
-                  <p>
-                    Welcome to my corner of the internet. I'm a passionate writer and technologist 
-                    who believes in the power of ideas to transform how we think and work. My journey 
-                    started with a curiosity about how things work and evolved into a deep appreciation 
-                    for the stories that connect us all.
-                  </p>
-                  
-                  <p>
-                    Through this blog, I share my thoughts on emerging technologies, review books 
-                    that have influenced my thinking, and explore ideas through conversations and 
-                    podcasts. My goal is to create a space where complexity meets clarity, where 
-                    difficult concepts become accessible, and where learning never stops.
-                  </p>
-                  
-                  <p>
-                    When I'm not writing, you'll find me exploring new cities, experimenting with 
-                    new technologies, or diving deep into a good book. I believe that the best 
-                    insights come from the intersection of different disciplines, and I try to 
-                    bring that interdisciplinary approach to everything I write.
-                  </p>
-                  
-                  <p>
-                    I'm always interested in connecting with fellow thinkers, creators, and anyone 
-                    who shares a passion for learning. Feel free to reach out if you'd like to 
-                    discuss ideas, collaborate on projects, or simply say hello.
-                  </p>
-                </div>
+                <div className="font-body text-gray-700 leading-relaxed space-y-6 ql-editor" dangerouslySetInnerHTML={{ __html: displayProfile.about_story }} />
               </motion.div>
 
               <motion.div
@@ -128,19 +135,19 @@ export default function About() {
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3">
                     <MapPin className="w-5 h-5 text-gray-400" />
-                    <span className="font-body text-gray-700">San Francisco, CA</span>
+                    <span className="font-body text-gray-700">{displayProfile.location}</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <Calendar className="w-5 h-5 text-gray-400" />
-                    <span className="font-body text-gray-700">Writing since 2018</span>
+                    <span className="font-body text-gray-700">{displayProfile.tagline}</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <Heart className="w-5 h-5 text-gray-400" />
-                    <span className="font-body text-gray-700">Coffee enthusiast</span>
+                    <span className="font-body text-gray-700">{displayProfile.hobby}</span>
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <Mail className="w-5 h-5 text-gray-400" />
-                    <span className="font-body text-gray-700">alex@example.com</span>
+                  <div className="flex items-start space-x-3">
+                    <Mail className="w-5 h-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                    <span className="font-body text-gray-700 break-all">{displayProfile.email}</span>
                   </div>
                 </div>
               </motion.div>
@@ -169,22 +176,6 @@ export default function About() {
                     <ContactForm setDialogOpen={setDialogOpen} />
                   </DialogContent>
                 </Dialog>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="bg-gray-50 rounded-2xl p-8"
-              >
-                <h3 className="font-heading font-bold text-xl mb-4">Currently</h3>
-                <div className="space-y-3 font-body text-gray-700">
-                  <p><strong>Reading:</strong> "The Innovator's Dilemma"</p>
-                  <p><strong>Learning:</strong> Machine Learning fundamentals</p>
-                  <p><strong>Exploring:</strong> Sustainable technology</p>
-                  <p><strong>Listening:</strong> "The Tim Ferriss Show"</p>
-                </div>
               </motion.div>
             </div>
           </div>

@@ -20,6 +20,8 @@ import Messages from "./Messages";
 
 import BookReviews from "./BookReviews";
 
+import ProfileEditor from "./ProfileEditor";
+
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 
 const PAGES = {
@@ -43,6 +45,8 @@ const PAGES = {
     Messages: Messages,
     
     BookReviews: BookReviews,
+    
+    ProfileEditor: ProfileEditor,
     
 }
 
@@ -90,6 +94,8 @@ function PagesContent() {
                 <Route path="/Messages" element={<Messages />} />
                 
                 <Route path="/BookReviews" element={<BookReviews />} />
+                
+                <Route path="/ProfileEditor" element={<ProfileEditor />} />
                 
             </Routes>
         </Layout>

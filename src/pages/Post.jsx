@@ -40,6 +40,9 @@ export default function Post() {
 
   useEffect(() => {
     if (post) {
+      // Scroll to the top of the page when a new post is loaded
+      window.scrollTo(0, 0);
+
       // Set the document title
       document.title = post.meta_title || post.title;
 
@@ -244,7 +247,20 @@ export default function Post() {
           )}
 
           {post.type === 'podcast' && post.podcast_embed && (
-            <div className="mb-12" dangerouslySetInnerHTML={{ __html: post.podcast_embed }} />
+            <div className="mb-12 bg-gray-50 rounded-2xl p-2 sm:p-4 overflow-hidden">
+              <div 
+                className="w-full overflow-hidden"
+                style={{
+                  maxWidth: '100%',
+                  height: 'auto'
+                }}
+              >
+                <div
+                  className="w-full [&>iframe]:w-full [&>iframe]:max-w-full [&>iframe]:h-auto [&>iframe]:min-h-[200px] sm:[&>iframe]:min-h-[300px] lg:[&>iframe]:min-h-[352px] [&>iframe]:rounded-xl"
+                  dangerouslySetInnerHTML={{ __html: post.podcast_embed }}
+                />
+              </div>
+            </div>
           )}
 
           <div className="mb-12">

@@ -1,0 +1,198 @@
+import React, { useState, useEffect } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import { useForm, Controller } from "react-hook-form";
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
+
+import { AuthorProfile } from "@/api/entities";
+import { User } from "@/api/entities";
+import { UploadFile } from "@/api/integrations";
+
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Save, Loader2, ArrowLeft, Image as ImageIcon, X } from "lucide-react";
+import { createPageUrl } from "@/utils";
+
+export default function ProfileEditor() {
+  const navigate = useNavigate();
+  const [profile, setProfile] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [profileImagePreview, setProfileImagePreview] = useState(null);
+
+  const { register, handleSubmit, control, setValue, reset, formState: { errors } } = useForm();
+
+  useEffect(() => {
+    const checkAuthAndLoad = async () => {
+      try {
+        await User.me();
+        loadProfile();
+      } catch (error) {
+        navigate(createPageUrl("Home"));
+      }
+    };
+    checkAuthAndLoad();
+  }, [navigate]);
+
+  const loadProfile = async () => {
+    try {
+      const profiles = await AuthorProfile.list();
+      if (profiles.length > 0) {
+        const existingProfile = profiles[0];
+        setProfile(existingProfile);
+        reset(existingProfile);
+        if (existingProfile.profile_image) {
+          setProfileImagePreview(existingProfile.profile_image);
+        }
+      }
+    } catch (error) {
+      console.error("Failed to load profile", error);
+    }
+  };
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setProfileImagePreview(URL.createObjectURL(file));
+      try {
+        const { file_url } = await UploadFile({ file });
+        setValue("profile_image", file_url, { shouldValidate: true });
+      } catch (error) {
+        console.error("Error uploading image:", error);
+      }
+    }
+  };
+  
+  const removeImage = () => {
+    setProfileImagePreview(null);
+    setValue("profile_image", "", { shouldValidate: true });
+  }
+
+  const onSubmit = async (data) => {
+    setIsSubmitting(true);
+    try {
+      if (profile) { // If profile exists, update it
+        await AuthorProfile.update(profile.id, data);
+      } else { // Otherwise, create a new one
+        await AuthorProfile.create(data);
+      }
+      navigate(createPageUrl("Dashboard"));
+    } catch (error) {
+      console.error("Failed to save profile:", error);
+    }
+    setIsSubmitting(false);
+  };
+  
+  const quillModules = {
+    toolbar: [
+      [{ 'header': [2, 3, false] }],
+      ['bold', 'italic', 'underline', 'strike'],
+      [{'list': 'ordered'}, {'list': 'bullet'}],
+      ['link'],
+      ['clean']
+    ],
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-12">
+      <div className="max-w-4xl mx-auto px-8">
+        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
+          <div className="mb-8">
+            <Link to={createPageUrl("Dashboard")} className="group flex items-center text-gray-500 hover:text-black transition-colors font-body">
+              <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
+              Back to Dashboard
+            </Link>
+          </div>
+          
+          <h1 className="font-heading font-bold text-4xl mb-8">Edit Public Profile</h1>
+
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+            <Card>
+              <CardHeader><CardTitle className="font-heading">Author Details</CardTitle></CardHeader>
+              <CardContent className="space-y-6">
+                <div>
+                  <Label htmlFor="author_name" className="font-heading">Display Name</Label>
+                  <Input id="author_name" {...register("author_name", { required: true })} className="mt-2" />
+                </div>
+                 <div>
+                  <Label htmlFor="profile_image" className="font-heading">Profile Image</Label>
+                  <div className="mt-2 flex items-center space-x-6">
+                    {profileImagePreview ? (
+                      <div className="relative">
+                        <img src={profileImagePreview} alt="Preview" className="w-32 h-32 object-cover rounded-full" />
+                         <Button type="button" variant="destructive" size="sm" className="absolute top-0 right-0 rounded-full h-7 w-7 p-0" onClick={removeImage}>
+                            <X className="h-4 w-4" />
+                          </Button>
+                      </div>
+                    ) : (
+                       <div className="w-32 h-32 rounded-full border-2 border-dashed bg-gray-100 flex items-center justify-center">
+                         <ImageIcon className="w-8 h-8 text-gray-400" />
+                       </div>
+                    )}
+                    <Input id="cover_image_upload" type="file" onChange={handleImageUpload} accept="image/*" className="hidden"/>
+                    <Button type="button" variant="outline" onClick={() => document.getElementById('cover_image_upload').click()}>
+                      Upload Image
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader><CardTitle className="font-heading">About Page Content</CardTitle></CardHeader>
+              <CardContent className="space-y-6">
+                 <div>
+                    <Label htmlFor="about_intro">Intro Paragraph</Label>
+                    <Input id="about_intro" {...register("about_intro")} className="mt-2" />
+                  </div>
+                 <div>
+                    <Label htmlFor="about_story">"My Story" Section</Label>
+                    <Controller
+                      name="about_story"
+                      control={control}
+                      render={({ field }) => (
+                        <div className="bg-white mt-2">
+                           <ReactQuill theme="snow" value={field.value} onChange={field.onChange} modules={quillModules} className="h-64 mb-12" />
+                        </div>
+                      )}
+                    />
+                  </div>
+              </CardContent>
+            </Card>
+
+             <Card>
+              <CardHeader><CardTitle className="font-heading">Quick Facts</CardTitle></CardHeader>
+              <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                 <div>
+                    <Label htmlFor="location">Location</Label>
+                    <Input id="location" {...register("location")} className="mt-2" />
+                  </div>
+                  <div>
+                    <Label htmlFor="tagline">Tagline</Label>
+                    <Input id="tagline" {...register("tagline")} className="mt-2" />
+                  </div>
+                  <div>
+                    <Label htmlFor="hobby">Hobby / Interest</Label>
+                    <Input id="hobby" {...register("hobby")} className="mt-2" />
+                  </div>
+                  <div>
+                    <Label htmlFor="email">Public Email</Label>
+                    <Input id="email" {...register("email")} className="mt-2" />
+                  </div>
+              </CardContent>
+            </Card>
+
+            <div className="flex justify-end pt-4">
+              <Button type="submit" disabled={isSubmitting} className="bg-black text-white px-8">
+                {isSubmitting ? <Loader2 className="animate-spin" /> : <Save className="mr-2" />}
+                Save Profile
+              </Button>
+            </div>
+          </form>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
