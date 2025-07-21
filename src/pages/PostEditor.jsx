@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useForm, Controller } from "react-hook-form";
-import ReactQuill from 'react-quill';
+import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
 import { Post } from "@/api/entities";
@@ -21,6 +21,11 @@ import { Save, Loader2, ArrowLeft, Image as ImageIcon, X } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import SEOEditorPanel from '../components/seo/SEOEditorPanel';
 import SEOPreview from '../components/seo/SEOPreview';
+
+// Whitelist the new fonts for Quill
+const Font = Quill.import('formats/font');
+Font.whitelist = [false, 'inter', 'lora', 'noto-sans-jp', 'roboto-mono']; // false is for the default font
+Quill.register(Font, true);
 
 export default function PostEditor() {
   const navigate = useNavigate();
@@ -148,6 +153,7 @@ export default function PostEditor() {
     toolbar: {
       container: [
         [{ 'header': [1, 2, 3, 4, false] }],
+        [{ 'font': [false, 'inter', 'lora', 'noto-sans-jp', 'roboto-mono'] }],
         ['bold', 'italic', 'underline', 'strike', 'blockquote'],
         [{'list': 'ordered'}, {'list': 'bullet'}, {'indent': '-1'}, {'indent': '+1'}],
         ['link', 'image', 'video'],

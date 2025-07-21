@@ -63,7 +63,7 @@ export default function Layout({ children, currentPageName }) {
   return (
     <div className="min-h-screen bg-white">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&family=Inter:wght@400;700&family=Lora:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Roboto+Mono&display=swap');
         
         :root {
           --font-heading: 'Montserrat', sans-serif;
@@ -73,13 +73,54 @@ export default function Layout({ children, currentPageName }) {
         .font-heading { font-family: var(--font-heading); }
         .font-body { font-family: var(--font-body); }
         
+        /* New Font Classes */
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .font-lora { font-family: 'Lora', serif; }
+        .font-noto-sans-jp { font-family: 'Noto Sans JP', sans-serif; }
+        .font-roboto-mono { font-family: 'Roboto Mono', monospace; }
+
         /* Rich text content styling */
         .ql-editor {
           font-family: var(--font-body);
           line-height: 1.8;
           color: #374151;
         }
-        
+
+        /* Add Quill font styles */
+        .ql-editor .ql-font-inter {
+          font-family: 'Inter', sans-serif;
+        }
+        .ql-editor .ql-font-lora {
+          font-family: 'Lora', serif;
+        }
+        .ql-editor .ql-font-noto-sans-jp {
+          font-family: 'Noto Sans JP', sans-serif;
+        }
+        .ql-editor .ql-font-roboto-mono {
+          font-family: 'Roboto Mono', monospace;
+        }
+
+        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="inter"]::before,
+        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="inter"]::before {
+          content: 'Inter';
+          font-family: 'Inter', sans-serif;
+        }
+        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="lora"]::before,
+        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="lora"]::before {
+          content: 'Lora';
+          font-family: 'Lora', serif;
+        }
+        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="noto-sans-jp"]::before,
+        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="noto-sans-jp"]::before {
+          content: 'Noto Sans JP';
+          font-family: 'Noto Sans JP', sans-serif;
+        }
+        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="roboto-mono"]::before,
+        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="roboto-mono"]::before {
+          content: 'Roboto Mono';
+          font-family: 'Roboto Mono', monospace;
+        }
+
         .ql-editor h1 {
           font-family: var(--font-heading);
           font-size: 2.5rem;
