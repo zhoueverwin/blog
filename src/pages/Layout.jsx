@@ -1,0 +1,535 @@
+
+
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { User } from "@/api/entities";
+import { Menu, X as CloseIcon, Edit3, LogOut, User as UserIcon, X, Instagram } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { motion, AnimatePresence } from "framer-motion";
+
+export default function Layout({ children, currentPageName }) {
+  const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    checkAuth();
+  }, []);
+
+  const checkAuth = async () => {
+    try {
+      const currentUser = await User.me();
+      setUser(currentUser);
+    } catch (error) {
+      setUser(null);
+    }
+    setIsLoading(false);
+  };
+
+  const handleLogout = async () => {
+    await User.logout();
+    setUser(null);
+    setMobileMenuOpen(false);
+  };
+
+  const handleLogin = async () => {
+    await User.loginWithRedirect(window.location.href);
+  };
+
+  const publicPages = [
+    { name: "Home", path: "/" },
+    { name: "About", path: "/About" },
+    { name: "Blog", path: "/Blog" },
+    { name: "Book Reviews", path: "/BookReviews" },
+    { name: "Podcasts", path: "/Podcasts" },
+    { name: "Videos", path: "/Videos" }
+  ];
+
+  const adminPages = [
+    { name: "Dashboard", path: "/Dashboard" },
+    { name: "PostEditor", path: "/PostEditor" },
+    { name: "Messages", path: "/Messages" }
+  ];
+
+  const isActivePage = (path) => {
+    if (path === "/" && location.pathname === "/") return true;
+    if (path !== "/" && location.pathname.includes(path.substring(1))) return true;
+    return false;
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap');
+        
+        :root {
+          --font-heading: 'Montserrat', sans-serif;
+          --font-body: 'Open Sans', sans-serif;
+        }
+        
+        .font-heading { font-family: var(--font-heading); }
+        .font-body { font-family: var(--font-body); }
+        
+        /* Rich text content styling */
+        .ql-editor {
+          font-family: var(--font-body);
+          line-height: 1.8;
+          color: #374151;
+        }
+        
+        .ql-editor h1 {
+          font-family: var(--font-heading);
+          font-size: 2.5rem;
+          font-weight: 700;
+          line-height: 1.2;
+          margin: 2rem 0 1.5rem 0;
+          color: #111827;
+        }
+        
+        .ql-editor h2 {
+          font-family: var(--font-heading);
+          font-size: 2rem;
+          font-weight: 600;
+          line-height: 1.3;
+          margin: 1.75rem 0 1.25rem 0;
+          color: #111827;
+        }
+        
+        .ql-editor h3 {
+          font-family: var(--font-heading);
+          font-size: 1.5rem;
+          font-weight: 600;
+          line-height: 1.4;
+          margin: 1.5rem 0 1rem 0;
+          color: #111827;
+        }
+        
+        .ql-editor h4 {
+          font-family: var(--font-heading);
+          font-size: 1.25rem;
+          font-weight: 600;
+          line-height: 1.4;
+          margin: 1.25rem 0 0.75rem 0;
+          color: #111827;
+        }
+        
+        .ql-editor p {
+          margin: 1rem 0;
+          font-size: 1.125rem;
+          line-height: 1.8;
+          color: #374151;
+        }
+        
+        .ql-editor strong {
+          font-weight: 600;
+          color: #111827;
+        }
+        
+        .ql-editor em {
+          font-style: italic;
+        }
+        
+        .ql-editor u {
+          text-decoration: underline;
+        }
+        
+        .ql-editor a {
+          color: #2563eb !important;
+          text-decoration: underline !important;
+          font-weight: 500 !important;
+        }
+        
+        .ql-editor a:hover {
+          color: #1d4ed8 !important;
+          text-decoration: underline !important;
+        }
+        
+        .ql-editor ul, .ql-editor ol {
+          margin: 1.5rem 0;
+          padding-left: 2rem;
+        }
+        
+        .ql-editor ul li, .ql-editor ol li {
+          margin: 0.5rem 0;
+          font-size: 1.125rem;
+          line-height: 1.7;
+        }
+        
+        .ql-editor blockquote {
+          border-left: 4px solid #e5e7eb;
+          padding-left: 1.5rem;
+          margin: 2rem 0;
+          font-style: italic;
+          color: #6b7280;
+          font-size: 1.125rem;
+        }
+        
+        .ql-editor pre {
+          background-color: #f9fafb;
+          border: 1px solid #e5e7eb;
+          border-radius: 0.5rem;
+          padding: 1.5rem;
+          margin: 2rem 0;
+          overflow-x: auto;
+          font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+          font-size: 0.875rem;
+          line-height: 1.6;
+        }
+        
+        .ql-editor code {
+          background-color: #f3f4f6;
+          padding: 0.25rem 0.5rem;
+          border-radius: 0.25rem;
+          font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+          font-size: 0.875rem;
+          color: #374151;
+        }
+        
+        .ql-editor img {
+          max-width: 100%;
+          height: auto;
+          border-radius: 0.5rem;
+          margin: 2rem 0;
+        }
+        
+        /* Navigation Styling */
+        .nav-link {
+          position: relative;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          font-family: var(--font-heading);
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          padding: 0 24px;
+          border-right: 1px solid #e0e0e0;
+        }
+        
+        .nav-link:last-child {
+          border-right: none;
+        }
+        
+        .nav-link::after {
+          content: '';
+          position: absolute;
+          bottom: -2px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 0;
+          height: 2px;
+          background: #333;
+          transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover::after {
+          width: calc(100% - 48px);
+        }
+        
+        .nav-link.active {
+          font-weight: 700;
+          border-bottom: 2px solid #333;
+        }
+        
+        .nav-link.active::after {
+          width: calc(100% - 48px);
+        }
+        
+        /* Mobile Menu Animation */
+        .hamburger-line {
+          width: 24px;
+          height: 2px;
+          background: #000;
+          transition: all 0.3s ease;
+          transform-origin: center;
+        }
+        
+        .hamburger-open .hamburger-line:nth-child(1) {
+          transform: rotate(45deg) translate(6px, 6px);
+        }
+        
+        .hamburger-open .hamburger-line:nth-child(2) {
+          opacity: 0;
+        }
+        
+        .hamburger-open .hamburger-line:nth-child(3) {
+          transform: rotate(-45deg) translate(6px, -6px);
+        }
+        
+        .mobile-menu-overlay {
+          background: rgba(0, 0, 0, 0.9);
+          backdrop-filter: blur(20px);
+        }
+        
+        .content-container {
+          animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+
+      {/* Desktop Navigation */}
+      <nav className="hidden lg:block border-b border-gray-100 bg-white/80 backdrop-blur-xl sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="flex items-center justify-between h-20">
+            <Link to="/" className="font-heading font-bold text-2xl tracking-tight whitespace-nowrap">
+              Personal Blog
+            </Link>
+            
+            <div className="flex items-center">
+              {publicPages.map((page, index) => (
+                <Link
+                  key={page.name}
+                  to={page.path === "/" ? "/" : createPageUrl(page.name.replace(" ", ""))}
+                  className={`nav-link text-sm ${
+                    isActivePage(page.path) ? "active text-black" : "text-gray-600 hover:text-black"
+                  }`}
+                >
+                  {page.name}
+                </Link>
+              ))}
+              
+              {user && (
+                <>
+                  <div className="w-px h-6 bg-gray-200 mx-6" />
+                  {adminPages.map((page) => (
+                    <Link
+                      key={page.name}
+                      to={createPageUrl(page.name)}
+                      className={`nav-link text-sm ${
+                        isActivePage(page.path) ? "active text-black" : "text-gray-600 hover:text-black"
+                      }`}
+                    >
+                      {page.name}
+                    </Link>
+                  ))}
+                </>
+              )}
+            </div>
+            
+            <div className="flex items-center space-x-4">
+              {!isLoading && (
+                user ? (
+                  <div className="flex items-center space-x-3">
+                    <div className="flex items-center space-x-2 text-sm text-gray-600">
+                      <UserIcon className="w-4 h-4" />
+                      <span className="font-body">{user.full_name}</span>
+                    </div>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={handleLogout}
+                      className="font-body text-sm"
+                    >
+                      <LogOut className="w-4 h-4 mr-2" />
+                      Logout
+                    </Button>
+                  </div>
+                ) : (
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={handleLogin}
+                    className="font-body text-sm"
+                  >
+                    <Edit3 className="w-4 h-4 mr-2" />
+                    Admin Login
+                  </Button>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Navigation */}
+      <nav className="lg:hidden border-b border-gray-100 bg-white/80 backdrop-blur-xl sticky top-0 z-50">
+        <div className="px-6">
+          <div className="flex items-center justify-between h-16">
+            <Link to="/" className="font-heading font-bold text-xl tracking-tight whitespace-nowrap">
+              Personal Blog
+            </Link>
+            
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className={`flex flex-col justify-center items-center w-8 h-8 space-y-1 ${mobileMenuOpen ? 'hamburger-open' : ''}`}
+            >
+              <div className="hamburger-line"></div>
+              <div className="hamburger-line"></div>
+              <div className="hamburger-line"></div>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="lg:hidden fixed inset-0 z-40 mobile-menu-overlay"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="flex flex-col items-center justify-center h-full text-white"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="absolute top-6 right-6 text-white"
+              >
+                <CloseIcon className="w-8 h-8" />
+              </button>
+              
+              <div className="text-center space-y-8">
+                {publicPages.map((page, index) => (
+                  <motion.div
+                    key={page.name}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <Link
+                      to={page.path === "/" ? "/" : createPageUrl(page.name.replace(" ", ""))}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block font-heading font-semibold text-2xl tracking-wide uppercase hover:text-gray-300 transition-colors"
+                    >
+                      {page.name}
+                    </Link>
+                  </motion.div>
+                ))}
+                
+                {user && (
+                  <>
+                    <div className="border-t border-gray-600 pt-8 mt-8" />
+                    {adminPages.map((page, index) => (
+                      <motion.div
+                        key={page.name}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: (publicPages.length + index) * 0.1 }}
+                      >
+                        <Link
+                          to={createPageUrl(page.name)}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="block font-heading font-semibold text-2xl tracking-wide uppercase hover:text-gray-300 transition-colors"
+                        >
+                          {page.name}
+                        </Link>
+                      </motion.div>
+                    ))}
+                  </>
+                )}
+                
+                <div className="border-t border-gray-600 pt-8 mt-8">
+                  {!isLoading && (
+                    user ? (
+                      <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6 }}
+                        className="space-y-4"
+                      >
+                        <div className="flex items-center justify-center space-x-3 text-gray-300">
+                          <UserIcon className="w-5 h-5" />
+                          <span className="font-body">{user.full_name}</span>
+                        </div>
+                        <Button 
+                          variant="outline" 
+                          onClick={handleLogout}
+                          className="font-body text-white border-white hover:bg-white hover:text-black"
+                        >
+                          <LogOut className="w-4 h-4 mr-2" />
+                          Logout
+                        </Button>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6 }}
+                      >
+                        <Button 
+                          variant="outline" 
+                          onClick={handleLogin}
+                          className="font-body text-white border-white hover:bg-white hover:text-black"
+                        >
+                          <Edit3 className="w-4 h-4 mr-2" />
+                          Admin Login
+                        </Button>
+                      </motion.div>
+                    )
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Main Content */}
+      <main className="content-container">
+        {children}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-black text-white mt-24">
+        <div className="max-w-7xl mx-auto px-8 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div>
+              <h3 className="font-heading font-bold text-2xl mb-6">Personal Blog</h3>
+              <p className="font-body text-gray-300 leading-relaxed">
+                Sharing thoughts, insights, and discoveries through writing, reviews, and conversations.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-heading font-semibold text-lg mb-6">Quick Links</h4>
+              <div className="space-y-3">
+                {publicPages.map((page) => (
+                  <Link
+                    key={page.name}
+                    to={page.path === "/" ? "/" : createPageUrl(page.name.replace(" ", ""))}
+                    className="block font-body text-gray-300 hover:text-white transition-colors"
+                  >
+                    {page.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="font-heading font-semibold text-lg mb-6">Connect</h4>
+              <div className="space-y-3 font-body text-gray-300">
+                <p>Follow along for updates and new content.</p>
+                <div className="flex space-x-4 mt-4">
+                  <a href="https://x.com/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors cursor-pointer">
+                    <X className="w-5 h-5 text-white" />
+                  </a>
+                  <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors cursor-pointer">
+                    <Instagram className="w-5 h-5 text-white" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 mt-12 pt-8 text-center">
+            <p className="font-body text-gray-400">
+              © 2024 Personal Blog. Crafted with attention to detail.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
