@@ -59,22 +59,21 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative bg-black text-white">
         <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black"></div>
-        <div className="relative max-w-7xl mx-auto px-8 py-32 lg:py-48">
+        <div className="relative max-w-7xl mx-auto px-8 py-16 lg:py-24">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="max-w-4xl"
+            className="max-w-3xl"
           >
-            <h1 className="font-heading font-bold text-5xl lg:text-7xl leading-tight mb-8">
+            <h1 className="font-heading font-bold text-4xl lg:text-5xl leading-tight mb-4">
               Thoughts,{" "}
-              <span className="text-gray-300">Stories</span>
+              <span className="text-gray-400">Stories</span>
               {" "}& Ideas
             </h1>
-            <p className="font-body text-xl lg:text-2xl text-gray-300 leading-relaxed mb-12 max-w-3xl">
+            <p className="font-body text-lg text-gray-300 leading-relaxed mb-8 max-w-2xl">
               Welcome to my personal space where I share insights on technology, 
-              book reviews, podcast recommendations, and the occasional deep dive 
-              into topics that fascinate me.
+              book reviews, podcast recommendations, and more.
             </p>
             <div className="flex flex-col sm:flex-row gap-6">
               <Link to={createPageUrl("Blog")}>
