@@ -4,7 +4,7 @@ import { Post as PostEntity } from "@/api/entities";
 import { User } from "@/api/entities";
 import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
-import { ArrowLeft, Calendar, Clock, Star, BookOpen, Headphones, Play, Edit } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Star, BookOpen, Headphones, Play, Edit, Info } from "lucide-react";
 
 export default function Post() {
   const [post, setPost] = useState(null);
@@ -144,12 +144,74 @@ export default function Post() {
             </div>
             {user && <Link to={createPageUrl(`PostEditor?id=${post.id}`)} className="mt-6 inline-flex items-center text-sm font-body text-gray-600 hover:text-black"><Edit className="w-4 h-4 mr-2" />Edit this post</Link>}
           </header>
-          {post.cover_image && <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mb-12"><img src={post.cover_image} alt={post.title} className="w-full h-auto rounded-2xl object-cover" /></motion.div>}
-          {post.type === 'review' && post.book_rating && <div className="flex justify-center mb-12">{renderStars(post.book_rating)}</div>}
-          {post.type === 'video' && post.youtube_id && <div className="mb-12 aspect-video"><iframe src={`https://www.youtube.com/embed/${post.youtube_id}`} title={post.title} className="w-full h-full rounded-2xl" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div>}
-          {post.type === 'podcast' && post.podcast_embed && <div className="mb-12 bg-gray-50 rounded-2xl p-2 sm:p-4 overflow-hidden"><div className="w-full overflow-hidden" style={{ maxWidth: '100%', height: 'auto' }}><div className="w-full [&>iframe]:w-full [&>iframe]:max-w-full [&>iframe]:h-auto [&>iframe]:min-h-[200px] sm:[&>iframe]:min-h-[300px] lg:[&>iframe]:min-h-[352px] [&>iframe]:rounded-xl" dangerouslySetInnerHTML={{ __html: post.podcast_embed }} /></div></div>}
-          <div className="mb-12"><div className="ql-editor" dangerouslySetInnerHTML={{ __html: post.content }} /></div>
-          {post.tags && post.tags.length > 0 && <div className="mt-16 pt-8 border-t border-gray-100"><h3 className="font-heading font-semibold text-lg mb-4">Tags</h3><div className="flex flex-wrap gap-3">{post.tags.map(tag => <span key={tag} className="bg-gray-100 text-gray-700 px-4 py-2 rounded-full font-body text-sm">{tag}</span>)}</div></div>}
+
+          {post.excerpt && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="my-12"
+            >
+              <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200/50 shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div className="absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b from-gray-300 to-gray-400 rounded-l-xl opacity-80"></div>
+                <Info className="absolute top-5 right-5 w-5 h-5 text-gray-400" />
+                <div 
+                  className="p-6 sm:p-8 pl-10 sm:pl-12 font-lora text-lg text-gray-800 leading-relaxed tracking-wide text-justify hyphens-auto ql-editor"
+                  dangerouslySetInnerHTML={{ __html: post.excerpt }}
+                />
+              </div>
+            </motion.div>
+          )}
+
+          {post.cover_image && (
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mb-12">
+              <img src={post.cover_image} alt={post.title} className="w-full h-auto rounded-2xl object-cover" />
+            </motion.div>
+          )}
+          
+          {post.type === 'review' && post.book_rating && (
+            <div className="flex justify-center mb-12">
+              {renderStars(post.book_rating)}
+            </div>
+          )}
+          
+          {post.type === 'video' && post.youtube_id && (
+            <div className="mb-12 aspect-video">
+              <iframe 
+                src={`https://www.youtube.com/embed/${post.youtube_id}`} 
+                title={post.title} 
+                className="w-full h-full rounded-2xl" 
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowFullScreen 
+              />
+            </div>
+          )}
+          
+          {post.type === 'podcast' && post.podcast_embed && (
+            <div className="mb-12 bg-gray-50 rounded-2xl p-2 sm:p-4 overflow-hidden">
+              <div className="w-full overflow-hidden" style={{ maxWidth: '100%', height: 'auto' }}>
+                <div className="w-full [&>iframe]:w-full [&>iframe]:max-w-full [&>iframe]:h-auto [&>iframe]:min-h-[200px] sm:[&>iframe]:min-h-[300px] lg:[&>iframe]:min-h-[352px] [&>iframe]:rounded-xl" dangerouslySetInnerHTML={{ __html: post.podcast_embed }} />
+              </div>
+            </div>
+          )}
+          
+          <div className="mb-12">
+            <div className="ql-editor" dangerouslySetInnerHTML={{ __html: post.content }} />
+          </div>
+          
+          {post.tags && post.tags.length > 0 && (
+            <div className="mt-16 pt-8 border-t border-gray-100">
+              <h3 className="font-heading font-semibold text-lg mb-4">Tags</h3>
+              <div className="flex flex-wrap gap-3">
+                {post.tags.map(tag => (
+                  <span key={tag} className="bg-gray-100 text-gray-700 px-4 py-2 rounded-full font-body text-sm">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </motion.div>
       </article>
     </div>
