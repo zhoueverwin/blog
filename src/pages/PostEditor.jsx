@@ -27,6 +27,28 @@ const Font = Quill.import('formats/font');
 Font.whitelist = [false, 'inter', 'lora', 'noto-sans-jp', 'roboto-mono']; // false is for the default font
 Quill.register(Font, true);
 
+// Utility functions for slug generation and validation
+const generateSlug = (title) => {
+  if (!title) return '';
+  return title
+    .toString()
+    .normalize('NFD') // normalize to NFD (composed form)
+    .replace(/[\u0300-\u036f]/g, '') // remove diacritics
+    .toLowerCase() // convert to lowercase
+    .trim() // trim leading/trailing whitespace
+    .replace(/\s+/g, '-') // replace spaces with hyphens
+    .replace(/[^\w-]+/g, '') // remove all non-word chars
+    .replace(/--+/g, '-') // replace multiple hyphens with single
+    .replace(/^-+/, '') // trim - from start of text
+    .replace(/-+$/, ''); // trim - from end of text
+};
+
+const validateSlug = (slug) => {
+  // Regex: starts and ends with alphanumeric, allows hyphens in between, no double hyphens
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
+};
+
+
 export default function PostEditor() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -38,6 +60,7 @@ export default function PostEditor() {
   const { register, handleSubmit, control, watch, setValue, reset, formState: { errors } } = useForm({
     defaultValues: {
       title: "",
+      slug: "", // Added slug
       excerpt: "",
       content: "",
       type: "blog",
@@ -58,6 +81,7 @@ export default function PostEditor() {
   });
 
   const watchedTitle = watch('title');
+  const watchedSlug = watch('slug'); // Added watchedSlug
   const watchedMetaTitle = watch('meta_title');
   const watchedMetaDescription = watch('meta_description');
   const watchedOgImage = watch('og_image');
@@ -81,6 +105,25 @@ export default function PostEditor() {
       loadPost(id);
     }
   }, [navigate, location.search]);
+
+  // Auto-generate slug when title changes, only if not in editing mode and slug is empty or matches auto-generated
+  // This prevents overwriting a manually set slug when editing.
+  useEffect(() => {
+    if (watchedTitle && !isEditing) {
+      const autoSlug = generateSlug(watchedTitle);
+      // Only set slug if it hasn't been manually edited or if it's currently matching the auto-generated
+      if (!watchedSlug || watchedSlug === generateSlug(reset.getValues().title)) { // Compare with initial title's slug
+        setValue('slug', autoSlug);
+      }
+    } else if (watchedTitle && isEditing) {
+      // If editing, only auto-update if the slug field is currently empty
+      if (!watchedSlug) {
+        const autoSlug = generateSlug(watchedTitle);
+        setValue('slug', autoSlug);
+      }
+    }
+  }, [watchedTitle, setValue, isEditing, watchedSlug, reset]);
+
 
   const loadPost = async (id) => {
     try {
@@ -122,6 +165,14 @@ export default function PostEditor() {
 
   const onSubmit = async (data) => {
     setIsSubmitting(true);
+    
+    // Validate slug before submission
+    if (!validateSlug(data.slug)) {
+      alert('Invalid slug format. Use lowercase letters, numbers, and hyphens only.');
+      setIsSubmitting(false);
+      return;
+    }
+
     const postData = {
       ...data,
       tags: data.tags ? data.tags.split(',').map(tag => tag.trim()) : [],
@@ -189,6 +240,32 @@ export default function PostEditor() {
                   <Input id="title" {...register("title", { required: "Title is required" })} className="mt-2 font-body" />
                   {errors.title && <p className="text-red-500 text-sm mt-1">{errors.title.message}</p>}
                 </div>
+                
+                <div>
+                  <Label htmlFor="slug" className="font-heading">URL Slug</Label>
+                  <div className="mt-2">
+                    <div className="flex items-center">
+                      <span className="text-gray-500 font-body text-sm mr-2">yoursite.com/</span>
+                      <Input 
+                        id="slug" 
+                        {...register("slug", { 
+                          required: "URL slug is required",
+                          pattern: {
+                            value: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+                            message: "Slug must contain only lowercase letters, numbers, and hyphens"
+                          }
+                        })} 
+                        className="font-body font-mono text-sm"
+                        placeholder="my-amazing-post"
+                      />
+                    </div>
+                    <p className="text-gray-500 text-xs mt-1 font-body">
+                      This will be your post's URL. Use lowercase letters, numbers, and hyphens only.
+                    </p>
+                  </div>
+                  {errors.slug && <p className="text-red-500 text-sm mt-1">{errors.slug.message}</p>}
+                </div>
+
                 <div>
                   <Label htmlFor="excerpt" className="font-heading">Excerpt / Short Summary</Label>
                   <Controller

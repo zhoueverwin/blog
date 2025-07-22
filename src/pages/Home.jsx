@@ -134,7 +134,7 @@ export default function Home() {
                   transition={{ delay: index * 0.1 }}
                   className="group cursor-pointer"
                 >
-                  <Link to={createPageUrl(`Post?id=${post.id}`)}>
+                  <Link to={createPageUrl(post.slug ? `Post?slug=${post.slug}` : `Post?id=${post.id}`)}>
                     <div className="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-500 transform group-hover:-translate-y-2">
                       {post.cover_image && (
                         <div className="aspect-video bg-gray-200 overflow-hidden">
@@ -216,7 +216,7 @@ export default function Home() {
                   transition={{ delay: index * 0.1 }}
                   className="group"
                 >
-                  <Link to={createPageUrl(`Post?id=${post.id}`)}>
+                  <Link to={createPageUrl(post.slug ? `Post?slug=${post.slug}` : `Post?id=${post.id}`)}>
                     <div className="bg-white rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-gray-100">
                       <div className="flex flex-col lg:flex-row lg:items-center lg:space-x-8">
                         {post.cover_image && (

@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
@@ -152,7 +153,7 @@ export default function BookReviews() {
                   transition={{ delay: index * 0.1 }}
                   className="group cursor-pointer"
                 >
-                  <Link to={createPageUrl(`Post?id=${review.id}`)}>
+                  <Link to={createPageUrl(review.slug ? `Post?slug=${review.slug}` : `Post?id=${review.id}`)}>
                     <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-500 transform group-hover:-translate-y-1">
                       {review.cover_image && (
                         <div className="aspect-[3/4] bg-gray-200 overflow-hidden">

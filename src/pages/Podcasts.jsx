@@ -116,7 +116,7 @@ const PodcastCard = ({ podcast }) => {
 
           {/* Action Button */}
           <div className="pt-4 border-t border-gray-100">
-            <Link to={createPageUrl(`Post?id=${podcast.id}`)}>
+            <Link to={createPageUrl(podcast.slug ? `Post?slug=${podcast.slug}` : `Post?id=${podcast.id}`)}>
               <div className="flex items-center justify-center w-full bg-black text-white py-3 sm:py-4 px-4 sm:px-6 rounded-xl font-body font-semibold hover:bg-gray-800 transition-all duration-300 group-hover:translate-y-1 text-sm sm:text-base">
                 Read Full Show Notes
                 <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 ml-2" />

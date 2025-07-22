@@ -171,7 +171,7 @@ export default function Videos() {
                       )}
                       
                       <div className="flex items-center justify-between">
-                        <Link to={createPageUrl(`Post?id=${video.id}`)}>
+                        <Link to={createPageUrl(video.slug ? `Post?slug=${video.slug}` : `Post?id=${video.id}`)}>
                           <div className="flex items-center text-black font-body font-semibold hover:translate-x-1 transition-transform">
                             Read Notes
                             <ArrowRight className="w-4 h-4 ml-2" />
