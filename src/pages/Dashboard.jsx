@@ -3,13 +3,13 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Post } from "@/api/entities";
-import { User } from "@/api/entities";
 import { ContactSubmission } from "@/api/entities";
 import { motion } from "framer-motion";
 import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Edit3, Mail, User as UserIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/hooks/useAuth";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -28,18 +28,21 @@ export default function Dashboard() {
   const [stats, setStats] = useState({ total: 0, published: 0, drafts: 0 });
   const [messageStats, setMessageStats] = useState({ unread: 0 });
   const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
 
   useEffect(() => {
     const checkAuthAndLoad = async () => {
-      try {
-        await User.me();
-        loadData();
-      } catch (error) {
+      if (authLoading) return;
+      
+      if (!user) {
         navigate(createPageUrl("Home"));
+        return;
       }
+      
+      loadData();
     };
     checkAuthAndLoad();
-  }, [navigate]);
+  }, [navigate, user, authLoading]);
 
   const loadData = async () => {
     setIsLoading(true);

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Post as PostEntity } from "@/api/entities";
-import { User } from "@/api/entities";
 import { createPageUrl } from "@/utils";
+import { useAuth } from "@/hooks/useAuth";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Clock, Star, BookOpen, Headphones, Play, Edit, Info } from "lucide-react";
 
@@ -10,20 +10,8 @@ export default function Post() {
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [user, setUser] = useState(null);
   const location = useLocation();
-
-  useEffect(() => {
-    const checkUser = async () => {
-      try {
-        const currentUser = await User.me();
-        setUser(currentUser);
-      } catch (e) {
-        setUser(null);
-      }
-    };
-    checkUser();
-  }, []);
+  const { user } = useAuth();
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);

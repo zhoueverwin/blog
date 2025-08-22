@@ -5,8 +5,8 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
 import { AuthorProfile } from "@/api/entities";
-import { User } from "@/api/entities";
 import { UploadFile } from "@/api/integrations";
+import { useAuth } from "@/hooks/useAuth";
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -21,20 +21,20 @@ export default function ProfileEditor() {
   const [profile, setProfile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [profileImagePreview, setProfileImagePreview] = useState(null);
+  const { user, loading: authLoading } = useAuth();
 
   const { register, handleSubmit, control, setValue, reset, formState: { errors } } = useForm();
 
   useEffect(() => {
-    const checkAuthAndLoad = async () => {
-      try {
-        await User.me();
-        loadProfile();
-      } catch (error) {
-        navigate(createPageUrl("Home"));
-      }
-    };
-    checkAuthAndLoad();
-  }, [navigate]);
+    if (authLoading) return;
+    
+    if (!user) {
+      navigate(createPageUrl("Home"));
+      return;
+    }
+    
+    loadProfile();
+  }, [navigate, user, authLoading]);
 
   const loadProfile = async () => {
     try {

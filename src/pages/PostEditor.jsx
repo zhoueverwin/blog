@@ -6,8 +6,8 @@ import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
 import { Post } from "@/api/entities";
-import { User } from "@/api/entities";
 import { UploadFile } from "@/api/integrations";
+import { useAuth } from "@/hooks/useAuth";
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -56,6 +56,7 @@ export default function PostEditor() {
   const [postId, setPostId] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [coverImagePreview, setCoverImagePreview] = useState(null);
+  const { user, loading: authLoading } = useAuth();
 
   const { register, handleSubmit, control, watch, setValue, reset, formState: { errors } } = useForm({
     defaultValues: {
@@ -88,14 +89,12 @@ export default function PostEditor() {
   const selectedType = watch("type");
 
   useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        await User.me();
-      } catch (error) {
-        navigate(createPageUrl("Home"));
-      }
-    };
-    checkAuth();
+    if (authLoading) return;
+    
+    if (!user) {
+      navigate(createPageUrl("Home"));
+      return;
+    }
 
     const params = new URLSearchParams(location.search);
     const id = params.get("id");
@@ -104,7 +103,7 @@ export default function PostEditor() {
       setPostId(id);
       loadPost(id);
     }
-  }, [navigate, location.search]);
+  }, [navigate, location.search, user, authLoading]);
 
   // Auto-generate slug when title changes, only if not in editing mode and slug is empty or matches auto-generated
   // This prevents overwriting a manually set slug when editing.

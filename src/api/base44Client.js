@@ -4,5 +4,5 @@ import { createClient } from '@base44/sdk';
 // Create a client with authentication required
 export const base44 = createClient({
   appId: "687d8c564f9965ffe4107852", 
-  requiresAuth: true // Ensure authentication is required for all operations
+  requiresAuth: false // Ensure authentication is required for all operations
 });

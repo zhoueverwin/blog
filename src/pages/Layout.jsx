@@ -3,39 +3,20 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { User } from "@/api/entities";
 import { Menu, X as CloseIcon, Edit3, LogOut, User as UserIcon, X, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "@/hooks/useAuth";
+import { GoogleSignInButton } from "@/components/auth/GoogleSignIn";
 
 export default function Layout({ children, currentPageName }) {
-  const [user, setUser] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { user, loading: isLoading, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
-  useEffect(() => {
-    checkAuth();
-  }, []);
-
-  const checkAuth = async () => {
-    try {
-      const currentUser = await User.me();
-      setUser(currentUser);
-    } catch (error) {
-      setUser(null);
-    }
-    setIsLoading(false);
-  };
-
-  const handleLogout = async () => {
-    await User.logout();
-    setUser(null);
+  const handleLogout = () => {
+    logout();
     setMobileMenuOpen(false);
-  };
-
-  const handleLogin = async () => {
-    await User.loginWithRedirect(window.location.href);
   };
 
   const publicPages = [
@@ -371,15 +352,11 @@ export default function Layout({ children, currentPageName }) {
                     </Button>
                   </div>
                 ) : (
-                  <Button 
+                  <GoogleSignInButton 
                     variant="outline" 
                     size="sm" 
-                    onClick={handleLogin}
                     className="font-body text-sm"
-                  >
-                    <Edit3 className="w-4 h-4 mr-2" />
-                    Admin Login
-                  </Button>
+                  />
                 )
               )}
             </div>
@@ -499,14 +476,10 @@ export default function Layout({ children, currentPageName }) {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.6 }}
                       >
-                        <Button 
+                        <GoogleSignInButton 
                           variant="outline" 
-                          onClick={handleLogin}
                           className="font-body text-white border-white hover:bg-white hover:text-black"
-                        >
-                          <Edit3 className="w-4 h-4 mr-2" />
-                          Admin Login
-                        </Button>
+                        />
                       </motion.div>
                     )
                   )}
