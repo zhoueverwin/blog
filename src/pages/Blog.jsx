@@ -200,7 +200,7 @@ export default function Blog() {
                   transition={{ delay: index * 0.1 }}
                   className="group cursor-pointer"
                 >
-                  <Link to={createPageUrl(post.slug ? `Post?slug=${post.slug}` : `Post?id=${post.id}`)}>
+                  <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`}>
                     <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-500 transform group-hover:-translate-y-1">
                       {post.cover_image && (
                         <div className="aspect-video bg-gray-200 overflow-hidden">

@@ -111,7 +111,7 @@ export default function PostEditor() {
     if (watchedTitle && !isEditing) {
       const autoSlug = generateSlug(watchedTitle);
       // Only set slug if it hasn't been manually edited or if it's currently matching the auto-generated
-      if (!watchedSlug || watchedSlug === generateSlug(reset.getValues().title)) { // Compare with initial title's slug
+      if (!watchedSlug) { // Only set if slug is empty
         setValue('slug', autoSlug);
       }
     } else if (watchedTitle && isEditing) {

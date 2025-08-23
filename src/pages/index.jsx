@@ -87,6 +87,7 @@ function PagesContent() {
                 <Route path="/Videos" element={<Videos />} />
                 
                 <Route path="/Post" element={<Post />} />
+                <Route path="/:slug" element={<Post />} />
                 
                 <Route path="/Dashboard" element={<Dashboard />} />
                 

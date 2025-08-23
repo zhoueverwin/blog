@@ -187,7 +187,7 @@ export default function Dashboard() {
                     <TableCell>{formatDate(post.created_date)}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end items-center space-x-2">
-                        <Link to={createPageUrl(post.slug ? `Post?slug=${post.slug}` : `Post?id=${post.id}`)} target="_blank">
+                        <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`} target="_blank">
                           <Button variant="ghost" size="sm" className="p-2 h-8 w-8">
                             <Eye className="w-4 h-4" />
                           </Button>

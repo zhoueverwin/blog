@@ -17,19 +17,28 @@ export default function Post() {
     const params = new URLSearchParams(location.search);
     const postId = params.get("id");
     const postSlug = params.get("slug");
+    
+    // Check if we have a slug in the path (clean URL)
+    const pathSlug = location.pathname.split('/').pop();
+    const isCleanUrl = !location.pathname.startsWith('/Post') && pathSlug && pathSlug !== '';
 
     setIsLoading(true);
     setError(null);
 
-    if (postSlug) {
+    if (isCleanUrl) {
+      loadPostBySlug(pathSlug);
+    } else if (postSlug) {
       loadPostBySlug(postSlug);
     } else if (postId) {
       loadPostById(postId);
+    } else if (location.pathname === '/Post') {
+      // If someone accesses /Post directly without parameters, redirect to blog
+      window.location.href = '/Blog';
     } else {
       setError("No post identifier provided.");
       setIsLoading(false);
     }
-  }, [location.search]);
+  }, [location.search, location.pathname]);
 
   useEffect(() => {
     if (post) {
