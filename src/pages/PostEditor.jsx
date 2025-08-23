@@ -121,7 +121,7 @@ export default function PostEditor() {
         setValue('slug', autoSlug);
       }
     }
-  }, [watchedTitle, setValue, isEditing, watchedSlug, reset]);
+  }, [watchedTitle, setValue, isEditing, watchedSlug]);
 
 
   const loadPost = async (id) => {

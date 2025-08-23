@@ -21,6 +21,7 @@ import Messages from "./Messages";
 import BookReviews from "./BookReviews";
 
 import ProfileEditor from "./ProfileEditor";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 
@@ -89,7 +90,11 @@ function PagesContent() {
                 
                 <Route path="/Dashboard" element={<Dashboard />} />
                 
-                <Route path="/PostEditor" element={<PostEditor />} />
+                <Route path="/PostEditor" element={
+                  <ErrorBoundary>
+                    <PostEditor />
+                  </ErrorBoundary>
+                } />
                 
                 <Route path="/Messages" element={<Messages />} />
                 
