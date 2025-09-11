@@ -46,6 +46,9 @@ CREATE TABLE IF NOT EXISTS author_profiles (
     avatar_url TEXT,
     social_links JSONB,
     email TEXT,
+    location TEXT,
+    tagline TEXT,
+    hobby TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );

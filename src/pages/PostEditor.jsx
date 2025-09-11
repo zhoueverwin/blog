@@ -6,7 +6,7 @@ import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
 import { Post } from "@/api/supabaseEntities";
-// import { UploadFile } from "@/api/integrations"; // Base44 integration - need to replace
+import { uploadFileToSupabase } from "@/api/supabaseClient";
 import { useAuthContext } from "@/context/AuthContext";
 
 import { motion } from "framer-motion";
@@ -149,7 +149,7 @@ export default function PostEditor() {
       reader.readAsDataURL(file);
 
       try {
-        const { file_url } = await UploadFile({ file });
+        const { file_url } = await uploadFileToSupabase(file);
         setValue("cover_image", file_url, { shouldValidate: true });
       } catch (error) {
         console.error("Error uploading cover image:", error);
@@ -175,19 +175,28 @@ export default function PostEditor() {
     const postData = {
       ...data,
       tags: data.tags ? data.tags.split(',').map(tag => tag.trim()) : [],
-      book_rating: data.book_rating ? parseFloat(data.book_rating) : null,
+      book_rating: data.book_rating ? parseInt(data.book_rating) : null,
       reading_time: Math.ceil(data.content.split(' ').length / 200),
     };
 
+    console.log("Submitting post data:", postData);
+    console.log("Is editing:", isEditing);
+    console.log("Post ID:", postId);
+
     try {
       if (isEditing) {
-        await Post.update(postId, postData);
+        console.log("Updating existing post");
+        const result = await Post.update(postId, postData);
+        console.log("Update result:", result);
       } else {
-        await Post.create(postData);
+        console.log("Creating new post");
+        const result = await Post.create(postData);
+        console.log("Create result:", result);
       }
       navigate(createPageUrl("Dashboard"));
     } catch (error) {
       console.error("Failed to save post:", error);
+      alert(`Failed to save post: ${error.message}. Full error: ${JSON.stringify(error)}`);
     }
     setIsSubmitting(false);
   };

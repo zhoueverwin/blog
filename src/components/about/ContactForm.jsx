@@ -22,7 +22,7 @@ export default function ContactForm({ setDialogOpen }) {
         name: data.name,
         email: data.email,
         message: data.message,
-        status: "unread"
+        status: "new"
       });
       setSubmitStatus('success');
     } catch (error) {

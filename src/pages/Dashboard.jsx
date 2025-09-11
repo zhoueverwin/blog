@@ -177,7 +177,7 @@ export default function Dashboard() {
                 ) : posts.map(post => (
                   <TableRow key={post.id} className="font-body">
                     <TableCell className="font-medium max-w-xs truncate">{post.title}</TableCell>
-                    <TableCell className="capitalize">{post.type}</TableCell>
+                    <TableCell className="capitalize">{post.type || 'blog'}</TableCell>
                     <TableCell>
                       <Badge variant={post.status === 'published' ? 'default' : 'secondary'} className={post.status === 'published' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}>
                         {post.status}

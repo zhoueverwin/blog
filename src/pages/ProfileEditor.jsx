@@ -5,7 +5,7 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
 import { AuthorProfile } from "@/api/supabaseEntities";
-// import { UploadFile } from "@/api/integrations"; // Base44 integration - disabled
+import { uploadFileToSupabase } from "@/api/supabaseClient";
 import { useAuthContext } from "@/context/AuthContext";
 
 import { motion } from "framer-motion";
@@ -57,8 +57,8 @@ export default function ProfileEditor() {
     if (file) {
       setProfileImagePreview(URL.createObjectURL(file));
       try {
-        const { file_url } = await UploadFile({ file });
-        setValue("profile_image", file_url, { shouldValidate: true });
+        const { file_url } = await uploadFileToSupabase(file);
+        setValue("avatar_url", file_url, { shouldValidate: true });
       } catch (error) {
         console.error("Error uploading image:", error);
       }
@@ -67,16 +67,23 @@ export default function ProfileEditor() {
   
   const removeImage = () => {
     setProfileImagePreview(null);
-    setValue("profile_image", "", { shouldValidate: true });
+    setValue("avatar_url", "", { shouldValidate: true });
   }
 
   const onSubmit = async (data) => {
     setIsSubmitting(true);
     try {
+      console.log("Submitting profile data:", data);
+      console.log("Current profile state:", profile);
+      
       if (profile) { // If profile exists, update it
-        await AuthorProfile.update(profile.id, data);
+        console.log("Updating existing profile with ID:", profile.id);
+        const result = await AuthorProfile.update(profile.id, data);
+        console.log("Update result:", result);
       } else { // Otherwise, create a new one
-        await AuthorProfile.create(data);
+        console.log("Creating new profile");
+        const result = await AuthorProfile.create(data);
+        console.log("Create result:", result);
       }
       navigate(createPageUrl("Dashboard"));
     } catch (error) {
@@ -113,8 +120,8 @@ export default function ProfileEditor() {
               <CardHeader><CardTitle className="font-heading">Author Details</CardTitle></CardHeader>
               <CardContent className="space-y-6">
                 <div>
-                  <Label htmlFor="author_name" className="font-heading">Display Name</Label>
-                  <Input id="author_name" {...register("author_name", { required: true })} className="mt-2" />
+                  <Label htmlFor="name" className="font-heading">Display Name</Label>
+                  <Input id="name" {...register("name", { required: true })} className="mt-2" />
                 </div>
                  <div>
                   <Label htmlFor="profile_image" className="font-heading">Profile Image</Label>
@@ -144,13 +151,9 @@ export default function ProfileEditor() {
               <CardHeader><CardTitle className="font-heading">About Page Content</CardTitle></CardHeader>
               <CardContent className="space-y-6">
                  <div>
-                    <Label htmlFor="about_intro">Intro Paragraph</Label>
-                    <Input id="about_intro" {...register("about_intro")} className="mt-2" />
-                  </div>
-                 <div>
-                    <Label htmlFor="about_story">"My Story" Section</Label>
+                    <Label htmlFor="bio">Bio Content</Label>
                     <Controller
-                      name="about_story"
+                      name="bio"
                       control={control}
                       render={({ field }) => (
                         <div className="bg-white mt-2">

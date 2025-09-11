@@ -1,4 +1,22 @@
-import { supabase } from './supabaseClient';
+import { supabase, supabaseAdmin } from './supabaseClient';
+
+// Generate MongoDB-style ObjectId (24 character hex string)
+const generateObjectId = () => {
+  // 4-byte timestamp (8 hex chars)
+  const timestamp = Math.floor(Date.now() / 1000).toString(16).padStart(8, '0');
+  
+  // 5-byte random value (10 hex chars)
+  const random = Array.from({length: 10}, () => 
+    Math.floor(Math.random() * 16).toString(16)
+  ).join('');
+  
+  // 3-byte incrementing counter (6 hex chars) - simple random for now
+  const counter = Array.from({length: 6}, () => 
+    Math.floor(Math.random() * 16).toString(16)
+  ).join('');
+  
+  return timestamp + random + counter;
+};
 
 // Post operations
 export const Post = {
@@ -29,9 +47,14 @@ export const Post = {
   },
   
   create: async (postData) => {
-    const { data, error } = await supabase
+    const dataWithId = {
+      ...postData,
+      id: postData.id || generateObjectId()
+    };
+    
+    const { data, error } = await supabaseAdmin
       .from('posts')
-      .insert(postData)
+      .insert(dataWithId)
       .select()
       .single();
     
@@ -40,7 +63,7 @@ export const Post = {
   },
   
   update: async (id, updateData) => {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from('posts')
       .update(updateData)
       .eq('id', id)
@@ -52,7 +75,7 @@ export const Post = {
   },
   
   delete: async (id) => {
-    const { error } = await supabase
+    const { error } = await supabaseAdmin
       .from('posts')
       .delete()
       .eq('id', id);
@@ -78,9 +101,14 @@ export const ContactSubmission = {
   },
   
   create: async (submissionData) => {
-    const { data, error } = await supabase
+    const dataWithId = {
+      ...submissionData,
+      id: submissionData.id || generateObjectId()
+    };
+    
+    const { data, error } = await supabaseAdmin
       .from('contact_submissions')
-      .insert(submissionData)
+      .insert(dataWithId)
       .select()
       .single();
     
@@ -89,7 +117,7 @@ export const ContactSubmission = {
   },
   
   update: async (id, updateData) => {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from('contact_submissions')
       .update(updateData)
       .eq('id', id)
@@ -123,8 +151,24 @@ export const AuthorProfile = {
     return data;
   },
   
+  create: async (profileData) => {
+    const dataWithId = {
+      ...profileData,
+      id: profileData.id || generateObjectId()
+    };
+    
+    const { data, error } = await supabaseAdmin
+      .from('author_profiles')
+      .insert(dataWithId)
+      .select()
+      .single();
+    
+    if (error) throw error;
+    return data;
+  },
+  
   update: async (id, updateData) => {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from('author_profiles')
       .update(updateData)
       .eq('id', id)

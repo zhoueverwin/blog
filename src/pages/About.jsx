@@ -63,7 +63,9 @@ export default function About() {
             <h1 className="font-heading font-bold text-5xl lg:text-6xl mb-6">
               Hello, I'm {displayProfile.name}
             </h1>
-            <div className="font-body text-xl lg:text-2xl text-gray-600 leading-relaxed max-w-3xl mx-auto ql-editor" dangerouslySetInnerHTML={{ __html: displayProfile.bio }} />
+            <p className="font-body text-xl lg:text-2xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
+              {displayProfile.tagline || "Writer, thinker, and perpetual learner..."}
+            </p>
           </motion.div>
         </div>
       </section>
