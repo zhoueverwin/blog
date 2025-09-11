@@ -21,7 +21,10 @@ import Messages from "./Messages";
 import BookReviews from "./BookReviews";
 
 import ProfileEditor from "./ProfileEditor";
+import Login from "./Login";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import { AuthProvider } from "@/context/AuthContext";
 
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 
@@ -89,19 +92,33 @@ function PagesContent() {
                 <Route path="/Post" element={<Post />} />
                 <Route path="/:slug" element={<Post />} />
                 
-                <Route path="/Dashboard" element={<Dashboard />} />
-                
-                <Route path="/PostEditor" element={
-                  <ErrorBoundary>
-                    <PostEditor />
-                  </ErrorBoundary>
+                <Route path="/Dashboard" element={
+                  <ProtectedRoute>
+                    <Dashboard />
+                  </ProtectedRoute>
                 } />
                 
-                <Route path="/Messages" element={<Messages />} />
+                <Route path="/PostEditor" element={
+                  <ProtectedRoute>
+                    <ErrorBoundary>
+                      <PostEditor />
+                    </ErrorBoundary>
+                  </ProtectedRoute>
+                } />
+                
+                <Route path="/Messages" element={
+                  <ProtectedRoute>
+                    <Messages />
+                  </ProtectedRoute>
+                } />
                 
                 <Route path="/BookReviews" element={<BookReviews />} />
                 
-                <Route path="/ProfileEditor" element={<ProfileEditor />} />
+                <Route path="/ProfileEditor" element={
+                  <ProtectedRoute>
+                    <ProfileEditor />
+                  </ProtectedRoute>
+                } />
                 
             </Routes>
         </Layout>
@@ -110,8 +127,13 @@ function PagesContent() {
 
 export default function Pages() {
     return (
-        <Router>
-            <PagesContent />
-        </Router>
+        <AuthProvider>
+            <Router>
+                <Routes>
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/*" element={<PagesContent />} />
+                </Routes>
+            </Router>
+        </AuthProvider>
     );
 }

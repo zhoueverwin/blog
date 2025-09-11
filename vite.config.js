@@ -5,8 +5,29 @@ import path from 'path'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          ui: [
+            '@radix-ui/react-dialog',
+            '@radix-ui/react-dropdown-menu',
+            '@radix-ui/react-navigation-menu'
+          ],
+          forms: ['react-hook-form', 'zod'],
+          utils: ['date-fns', 'clsx', 'tailwind-merge']
+        }
+      }
+    }
+  },
   server: {
-    allowedHosts: true
+    allowedHosts: true,
+    port: 5173,
+    host: true
   },
   resolve: {
     alias: {

@@ -6,11 +6,10 @@ import { createPageUrl } from "@/utils";
 import { Menu, X as CloseIcon, Edit3, LogOut, User as UserIcon, X, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import { useAuth } from "@/hooks/useAuth";
-import { GoogleSignInButton } from "@/components/auth/GoogleSignIn";
+import { useAuthContext } from "@/context/AuthContext";
 
 export default function Layout({ children, currentPageName }) {
-  const { user, loading: isLoading, logout } = useAuth();
+  const { user, loading: isLoading, logout } = useAuthContext();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -352,11 +351,14 @@ export default function Layout({ children, currentPageName }) {
                     </Button>
                   </div>
                 ) : (
-                  <GoogleSignInButton 
+                  <Button 
                     variant="outline" 
                     size="sm" 
                     className="font-body text-sm"
-                  />
+                    onClick={() => window.location.href = '/login'}
+                  >
+                    Admin Login
+                  </Button>
                 )
               )}
             </div>
@@ -476,10 +478,13 @@ export default function Layout({ children, currentPageName }) {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.6 }}
                       >
-                        <GoogleSignInButton 
+                        <Button 
                           variant="outline" 
                           className="font-body text-white border-white hover:bg-white hover:text-black"
-                        />
+                          onClick={() => window.location.href = '/login'}
+                        >
+                          Admin Login
+                        </Button>
                       </motion.div>
                     )
                   )}
