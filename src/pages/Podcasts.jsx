@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Post } from "@/api/entities";
+import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
 import { Headphones, ArrowRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -159,10 +159,10 @@ export default function Podcasts() {
     setIsLoading(true);
     setError(null);
     try {
-      const podcastPosts = await Post.filter({
+      const podcastPosts = await Post.findMany({
         status: "published",
         type: "podcast"
-      }, "-created_date");
+      });
       setPodcasts(podcastPosts || []);
     } catch (err) {
       console.error("Error loading podcasts:", err);

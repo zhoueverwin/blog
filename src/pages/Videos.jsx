@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Post } from "@/api/entities";
+import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
 import { Play, ArrowRight, Search, ExternalLink } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -23,10 +23,10 @@ export default function Videos() {
 
   const loadVideos = async () => {
     try {
-      const allVideos = await Post.filter({ 
+      const allVideos = await Post.findMany({ 
         status: "published", 
         type: "video" 
-      }, "-created_date");
+      });
       setVideos(allVideos);
     } catch (error) {
       console.error("Error loading videos:", error);

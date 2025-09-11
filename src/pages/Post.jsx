@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { Post as PostEntity } from "@/api/entities";
+import { Post as PostEntity } from "@/api/supabaseEntities";
 import { createPageUrl } from "@/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { motion } from "framer-motion";
@@ -52,7 +52,7 @@ export default function Post() {
 
   const loadPostById = async (id) => {
     try {
-      const fetchedPost = await PostEntity.get(id);
+      const fetchedPost = await PostEntity.findUnique(id);
       setPost(fetchedPost);
     } catch (err) {
       setError("Could not load the post.");
@@ -63,7 +63,7 @@ export default function Post() {
 
   const loadPostBySlug = async (slug) => {
     try {
-      const posts = await PostEntity.filter({ slug: slug, status: "published" });
+      const posts = await PostEntity.findMany({ slug: slug, status: "published" });
       if (posts.length > 0) {
         setPost(posts[0]);
       } else {
@@ -136,7 +136,7 @@ export default function Post() {
             </div>
             <h1 className="font-heading font-bold text-4xl md:text-6xl mb-6">{post.title}</h1>
             <div className="flex items-center justify-center space-x-6 text-gray-500 font-body">
-              <div className="flex items-center space-x-2"><Calendar className="w-4 h-4" /><span>{formatDate(post.created_date)}</span></div>
+              <div className="flex items-center space-x-2"><Calendar className="w-4 h-4" /><span>{formatDate(post.created_at)}</span></div>
               {post.reading_time && <div className="flex items-center space-x-2"><Clock className="w-4 h-4" /><span>{post.reading_time} min read</span></div>}
             </div>
             {user && <Link to={createPageUrl(`PostEditor?id=${post.id}`)} className="mt-6 inline-flex items-center text-sm font-body text-gray-600 hover:text-black"><Edit className="w-4 h-4 mr-2" />Edit this post</Link>}

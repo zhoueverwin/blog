@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Post } from "@/api/entities";
+import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
 import { Star, BookOpen, ArrowRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -23,10 +23,10 @@ export default function BookReviews() {
 
   const loadReviews = async () => {
     try {
-      const allReviews = await Post.filter({ 
+      const allReviews = await Post.findMany({ 
         status: "published", 
         type: "review" 
-      }, "-created_date");
+      });
       setReviews(allReviews);
     } catch (error) {
       console.error("Error loading reviews:", error);

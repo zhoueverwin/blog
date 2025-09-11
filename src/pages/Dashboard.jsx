@@ -2,8 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Post } from "@/api/entities";
-import { ContactSubmission } from "@/api/entities";
+import { Post, ContactSubmission } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
 import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Edit3, Mail, User as UserIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -48,12 +47,12 @@ export default function Dashboard() {
     setIsLoading(true);
     try {
       // Fetch posts
-      const allPosts = await Post.list("-created_date");
+      const allPosts = await Post.findMany();
       setPosts(allPosts);
       calculateStats(allPosts);
 
       // Fetch messages
-      const allMessages = await ContactSubmission.list();
+      const allMessages = await ContactSubmission.findMany();
       const unreadCount = allMessages.filter(m => m.status === 'unread').length;
       setMessageStats({ unread: unreadCount });
 
@@ -184,7 +183,7 @@ export default function Dashboard() {
                         {post.status}
                       </Badge>
                     </TableCell>
-                    <TableCell>{formatDate(post.created_date)}</TableCell>
+                    <TableCell>{formatDate(post.created_at)}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end items-center space-x-2">
                         <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`} target="_blank">

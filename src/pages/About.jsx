@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Calendar, Heart } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { AuthorProfile } from "@/api/entities";
+import { AuthorProfile } from "@/api/supabaseEntities";
 import ContactForm from "../components/about/ContactForm";
 
 export default function About() {
@@ -16,7 +16,7 @@ export default function About() {
 
   const loadProfile = async () => {
     try {
-      const profiles = await AuthorProfile.list();
+      const profiles = await AuthorProfile.findMany();
       if (profiles.length > 0) {
         setProfile(profiles[0]);
       }
@@ -27,10 +27,9 @@ export default function About() {
   };
   
   const defaultProfile = {
-      author_name: "Author Name",
-      profile_image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face",
-      about_intro: "Writer, thinker, and perpetual learner...",
-      about_story: "<p>Welcome to my corner of the internet...</p>",
+      name: "Author Name",
+      avatar_url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face",
+      bio: "Writer, thinker, and perpetual learner...",
       location: "City, Country",
       tagline: "Sharing Value",
       hobby: "A fun hobby",
@@ -56,17 +55,15 @@ export default function About() {
           >
             <div className="relative w-32 h-32 bg-gray-200 rounded-full mx-auto mb-8 overflow-hidden group">
               <img
-                src={displayProfile.profile_image}
+                src={displayProfile.avatar_url}
                 alt="Profile"
                 className="w-full h-full object-cover"
               />
             </div>
             <h1 className="font-heading font-bold text-5xl lg:text-6xl mb-6">
-              Hello, I'm {displayProfile.author_name}
+              Hello, I'm {displayProfile.name}
             </h1>
-            <p className="font-body text-xl lg:text-2xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
-              {displayProfile.about_intro}
-            </p>
+            <div className="font-body text-xl lg:text-2xl text-gray-600 leading-relaxed max-w-3xl mx-auto ql-editor" dangerouslySetInnerHTML={{ __html: displayProfile.bio }} />
           </motion.div>
         </div>
       </section>
@@ -84,7 +81,7 @@ export default function About() {
                 className="prose prose-lg max-w-none"
               >
                 <h2 className="font-heading font-bold text-3xl mb-6">My Story</h2>
-                <div className="font-body text-gray-700 leading-relaxed space-y-6 ql-editor" dangerouslySetInnerHTML={{ __html: displayProfile.about_story }} />
+                <div className="font-body text-gray-700 leading-relaxed space-y-6 ql-editor" dangerouslySetInnerHTML={{ __html: displayProfile.bio }} />
               </motion.div>
 
               <motion.div

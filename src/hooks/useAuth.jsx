@@ -1,6 +1,6 @@
 import { useState, useEffect, createContext, useContext } from 'react';
 import { jwtDecode } from 'jwt-decode';
-import { UserMatchingService } from '@/services/userMatching';
+// import { UserMatchingService } from '@/services/userMatching'; // Base44 user sync - disabled
 import { TokenValidation } from '@/utils/tokenValidation';
 
 const AuthContext = createContext();
@@ -50,16 +50,15 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem('google_token', newToken);
       setToken(newToken);
       
-      // Sync user with database (create or update)
-      const dbUser = await UserMatchingService.syncUserWithDatabase(newToken);
+      // Sync user with database (create or update) - Base44 sync disabled
+      // const dbUser = await UserMatchingService.syncUserWithDatabase(newToken);
       
       setUser({
-        id: dbUser?.id || validation.decoded.sub,
+        id: validation.decoded.sub,
         email: validation.decoded.email,
         name: validation.decoded.name,
         picture: validation.decoded.picture,
-        full_name: dbUser?.full_name || validation.decoded.name,
-        ...dbUser
+        full_name: validation.decoded.name
       });
     } catch (error) {
       console.error('Login error:', error);

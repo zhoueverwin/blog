@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ContactSubmission } from "@/api/entities";
+import { ContactSubmission } from "@/api/supabaseEntities";
 import { createPageUrl } from "@/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { motion } from "framer-motion";
@@ -44,7 +44,7 @@ export default function Messages() {
   const loadMessages = async () => {
     setIsLoading(true);
     try {
-      const allMessages = await ContactSubmission.list("-created_date");
+      const allMessages = await ContactSubmission.findMany();
       setMessages(allMessages);
       calculateStats(allMessages);
     } catch (error) {
@@ -190,7 +190,7 @@ export default function Messages() {
                           </div>
                           <p className="font-body text-sm text-gray-500 truncate">{message.email}</p>
                           <p className="font-body text-sm text-gray-600 truncate mt-1">{message.message}</p>
-                          <p className="font-body text-xs text-gray-400 mt-1">{formatDate(message.created_date)}</p>
+                          <p className="font-body text-xs text-gray-400 mt-1">{formatDate(message.created_at)}</p>
                         </div>
                       </div>
                     </div>

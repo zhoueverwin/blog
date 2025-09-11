@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Post } from "@/api/entities";
+import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Headphones, Play, Clock } from "lucide-react";
 
@@ -19,11 +19,11 @@ export default function Home() {
     setIsLoading(true);
     try {
       // Fetch featured posts specifically
-      const featured = await Post.filter({ status: "published", is_featured: true }, "-updated_date", 3);
-      setFeaturedPosts(featured);
+      const featured = await Post.findMany({ status: "published", is_featured: true });
+      setFeaturedPosts(featured.slice(0, 3)); // Limit to 3
 
       // Fetch the most recently updated posts
-      const recentUnfiltered = await Post.filter({ status: "published" }, "-updated_date", 6);
+      const recentUnfiltered = await Post.findMany({ status: "published" });
       
       // Exclude any featured posts from the recent list to avoid duplicates
       const featuredIds = featured.map(p => p.id);

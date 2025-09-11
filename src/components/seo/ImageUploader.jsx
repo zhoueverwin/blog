@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { Controller } from 'react-hook-form';
-import { UploadFile } from '@/api/integrations';
+// import { UploadFile } from '@/api/integrations'; // Base44 integration - disabled
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -26,9 +26,10 @@ export default function ImageUploader({
       reader.readAsDataURL(file);
 
       try {
-        const { file_url } = await UploadFile({ file });
-        setValue(name, file_url, { shouldValidate: true });
-        field.onChange(file_url);
+        // const { file_url } = await UploadFile({ file }); // Base44 integration - disabled
+        // TODO: Replace with Supabase Storage implementation
+        // setValue(name, file_url, { shouldValidate: true });
+        // field.onChange(file_url);
       } catch (error) {
         console.error("Error uploading image:", error);
       }

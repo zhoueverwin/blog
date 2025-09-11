@@ -5,8 +5,8 @@ import { useForm, Controller } from "react-hook-form";
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
-import { Post } from "@/api/entities";
-import { UploadFile } from "@/api/integrations";
+import { Post } from "@/api/supabaseEntities";
+// import { UploadFile } from "@/api/integrations"; // Base44 integration - need to replace
 import { useAuth } from "@/hooks/useAuth";
 
 import { motion } from "framer-motion";
@@ -126,7 +126,7 @@ export default function PostEditor() {
 
   const loadPost = async (id) => {
     try {
-      const post = await Post.get(id);
+      const post = await Post.findUnique(id);
       reset({
         ...post,
         tags: post.tags ? post.tags.join(', ') : '',

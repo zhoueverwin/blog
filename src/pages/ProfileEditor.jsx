@@ -4,8 +4,8 @@ import { useForm, Controller } from "react-hook-form";
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
-import { AuthorProfile } from "@/api/entities";
-import { UploadFile } from "@/api/integrations";
+import { AuthorProfile } from "@/api/supabaseEntities";
+// import { UploadFile } from "@/api/integrations"; // Base44 integration - disabled
 import { useAuth } from "@/hooks/useAuth";
 
 import { motion } from "framer-motion";
@@ -38,7 +38,7 @@ export default function ProfileEditor() {
 
   const loadProfile = async () => {
     try {
-      const profiles = await AuthorProfile.list();
+      const profiles = await AuthorProfile.findMany();
       if (profiles.length > 0) {
         const existingProfile = profiles[0];
         setProfile(existingProfile);

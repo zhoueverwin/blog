@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Post } from "@/api/entities";
+import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
 import { Search, Filter, Calendar, Clock, ArrowRight, BookOpen, Headphones, Play } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -26,7 +26,7 @@ export default function Blog() {
 
   const loadPosts = async () => {
     try {
-      const allPosts = await Post.filter({ status: "published" }, "-created_date");
+      const allPosts = await Post.findMany({ status: "published" });
       setPosts(allPosts);
     } catch (error) {
       console.error("Error loading posts:", error);
@@ -218,7 +218,7 @@ export default function Blog() {
                             <span className="ml-2 capitalize">{post.type}</span>
                           </span>
                           <time className="text-sm text-gray-500 font-body">
-                            {formatDate(post.created_date)}
+                            {formatDate(post.created_at)}
                           </time>
                         </div>
                         
