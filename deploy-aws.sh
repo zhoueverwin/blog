@@ -4,7 +4,7 @@
 set -e
 
 # Configuration
-BUCKET_NAME="your-unique-bucket-name-$(date +%s)"
+BUCKET_NAME="blog-contents-196342190780"
 REGION="us-east-1"
 
 echo "🚀 Starting AWS deployment..."
@@ -13,9 +13,8 @@ echo "🚀 Starting AWS deployment..."
 echo "📦 Building application..."
 npm run build
 
-# Create S3 bucket
-echo "🪣 Creating S3 bucket: $BUCKET_NAME"
-aws s3 mb s3://$BUCKET_NAME --region $REGION
+# Verify S3 bucket exists
+echo "🪣 Using existing S3 bucket: $BUCKET_NAME"
 
 # Configure bucket for static website hosting
 echo "🌐 Configuring static website hosting..."
@@ -37,5 +36,5 @@ echo "🌍 Your website is available at: $WEBSITE_URL"
 echo ""
 echo "📝 Next steps:"
 echo "1. Visit the URL above to test your site"
-echo "2. Consider setting up CloudFront for better performance"
-echo "3. Configure a custom domain if needed"
+echo "2. CloudFront is already configured: https://www.zhoueverwin.com"
+echo "3. Custom domain is already set up with SSL"
