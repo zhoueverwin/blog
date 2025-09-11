@@ -8,7 +8,7 @@ import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Edit3, Mail, User as Us
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuthContext } from "@/context/AuthContext";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,7 +27,7 @@ export default function Dashboard() {
   const [stats, setStats] = useState({ total: 0, published: 0, drafts: 0 });
   const [messageStats, setMessageStats] = useState({ unread: 0 });
   const navigate = useNavigate();
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading } = useAuthContext();
 
   useEffect(() => {
     const checkAuthAndLoad = async () => {

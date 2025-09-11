@@ -6,7 +6,7 @@ import 'react-quill/dist/quill.snow.css';
 
 import { AuthorProfile } from "@/api/supabaseEntities";
 // import { UploadFile } from "@/api/integrations"; // Base44 integration - disabled
-import { useAuth } from "@/hooks/useAuth";
+import { useAuthContext } from "@/context/AuthContext";
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,7 @@ export default function ProfileEditor() {
   const [profile, setProfile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [profileImagePreview, setProfileImagePreview] = useState(null);
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading } = useAuthContext();
 
   const { register, handleSubmit, control, setValue, reset, formState: { errors } } = useForm();
 

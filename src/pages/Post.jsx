@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Post as PostEntity } from "@/api/supabaseEntities";
 import { createPageUrl } from "@/utils";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuthContext } from "@/context/AuthContext";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Clock, Star, BookOpen, Headphones, Play, Edit, Info } from "lucide-react";
 
@@ -11,7 +11,7 @@ export default function Post() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const location = useLocation();
-  const { user } = useAuth();
+  const { user } = useAuthContext();
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);

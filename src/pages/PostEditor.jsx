@@ -7,7 +7,7 @@ import 'react-quill/dist/quill.snow.css';
 
 import { Post } from "@/api/supabaseEntities";
 // import { UploadFile } from "@/api/integrations"; // Base44 integration - need to replace
-import { useAuth } from "@/hooks/useAuth";
+import { useAuthContext } from "@/context/AuthContext";
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -56,7 +56,7 @@ export default function PostEditor() {
   const [postId, setPostId] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [coverImagePreview, setCoverImagePreview] = useState(null);
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading } = useAuthContext();
 
   const { register, handleSubmit, control, watch, setValue, reset, formState: { errors } } = useForm({
     defaultValues: {

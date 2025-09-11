@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ContactSubmission } from "@/api/supabaseEntities";
 import { createPageUrl } from "@/utils";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuthContext } from "@/context/AuthContext";
 import { motion } from "framer-motion";
 import { Mail, MailOpen, Reply, Trash2, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ export default function Messages() {
   const [isLoading, setIsLoading] = useState(true);
   const [stats, setStats] = useState({ total: 0, unread: 0, read: 0, replied: 0 });
   const navigate = useNavigate();
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading } = useAuthContext();
 
   useEffect(() => {
     if (authLoading) return;
