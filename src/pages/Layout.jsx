@@ -236,8 +236,9 @@ export default function Layout({ children, currentPageName }) {
           content: '';
           position: absolute;
           bottom: -2px;
-          left: 50%;
-          transform: translateX(-50%);
+          left: 0;
+          right: 0;
+          margin: 0 auto;
           width: 0;
           height: 2px;
           background: #333;
@@ -245,7 +246,7 @@ export default function Layout({ children, currentPageName }) {
         }
         
         .nav-link:hover::after {
-          width: calc(100% - 48px);
+          width: 80%;
         }
         
         .nav-link.active {
@@ -254,7 +255,7 @@ export default function Layout({ children, currentPageName }) {
         }
         
         .nav-link.active::after {
-          width: calc(100% - 48px);
+          width: 80%;
         }
         
         /* Mobile Menu Animation */

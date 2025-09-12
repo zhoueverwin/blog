@@ -138,7 +138,7 @@ export default function About() {
                   </div>
                   <div className="flex items-center space-x-3">
                     <Calendar className="w-5 h-5 text-gray-400" />
-                    <span className="font-body text-gray-700">{displayProfile.tagline}</span>
+                    <span className="font-body text-gray-700">Since 2024</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <Heart className="w-5 h-5 text-gray-400" />
