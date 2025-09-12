@@ -1,0 +1,36 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://yourblog.com/sitemap.xml
+
+# Disallow admin areas
+Disallow: /dashboard
+Disallow: /post-editor
+Disallow: /profile-editor
+Disallow: /messages
+Disallow: /login
+
+# Allow search engines to index all public content
+Allow: /about
+Allow: /blog
+Allow: /book-reviews
+Allow: /podcasts
+Allow: /videos
+Allow: /post/
+
+# Crawl delay (be respectful to the server)
+Crawl-delay: 1
+
+# Specific bot instructions
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 2

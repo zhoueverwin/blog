@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:seo": "vite build && node scripts/generate-sitemap-simple.js",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy:prod": "npm run build && ./aws-deploy.sh",
-    "deploy:staging": "npm run build && AWS_PROFILE=staging ./aws-deploy.sh"
+    "deploy:prod": "npm run build:seo && ./deploy-aws.sh",
+    "deploy:staging": "npm run build:seo && AWS_PROFILE=staging ./deploy-aws.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^4.1.2",
@@ -54,6 +55,7 @@
     "react": "^18.2.0",
     "react-day-picker": "^8.10.1",
     "react-dom": "^18.2.0",
+    "react-helmet-async": "^2.0.5",
     "react-hook-form": "^7.54.2",
     "react-quill": "^2.0.0",
     "react-resizable-panels": "^2.1.7",

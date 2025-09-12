@@ -5,6 +5,7 @@ import { createPageUrl } from "@/utils";
 import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Headphones, Play, Clock } from "lucide-react";
+import SEOHead from "@/components/seo/SEOHead";
 
 export default function Home() {
   const [featuredPosts, setFeaturedPosts] = useState([]);
@@ -55,7 +56,14 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen">
+    <>
+      <SEOHead 
+        title="Personal Blog - Thoughtful Writing & Insights"
+        description="Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth. Discover fresh perspectives and valuable content."
+        keywords="blog, technology, book reviews, podcasts, personal growth, insights, articles, writing"
+        url="https://yourblog.com"
+      />
+      <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative bg-black text-white">
         <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black"></div>
@@ -257,5 +265,6 @@ export default function Home() {
         </div>
       </section>
     </div>
+    </>
   );
 }

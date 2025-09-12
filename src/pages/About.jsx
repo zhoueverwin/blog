@@ -4,6 +4,7 @@ import { Mail, MapPin, Calendar, Heart } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AuthorProfile } from "@/api/supabaseEntities";
 import ContactForm from "../components/about/ContactForm";
+import SEOHead from "@/components/seo/SEOHead";
 
 export default function About() {
   const [dialogOpen, setDialogOpen] = React.useState(false);
@@ -43,7 +44,14 @@ export default function About() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+      <SEOHead 
+        title="About Me - Personal Blog Author"
+        description="Learn more about the author behind the blog. Discover my background, interests, and what drives me to share insights on technology, books, and personal growth."
+        keywords="about author, blog writer, technology enthusiast, book reviewer, personal growth"
+        url="https://yourblog.com/about"
+      />
+      <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-4xl mx-auto px-8">
@@ -181,5 +189,6 @@ export default function About() {
         </div>
       </section>
     </div>
+    </>
   );
 }

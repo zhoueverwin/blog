@@ -1,0 +1,122 @@
+import React from 'react';
+import { Helmet } from 'react-helmet-async';
+
+const SEOHead = ({
+  title = 'Personal Blog - Thoughtful Writing & Insights',
+  description = 'Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth.',
+  keywords = 'blog, technology, book reviews, podcasts, personal growth, insights',
+  author = 'Author Name',
+  image = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=630&fit=crop',
+  url = 'https://yourblog.com',
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  section,
+  tags = [],
+  canonicalUrl,
+  noindex = false,
+  nofollow = false,
+  article = false
+}) => {
+  const siteName = 'Personal Blog';
+  const twitterHandle = '@yourhandle';
+  const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+  
+  const metaDescription = description || 'Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth.';
+  const metaKeywords = tags.length > 0 ? [...tags, ...keywords.split(', ')].join(', ') : keywords;
+  
+  const structuredData = article ? {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description: metaDescription,
+    image: image,
+    author: {
+      '@type': 'Person',
+      name: author
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: siteName,
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://yourblog.com/logo.png'
+      }
+    },
+    datePublished: publishedTime,
+    dateModified: modifiedTime,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url
+    }
+  } : {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteName,
+    url: 'https://yourblog.com',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://yourblog.com/search?q={search_term_string}',
+      'query-input': 'required name=search_term_string'
+    }
+  };
+
+  return (
+    <Helmet>
+      {/* Primary Meta Tags */}
+      <title>{fullTitle}</title>
+      <meta name="description" content={metaDescription} />
+      <meta name="keywords" content={metaKeywords} />
+      <meta name="author" content={author} />
+      
+      {/* Canonical URL */}
+      {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+      
+      {/* Robots */}
+      <meta name="robots" content={`${noindex ? 'noindex' : 'index'},${nofollow ? 'nofollow' : 'follow'}`} />
+      
+      {/* Open Graph / Facebook */}
+      <meta property="og:type" content={type} />
+      <meta property="og:site_name" content={siteName} />
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={metaDescription} />
+      <meta property="og:image" content={image} />
+      <meta property="og:url" content={url} />
+      
+      {/* Twitter */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:site" content={twitterHandle} />
+      <meta name="twitter:creator" content={twitterHandle} />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={metaDescription} />
+      <meta name="twitter:image" content={image} />
+      
+      {/* Additional OG tags for articles */}
+      {article && publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )}
+      {article && modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime} />
+      )}
+      {article && section && (
+        <meta property="article:section" content={section} />
+      )}
+      {article && tags.length > 0 && tags.map((tag, index) => (
+        <meta key={index} property="article:tag" content={tag} />
+      ))}
+      
+      {/* Structured Data */}
+      <script type="application/ld+json">
+        {JSON.stringify(structuredData)}
+      </script>
+      
+      {/* Additional meta tags */}
+      <meta name="theme-color" content="#000000" />
+      <meta name="msapplication-TileColor" content="#000000" />
+      <meta name="apple-mobile-web-app-title" content={siteName} />
+      <meta name="application-name" content={siteName} />
+    </Helmet>
+  );
+};
+
+export default SEOHead;
