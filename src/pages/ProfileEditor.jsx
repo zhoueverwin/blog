@@ -43,8 +43,8 @@ export default function ProfileEditor() {
         const existingProfile = profiles[0];
         setProfile(existingProfile);
         reset(existingProfile);
-        if (existingProfile.profile_image) {
-          setProfileImagePreview(existingProfile.profile_image);
+        if (existingProfile.avatar_url) {
+          setProfileImagePreview(existingProfile.avatar_url);
         }
       }
     } catch (error) {
@@ -124,7 +124,7 @@ export default function ProfileEditor() {
                   <Input id="name" {...register("name", { required: true })} className="mt-2" />
                 </div>
                  <div>
-                  <Label htmlFor="profile_image" className="font-heading">Profile Image</Label>
+                  <Label htmlFor="avatar_url" className="font-heading">Profile Image</Label>
                   <div className="mt-2 flex items-center space-x-6">
                     {profileImagePreview ? (
                       <div className="relative">
