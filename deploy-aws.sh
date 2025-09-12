@@ -40,7 +40,9 @@ aws cloudfront create-invalidation \
 
 echo "✅ Deployment complete!"
 echo "🌍 Your website is available at: $WEBSITE_URL"
-echo "🌐 CloudFront URL: https://www.zhoueverwin.com"
+echo "🌐 CloudFront URLs:"
+echo "   - https://zhoueverwin.com (apex domain)"
+echo "   - https://www.zhoueverwin.com (www subdomain)"
 echo ""
 echo "📝 CloudFront cache invalidation initiated:"
 echo "- The update may take 5-15 minutes to propagate globally"
