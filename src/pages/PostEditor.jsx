@@ -162,6 +162,31 @@ export default function PostEditor() {
     setValue("cover_image", "", { shouldValidate: true });
   }
 
+  // Helper function to extract YouTube video ID from URL
+  const extractYouTubeId = (url) => {
+    if (!url) return url;
+    
+    // If it's already just an ID (no URL), return as is
+    if (!url.includes('youtube.com') && !url.includes('youtu.be')) {
+      return url;
+    }
+    
+    // Extract from various YouTube URL formats
+    const patterns = [
+      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/,
+      /youtube\.com\/watch\?.*v=([^&\n?#]+)/
+    ];
+    
+    for (const pattern of patterns) {
+      const match = url.match(pattern);
+      if (match) {
+        return match[1];
+      }
+    }
+    
+    return url; // Return original if no pattern matches
+  };
+
   const onSubmit = async (data) => {
     setIsSubmitting(true);
     
@@ -174,6 +199,7 @@ export default function PostEditor() {
 
     const postData = {
       ...data,
+      youtube_id: data.youtube_id ? extractYouTubeId(data.youtube_id) : data.youtube_id,
       tags: data.tags ? data.tags.split(',').map(tag => tag.trim()) : [],
       book_rating: data.book_rating ? parseInt(data.book_rating) : null,
       reading_time: Math.ceil(data.content.split(' ').length / 200),
@@ -413,9 +439,16 @@ export default function PostEditor() {
             {selectedType === 'video' && (
               <Card>
                 <CardHeader><CardTitle className="font-heading">Video Details</CardTitle></CardHeader>
-                <CardContent>
-                  <Label htmlFor="youtube_id" className="font-heading">YouTube Video ID</Label>
-                  <Input id="youtube_id" {...register("youtube_id")} className="mt-2 font-body" placeholder="e.g., dQw4w9WgXcQ" />
+                <CardContent className="space-y-4">
+                  <div>
+                    <Label htmlFor="youtube_id" className="font-heading">YouTube Video ID</Label>
+                    <Input id="youtube_id" {...register("youtube_id")} className="mt-2 font-body" placeholder="dQw4w9WgXcQ or https://www.youtube.com/watch?v=dQw4w9WgXcQ" />
+                    <p className="text-sm text-gray-500 mt-2 font-body">
+                      Extract the video ID from a YouTube URL. For example:
+                      <br />• From: <code className="bg-gray-100 px-1 rounded">https://www.youtube.com/watch?v=dQw4w9WgXcQ</code>
+                      <br />• Extract: <code className="bg-gray-100 px-1 rounded">dQw4w9WgXcQ</code>
+                    </p>
+                  </div>
                 </CardContent>
               </Card>
             )}

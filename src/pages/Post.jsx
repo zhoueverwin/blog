@@ -172,16 +172,30 @@ export default function Post() {
             </div>
           )}
           
-          {post.type === 'video' && post.youtube_id && (
-            <div className="mb-12 aspect-video">
-              <iframe 
-                src={`https://www.youtube.com/embed/${post.youtube_id}`} 
-                title={post.title} 
-                className="w-full h-full rounded-2xl" 
-                frameBorder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowFullScreen 
-              />
+          {post.type === 'video' && (
+            <div className="mb-12">
+              {post.youtube_id ? (
+                <div className="aspect-video">
+                  <iframe 
+                    src={`https://www.youtube.com/embed/${post.youtube_id}?rel=0&modestbranding=1&showinfo=0`} 
+                    title={post.title} 
+                    className="w-full h-full rounded-2xl" 
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                </div>
+              ) : (
+                <div className="aspect-video bg-gray-100 rounded-2xl flex items-center justify-center">
+                  <div className="text-center">
+                    <Play className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                    <p className="text-gray-500 font-body">No YouTube ID provided for this video post</p>
+                    <p className="text-sm text-gray-400 mt-2">Post type: {post.type}</p>
+                  </div>
+                </div>
+              )}
             </div>
           )}
           

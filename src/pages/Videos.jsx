@@ -48,7 +48,7 @@ export default function Videos() {
   };
 
   const getYouTubeEmbed = (youtubeId) => {
-    return `https://www.youtube.com/embed/${youtubeId}`;
+    return `https://www.youtube.com/embed/${youtubeId}?rel=0&modestbranding=1&showinfo=0`;
   };
 
   const formatDate = (dateString) => {
@@ -138,18 +138,27 @@ export default function Videos() {
                 >
                   <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-500">
                     {/* Video Embed */}
-                    {video.youtube_id && (
-                      <div className="aspect-video bg-gray-200 overflow-hidden">
+                    <div className="aspect-video bg-gray-200 overflow-hidden">
+                      {video.youtube_id ? (
                         <iframe
                           src={getYouTubeEmbed(video.youtube_id)}
                           title={video.title}
                           className="w-full h-full"
                           frameBorder="0"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           allowFullScreen
+                          loading="lazy"
+                          referrerPolicy="strict-origin-when-cross-origin"
                         />
-                      </div>
-                    )}
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <div className="text-center">
+                            <Play className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                            <p className="text-gray-500 font-body text-sm">No YouTube ID</p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
                     
                     <div className="p-6">
                       <div className="flex items-center justify-between mb-4">
