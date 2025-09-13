@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const SEOHead = ({
-  title = 'Personal Blog - Thoughtful Writing & Insights',
+  title = 'Modern wisdom blog - ',
   description = 'Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth.',
   keywords = 'blog, technology, book reviews, podcasts, personal growth, insights',
   author = 'Zhou Everwin',
@@ -18,7 +18,7 @@ const SEOHead = ({
   nofollow = false,
   article = false
 }) => {
-  const siteName = 'Zhou Everwin Blog';
+  const siteName = 'ZhouEverwin Blog';
   const twitterHandle = '@zhoueverwin';
   const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
   
@@ -29,7 +29,7 @@ const SEOHead = ({
   const structuredData = article ? {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: title,
+    headline: title, 
     description: metaDescription,
     image: {
       '@type': 'ImageObject',
