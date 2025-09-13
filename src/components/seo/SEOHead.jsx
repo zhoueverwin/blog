@@ -25,6 +25,18 @@ const SEOHead = ({
   const metaDescription = description || 'Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth.';
   const metaKeywords = tags.length > 0 ? [...tags, ...keywords.split(', ')].join(', ') : keywords;
   
+  // Debug logging
+  console.log('SEOHead props:', {
+    title,
+    description,
+    keywords,
+    url,
+    image,
+    article,
+    type,
+    tags
+  });
+  
   const structuredData = article ? {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -96,7 +108,7 @@ const SEOHead = ({
       <meta name="robots" content={`${noindex ? 'noindex' : 'index'},${nofollow ? 'nofollow' : 'follow'}`} />
       
       {/* Open Graph / Facebook */}
-      <meta property="og:type" content={type} />
+      <meta property="og:type" content={article ? "article" : type} />
       <meta property="og:site_name" content={siteName} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDescription} />

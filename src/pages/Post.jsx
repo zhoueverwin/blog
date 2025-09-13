@@ -120,6 +120,9 @@ export default function Post() {
 
   if (!post) return null;
 
+  // Debug: Log the post data to see what we're working with
+  console.log('Post data:', post);
+
   // Generate SEO data
   const getPostSEOData = () => {
     const baseUrl = 'https://yourblog.com'; // Replace with your actual domain
@@ -129,22 +132,33 @@ export default function Post() {
     // Generate focus keyword from title and tags
     const focusKeyword = post.focus_keyword || post.title.toLowerCase().split(' ').slice(0, 3).join(' ');
     
-    // Create optimized title (60 chars max)
-    const seoTitle = post.meta_title || `${post.title} | Personal Blog`;
+    // Create optimized title (60 chars max) - ensure it's not empty
+    const seoTitle = post.meta_title || post.title || 'Untitled Post';
     
-    // Create optimized description (160 chars max)
+    // Create optimized description (160 chars max) - ensure it's not empty
     const seoDescription = post.meta_description || post.excerpt || 
-      `${post.title} - ${post.type === 'review' ? 'Book review' : post.type === 'video' ? 'Video' : post.type === 'podcast' ? 'Podcast' : 'Article'} by Personal Blog. ${post.excerpt ? post.excerpt.substring(0, 100) + '...' : 'Read more insights and analysis.'}`;
+      `${post.title || 'Untitled Post'} - ${post.type === 'review' ? 'Book review' : post.type === 'video' ? 'Video' : post.type === 'podcast' ? 'Podcast' : 'Article'} by Personal Blog. ${post.excerpt ? post.excerpt.substring(0, 100) + '...' : 'Read more insights and analysis.'}`;
     
     // Generate keywords from tags and content
     const seoKeywords = [
       focusKeyword,
       ...(post.tags || []),
-      post.type,
+      post.type || 'article',
       'personal blog',
       'insights',
       'analysis'
     ].join(', ');
+
+    // Debug logging
+    console.log('SEO Data for post:', {
+      title: seoTitle,
+      description: seoDescription,
+      keywords: seoKeywords,
+      url: postUrl,
+      image: postImage,
+      type: post.type,
+      tags: post.tags
+    });
 
     return {
       title: seoTitle,
@@ -156,7 +170,7 @@ export default function Post() {
       publishedTime: post.created_at,
       modifiedTime: post.updated_at,
       tags: post.tags || [],
-      section: post.type,
+      section: post.type || 'article',
       article: true,
       author: 'Your Name' // Replace with actual author name
     };

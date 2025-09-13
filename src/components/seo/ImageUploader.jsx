@@ -1,7 +1,6 @@
 
 import React, { useState } from 'react';
 import { Controller } from 'react-hook-form';
-// import { UploadFile } from '@/api/integrations'; // Base44 integration - disabled
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
