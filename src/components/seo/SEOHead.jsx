@@ -25,17 +25,6 @@ const SEOHead = ({
   const metaDescription = description || 'Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth.';
   const metaKeywords = tags.length > 0 ? [...tags, ...keywords.split(', ')].join(', ') : keywords;
   
-  // Debug logging
-  console.log('SEOHead props:', {
-    title,
-    description,
-    keywords,
-    url,
-    image,
-    article,
-    type,
-    tags
-  });
   
   const structuredData = article ? {
     '@context': 'https://schema.org',

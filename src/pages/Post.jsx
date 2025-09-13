@@ -120,24 +120,24 @@ export default function Post() {
 
   if (!post) return null;
 
-  // Debug: Log the post data to see what we're working with
-  console.log('Post data:', post);
-
   // Generate SEO data
   const getPostSEOData = () => {
     const baseUrl = 'https://yourblog.com'; // Replace with your actual domain
     const postUrl = `${baseUrl}/${post.slug}`;
     const postImage = post.cover_image || post.og_image || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=630&fit=crop';
     
+    // Clean up hashtag titles for better SEO
+    const cleanTitle = post.title ? post.title.replace(/^#+/, '').trim() : 'Untitled Post';
+    
     // Generate focus keyword from title and tags
-    const focusKeyword = post.focus_keyword || post.title.toLowerCase().split(' ').slice(0, 3).join(' ');
+    const focusKeyword = post.focus_keyword || cleanTitle.toLowerCase().split(' ').slice(0, 3).join(' ');
     
     // Create optimized title (60 chars max) - ensure it's not empty
-    const seoTitle = post.meta_title || post.title || 'Untitled Post';
+    const seoTitle = post.meta_title || cleanTitle || 'Untitled Post';
     
     // Create optimized description (160 chars max) - ensure it's not empty
     const seoDescription = post.meta_description || post.excerpt || 
-      `${post.title || 'Untitled Post'} - ${post.type === 'review' ? 'Book review' : post.type === 'video' ? 'Video' : post.type === 'podcast' ? 'Podcast' : 'Article'} by Personal Blog. ${post.excerpt ? post.excerpt.substring(0, 100) + '...' : 'Read more insights and analysis.'}`;
+      `${cleanTitle} - ${post.type === 'review' ? 'Book review' : post.type === 'video' ? 'Video' : post.type === 'podcast' ? 'Podcast' : 'Article'} by Personal Blog. ${post.excerpt ? post.excerpt.substring(0, 100) + '...' : 'Read more insights and analysis.'}`;
     
     // Generate keywords from tags and content
     const seoKeywords = [
@@ -149,16 +149,6 @@ export default function Post() {
       'analysis'
     ].join(', ');
 
-    // Debug logging
-    console.log('SEO Data for post:', {
-      title: seoTitle,
-      description: seoDescription,
-      keywords: seoKeywords,
-      url: postUrl,
-      image: postImage,
-      type: post.type,
-      tags: post.tags
-    });
 
     return {
       title: seoTitle,
@@ -172,6 +162,7 @@ export default function Post() {
       tags: post.tags || [],
       section: post.type || 'article',
       article: true,
+      type: 'article', // Add this to ensure og:type is set correctly
       author: 'Your Name' // Replace with actual author name
     };
   };
