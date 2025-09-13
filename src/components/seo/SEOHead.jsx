@@ -35,12 +35,17 @@ const SEOHead = ({
       '@type': 'ImageObject',
       url: image,
       width: 1200,
-      height: 630
+      height: 630,
+      caption: title
     },
     author: {
       '@type': 'Person',
       name: author,
-      url: 'https://yourblog.com/about'
+      url: 'https://yourblog.com/about',
+      sameAs: [
+        'https://twitter.com/yourhandle',
+        'https://linkedin.com/in/yourprofile'
+      ]
     },
     publisher: {
       '@type': 'Organization',
@@ -51,10 +56,14 @@ const SEOHead = ({
         url: 'https://yourblog.com/logo.png',
         width: 200,
         height: 200
-      }
+      },
+      sameAs: [
+        'https://twitter.com/yourhandle',
+        'https://linkedin.com/company/yourblog'
+      ]
     },
     datePublished: publishedTime,
-    dateModified: modifiedTime,
+    dateModified: modifiedTime || publishedTime,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url
@@ -63,7 +72,12 @@ const SEOHead = ({
     keywords: metaKeywords,
     articleSection: section,
     wordCount: title.split(' ').length + metaDescription.split(' ').length,
-    inLanguage: 'en-US'
+    inLanguage: 'en-US',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: siteName,
+      url: 'https://yourblog.com'
+    }
   } : {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -78,8 +92,18 @@ const SEOHead = ({
     publisher: {
       '@type': 'Organization',
       name: siteName,
-      url: 'https://yourblog.com'
-    }
+      url: 'https://yourblog.com',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://yourblog.com/logo.png',
+        width: 200,
+        height: 200
+      }
+    },
+    sameAs: [
+      'https://twitter.com/yourhandle',
+      'https://linkedin.com/company/yourblog'
+    ]
   };
 
   return (

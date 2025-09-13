@@ -6,6 +6,7 @@ import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
 import { Headphones, ArrowRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import SEOHead from "@/components/seo/SEOHead";
 
 // --- Helper Functions for Safety ---
 
@@ -191,7 +192,16 @@ export default function Podcasts() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+      <SEOHead 
+        title="Podcast Recommendations - Curated Conversations & Insights | Personal Blog"
+        description="Discover handpicked podcast episodes that challenge thinking, provide valuable insights, and spark meaningful conversations. Curated recommendations for personal growth and learning."
+        keywords="podcast recommendations, curated podcasts, meaningful conversations, personal growth podcasts, learning podcasts, insightful discussions, podcast episodes"
+        url="https://yourblog.com/podcasts"
+        type="website"
+        image="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1200&h=630&fit=crop"
+      />
+      <div className="min-h-screen bg-white">
       {/* Header */}
       <section className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-6xl mx-auto px-8">
@@ -266,5 +276,6 @@ export default function Podcasts() {
         </div>
       </section>
     </div>
+    </>
   );
 }

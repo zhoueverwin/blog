@@ -7,6 +7,7 @@ import { Menu, X as CloseIcon, Edit3, LogOut, User as UserIcon, X, Instagram } f
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuthContext } from "@/context/AuthContext";
+import PerformanceOptimizer from "@/components/seo/PerformanceOptimizer";
 
 export default function Layout({ children, currentPageName }) {
   const { user, loading: isLoading, logout } = useAuthContext();
@@ -42,6 +43,7 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen bg-white">
+      <PerformanceOptimizer />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&family=Inter:wght@400;700&family=Lora:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Roboto+Mono&display=swap');
         

@@ -6,6 +6,7 @@ import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
 import { Star, BookOpen, ArrowRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import SEOHead from "@/components/seo/SEOHead";
 
 export default function BookReviews() {
   const [reviews, setReviews] = useState([]);
@@ -77,7 +78,16 @@ export default function BookReviews() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+      <SEOHead 
+        title="Book Reviews - Thoughtful Analysis & Recommendations | Personal Blog"
+        description="In-depth book reviews that challenge thinking, provide valuable insights, and help you discover your next great read. Honest analysis of books that matter."
+        keywords="book reviews, book recommendations, reading list, book analysis, literature reviews, thoughtful reading, book insights, reading guide"
+        url="https://yourblog.com/book-reviews"
+        type="website"
+        image="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&h=630&fit=crop"
+      />
+      <div className="min-h-screen bg-white">
       {/* Header */}
       <section className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-6xl mx-auto px-8">
@@ -208,5 +218,6 @@ export default function BookReviews() {
         </div>
       </section>
     </div>
+    </>
   );
 }
