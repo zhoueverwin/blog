@@ -30,17 +30,26 @@ const SEOHead = ({
     '@type': 'BlogPosting',
     headline: title,
     description: metaDescription,
-    image: image,
+    image: {
+      '@type': 'ImageObject',
+      url: image,
+      width: 1200,
+      height: 630
+    },
     author: {
       '@type': 'Person',
-      name: author
+      name: author,
+      url: 'https://yourblog.com/about'
     },
     publisher: {
       '@type': 'Organization',
       name: siteName,
+      url: 'https://yourblog.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://yourblog.com/logo.png'
+        url: 'https://yourblog.com/logo.png',
+        width: 200,
+        height: 200
       }
     },
     datePublished: publishedTime,
@@ -48,16 +57,27 @@ const SEOHead = ({
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url
-    }
+    },
+    url: url,
+    keywords: metaKeywords,
+    articleSection: section,
+    wordCount: title.split(' ').length + metaDescription.split(' ').length,
+    inLanguage: 'en-US'
   } : {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: siteName,
     url: 'https://yourblog.com',
+    description: metaDescription,
     potentialAction: {
       '@type': 'SearchAction',
       target: 'https://yourblog.com/search?q={search_term_string}',
       'query-input': 'required name=search_term_string'
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: siteName,
+      url: 'https://yourblog.com'
     }
   };
 
@@ -115,6 +135,59 @@ const SEOHead = ({
       <meta name="msapplication-TileColor" content="#000000" />
       <meta name="apple-mobile-web-app-title" content={siteName} />
       <meta name="application-name" content={siteName} />
+      
+      {/* Language and locale */}
+      <meta httpEquiv="content-language" content="en-US" />
+      <meta name="language" content="English" />
+      
+      {/* Additional Open Graph tags */}
+      <meta property="og:locale" content="en_US" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={title} />
+      
+      {/* Twitter additional tags */}
+      <meta name="twitter:image:alt" content={title} />
+      
+      {/* Article specific meta tags */}
+      {article && (
+        <>
+          <meta property="article:author" content={author} />
+          <meta property="article:publisher" content={siteName} />
+          <meta name="article:section" content={section || 'General'} />
+          <meta name="article:tag" content={metaKeywords} />
+        </>
+      )}
+      
+      {/* Breadcrumb structured data for better navigation */}
+      {article && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://yourblog.com'
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Blog',
+                item: 'https://yourblog.com/blog'
+              },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: title,
+                item: url
+              }
+            ]
+          })}
+        </script>
+      )}
     </Helmet>
   );
 };

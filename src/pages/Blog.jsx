@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { Search, Filter, Calendar, Clock, ArrowRight, BookOpen, Headphones, Play } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import SEOHead from "@/components/seo/SEOHead";
 
 export default function Blog() {
   const [posts, setPosts] = useState([]);
@@ -85,7 +86,15 @@ export default function Blog() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+      <SEOHead 
+        title="Blog - Articles, Reviews & Insights | Personal Blog"
+        description="Explore our collection of insightful articles, book reviews, podcasts, and videos on technology, personal growth, and ideas. Discover fresh perspectives and valuable content."
+        keywords="blog, articles, technology, book reviews, podcasts, videos, personal growth, insights, writing, analysis, reviews"
+        url="https://yourblog.com/blog"
+        type="website"
+      />
+      <div className="min-h-screen bg-white">
       {/* Header */}
       <section className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-6xl mx-auto px-8">
@@ -271,5 +280,6 @@ export default function Blog() {
         </div>
       </section>
     </div>
+    </>
   );
 }

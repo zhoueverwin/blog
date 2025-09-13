@@ -5,6 +5,7 @@ import { createPageUrl } from "@/utils";
 import { useAuthContext } from "@/context/AuthContext";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Clock, Star, BookOpen, Headphones, Play, Edit, Info } from "lucide-react";
+import SEOHead from "@/components/seo/SEOHead";
 
 export default function Post() {
   const [post, setPost] = useState(null);
@@ -119,9 +120,55 @@ export default function Post() {
 
   if (!post) return null;
 
+  // Generate SEO data
+  const getPostSEOData = () => {
+    const baseUrl = 'https://yourblog.com'; // Replace with your actual domain
+    const postUrl = `${baseUrl}/${post.slug}`;
+    const postImage = post.cover_image || post.og_image || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=630&fit=crop';
+    
+    // Generate focus keyword from title and tags
+    const focusKeyword = post.focus_keyword || post.title.toLowerCase().split(' ').slice(0, 3).join(' ');
+    
+    // Create optimized title (60 chars max)
+    const seoTitle = post.meta_title || `${post.title} | Personal Blog`;
+    
+    // Create optimized description (160 chars max)
+    const seoDescription = post.meta_description || post.excerpt || 
+      `${post.title} - ${post.type === 'review' ? 'Book review' : post.type === 'video' ? 'Video' : post.type === 'podcast' ? 'Podcast' : 'Article'} by Personal Blog. ${post.excerpt ? post.excerpt.substring(0, 100) + '...' : 'Read more insights and analysis.'}`;
+    
+    // Generate keywords from tags and content
+    const seoKeywords = [
+      focusKeyword,
+      ...(post.tags || []),
+      post.type,
+      'personal blog',
+      'insights',
+      'analysis'
+    ].join(', ');
+
+    return {
+      title: seoTitle,
+      description: seoDescription,
+      keywords: seoKeywords,
+      url: postUrl,
+      image: postImage,
+      canonicalUrl: postUrl,
+      publishedTime: post.created_at,
+      modifiedTime: post.updated_at,
+      tags: post.tags || [],
+      section: post.type,
+      article: true,
+      author: 'Your Name' // Replace with actual author name
+    };
+  };
+
+  const seoData = getPostSEOData();
+
   return (
-    <div className="bg-white">
-      <article className="max-w-4xl mx-auto px-8 py-16">
+    <>
+      <SEOHead {...seoData} />
+      <div className="bg-white">
+        <article className="max-w-4xl mx-auto px-8 py-16">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <div className="mb-12">
             <Link to={createPageUrl("Blog")} className="group flex items-center text-gray-500 hover:text-black transition-colors font-body mb-8">
@@ -226,5 +273,6 @@ export default function Post() {
         </motion.div>
       </article>
     </div>
+    </>
   );
 }

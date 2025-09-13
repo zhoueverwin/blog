@@ -6,6 +6,7 @@ import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
 import { Play, ArrowRight, Search, ExternalLink } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import SEOHead from "@/components/seo/SEOHead";
 
 export default function Videos() {
   const [videos, setVideos] = useState([]);
@@ -60,7 +61,15 @@ export default function Videos() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+      <SEOHead 
+        title="Video Content - Educational Videos & Insights | Personal Blog"
+        description="Discover curated videos, tutorials, and visual content on technology, personal growth, and insights. Watch educational videos and thought-provoking content."
+        keywords="videos, educational content, tutorials, technology videos, personal growth videos, insights, visual learning, YouTube videos"
+        url="https://yourblog.com/videos"
+        type="website"
+      />
+      <div className="min-h-screen bg-white">
       {/* Header */}
       <section className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-6xl mx-auto px-8">
@@ -221,5 +230,6 @@ export default function Videos() {
         </div>
       </section>
     </div>
+    </>
   );
 }
