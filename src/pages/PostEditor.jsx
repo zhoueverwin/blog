@@ -69,7 +69,7 @@ export default function PostEditor() {
       is_featured: false,
       tags: "",
       cover_image: "",
-      youtube_id: "",
+      youtube_embed: "",
       podcast_embed: "",
       book_rating: 3,
       book_author: "",
@@ -129,6 +129,7 @@ export default function PostEditor() {
       const post = await Post.findUnique(id);
       reset({
         ...post,
+        youtube_embed: post.youtube_id || '', // Map youtube_id to youtube_embed for the form
         tags: post.tags ? post.tags.join(', ') : '',
       });
       if (post.cover_image) {
@@ -162,29 +163,36 @@ export default function PostEditor() {
     setValue("cover_image", "", { shouldValidate: true });
   }
 
-  // Helper function to extract YouTube video ID from URL
-  const extractYouTubeId = (url) => {
-    if (!url) return url;
+  // Helper function to extract YouTube video ID from various formats
+  const extractYouTubeId = (input) => {
+    if (!input) return input;
     
-    // If it's already just an ID (no URL), return as is
-    if (!url.includes('youtube.com') && !url.includes('youtu.be')) {
-      return url;
+    // If it's already just an ID (no URL or embed code), return as is
+    if (!input.includes('youtube.com') && !input.includes('youtu.be') && !input.includes('<iframe')) {
+      return input;
+    }
+    
+    // Extract from embed code (iframe src)
+    const embedPattern = /src="https:\/\/www\.youtube\.com\/embed\/([^"&\n?#]+)/;
+    const embedMatch = input.match(embedPattern);
+    if (embedMatch) {
+      return embedMatch[1];
     }
     
     // Extract from various YouTube URL formats
-    const patterns = [
+    const urlPatterns = [
       /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/,
       /youtube\.com\/watch\?.*v=([^&\n?#]+)/
     ];
     
-    for (const pattern of patterns) {
-      const match = url.match(pattern);
+    for (const pattern of urlPatterns) {
+      const match = input.match(pattern);
       if (match) {
         return match[1];
       }
     }
     
-    return url; // Return original if no pattern matches
+    return input; // Return original if no pattern matches
   };
 
   const onSubmit = async (data) => {
@@ -199,11 +207,14 @@ export default function PostEditor() {
 
     const postData = {
       ...data,
-      youtube_id: data.youtube_id ? extractYouTubeId(data.youtube_id) : data.youtube_id,
+      youtube_id: data.youtube_embed ? extractYouTubeId(data.youtube_embed) : data.youtube_embed,
       tags: data.tags ? data.tags.split(',').map(tag => tag.trim()) : [],
       book_rating: data.book_rating ? parseInt(data.book_rating) : null,
       reading_time: Math.ceil(data.content.split(' ').length / 200),
     };
+    
+    // Remove the youtube_embed field from the final data since we only need youtube_id
+    delete postData.youtube_embed;
 
     console.log("Submitting post data:", postData);
     console.log("Is editing:", isEditing);
@@ -439,14 +450,20 @@ export default function PostEditor() {
             {selectedType === 'video' && (
               <Card>
                 <CardHeader><CardTitle className="font-heading">Video Details</CardTitle></CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
                   <div>
-                    <Label htmlFor="youtube_id" className="font-heading">YouTube Video ID</Label>
-                    <Input id="youtube_id" {...register("youtube_id")} className="mt-2 font-body" placeholder="dQw4w9WgXcQ or https://www.youtube.com/watch?v=dQw4w9WgXcQ" />
+                    <Label htmlFor="youtube_embed" className="font-heading">YouTube Embed Code or Video ID</Label>
+                    <Textarea 
+                      id="youtube_embed" 
+                      {...register("youtube_embed")} 
+                      className="mt-2 font-body h-32" 
+                      placeholder="Paste YouTube embed code or video ID here..."
+                    />
                     <p className="text-sm text-gray-500 mt-2 font-body">
-                      Extract the video ID from a YouTube URL. For example:
-                      <br />• From: <code className="bg-gray-100 px-1 rounded">https://www.youtube.com/watch?v=dQw4w9WgXcQ</code>
-                      <br />• Extract: <code className="bg-gray-100 px-1 rounded">dQw4w9WgXcQ</code>
+                      You can paste any of these formats:
+                      <br />• <strong>Video ID:</strong> <code className="bg-gray-100 px-1 rounded">dQw4w9WgXcQ</code>
+                      <br />• <strong>YouTube URL:</strong> <code className="bg-gray-100 px-1 rounded">https://www.youtube.com/watch?v=dQw4w9WgXcQ</code>
+                      <br />• <strong>Embed Code:</strong> <code className="bg-gray-100 px-1 rounded text-xs">&lt;iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"&gt;&lt;/iframe&gt;</code>
                     </p>
                   </div>
                 </CardContent>
