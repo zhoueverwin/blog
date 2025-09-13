@@ -20,7 +20,7 @@
     <meta property="og:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=630&fit=crop" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://yourblog.com" />
+    <meta property="og:url" content="https://zhoueverwin.com" />
     <meta property="og:locale" content="en_US" />
     
     <!-- Twitter -->
@@ -37,11 +37,35 @@
     <meta name="apple-mobile-web-app-title" content="Personal Blog" />
     <meta name="application-name" content="Personal Blog" />
     
-    <!-- CloudWatch RUM JavaScript Snippet -->
-    <script>
-      (function(n,o,t,c,r){c=window,c[r]=c[r]||function(){(c[r].q=c[r].q||[]).push(arguments)},c[r].l=1*new Date,t=o.createElement(n),t.async=1,t.src="https://www.cloudwatchrum.com/cwr.js",o=o.getElementsByTagName(n)[0],o.parentNode.insertBefore(t,o)}("script",document,"cwr"));
-      cwr('init', '0f55c809-e71c-42da-8206-388adf4c1ad5', 'us-east-1');
-    </script>
+        <!-- CloudWatch RUM JavaScript Snippet -->
+        <script>
+      (function (n, i, v, r, s, c, u, x, z) {
+        x = window.AwsRumClient = { q: [], n: n, i: i, v: v, r: r, c: c, u: u };
+        window[n] = function (c, p) {
+            x.q.push({ c: c, p: p });
+        };
+        z = document.createElement('script');
+        z.async = true;
+        z.src = s;
+        document.head.insertBefore(
+            z,
+            document.getElementsByTagName('script')[0]
+        );
+    })(
+        'cwr',
+        'b2e448da-8008-42db-ab17-2e1c9711e297',
+        '1.0.0',
+        'us-east-1',
+        'https://client.rum.us-east-1.amazonaws.com/1.x/cwr.js',
+        {
+            sessionSampleRate: 1,
+            identityPoolId: 'us-east-1:5880b558-b6cb-4358-a03d-f6efccd88d59',
+            endpoint: 'https://dataplane.rum.us-east-1.amazonaws.com',
+            telemetries: ['errors', 'http', 'performance'],
+            allowCookies: true
+        }
+    );
+        </script>
   </head>
   <body>
     <div id="root"></div>

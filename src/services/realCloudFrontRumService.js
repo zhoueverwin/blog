@@ -4,7 +4,7 @@ import { RUMClient, GetAppMonitorDataCommand } from '@aws-sdk/client-rum';
 class RealCloudFrontRumService {
   
   // CloudWatch RUM App Monitor ID
-  static APP_MONITOR_ID = '0f55c809-e71c-42da-8206-388adf4c1ad5';
+  static APP_MONITOR_ID = 'b2e448da-8008-42db-ab17-2e1c9711e297';
   static REGION = 'us-east-1';
   
   static rumClient = new RUMClient({ 

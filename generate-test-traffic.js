@@ -2,7 +2,7 @@
 import fetch from 'node-fetch';
 
 const WEBSITE_URL = 'https://zhoueverwin.com'; // Replace with your actual domain
-const PAGES = ['/', '/blog', '/about', '/bookreviews', '/podcasts', '/videos'];
+const PAGES = ['/']; // Only hit the home page since other routes return 404
 
 async function generateTestTraffic() {
   console.log('🚀 Generating test traffic for CloudWatch RUM...\n');

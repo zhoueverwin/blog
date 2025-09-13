@@ -30,6 +30,10 @@ class CloudFrontMetricsService {
                   {
                     Name: 'DistributionId',
                     Value: this.DISTRIBUTION_ID
+                  },
+                  {
+                    Name: 'Region',
+                    Value: 'Global'
                   }
                 ]
               },
@@ -48,6 +52,10 @@ class CloudFrontMetricsService {
                   {
                     Name: 'DistributionId',
                     Value: this.DISTRIBUTION_ID
+                  },
+                  {
+                    Name: 'Region',
+                    Value: 'Global'
                   }
                 ]
               },
@@ -66,6 +74,10 @@ class CloudFrontMetricsService {
                   {
                     Name: 'DistributionId',
                     Value: this.DISTRIBUTION_ID
+                  },
+                  {
+                    Name: 'Region',
+                    Value: 'Global'
                   }
                 ]
               },
@@ -84,6 +96,10 @@ class CloudFrontMetricsService {
                   {
                     Name: 'DistributionId',
                     Value: this.DISTRIBUTION_ID
+                  },
+                  {
+                    Name: 'Region',
+                    Value: 'Global'
                   }
                 ]
               },
@@ -102,6 +118,10 @@ class CloudFrontMetricsService {
                   {
                     Name: 'DistributionId',
                     Value: this.DISTRIBUTION_ID
+                  },
+                  {
+                    Name: 'Region',
+                    Value: 'Global'
                   }
                 ]
               },

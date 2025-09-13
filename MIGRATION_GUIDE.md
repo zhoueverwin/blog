@@ -15,8 +15,8 @@ npm install @supabase/supabase-js
 ### 2. Update Environment Variables
 Create/update your `.env` file:
 ```env
-VITE_SUPABASE_URL=https://mcgrvexdrjkawtfxqckf.supabase.co
-VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=your-supabase-anon-key-here
 ```
 
 ### 3. Replace Base44 Imports
