@@ -24,22 +24,55 @@ const PerformanceOptimizer = () => {
 
     // Add performance monitoring
     const addPerformanceMonitoring = () => {
-      // Monitor Core Web Vitals
-      if ('web-vital' in window) {
-        import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
-          getCLS(console.log);
-          getFID(console.log);
-          getFCP(console.log);
-          getLCP(console.log);
-          getTTFB(console.log);
-        });
-      }
-
       // Monitor page load time
       window.addEventListener('load', () => {
         const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
         console.log(`Page load time: ${loadTime}ms`);
       });
+
+      // Monitor Core Web Vitals using native APIs
+      if ('PerformanceObserver' in window) {
+        // Monitor Largest Contentful Paint (LCP)
+        try {
+          const lcpObserver = new PerformanceObserver((list) => {
+            const entries = list.getEntries();
+            const lastEntry = entries[entries.length - 1];
+            console.log('LCP:', lastEntry.startTime);
+          });
+          lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
+        } catch (e) {
+          console.log('LCP monitoring not supported');
+        }
+
+        // Monitor First Input Delay (FID)
+        try {
+          const fidObserver = new PerformanceObserver((list) => {
+            const entries = list.getEntries();
+            entries.forEach((entry) => {
+              console.log('FID:', entry.processingStart - entry.startTime);
+            });
+          });
+          fidObserver.observe({ entryTypes: ['first-input'] });
+        } catch (e) {
+          console.log('FID monitoring not supported');
+        }
+
+        // Monitor Cumulative Layout Shift (CLS)
+        try {
+          let clsValue = 0;
+          const clsObserver = new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              if (!entry.hadRecentInput) {
+                clsValue += entry.value;
+              }
+            }
+            console.log('CLS:', clsValue);
+          });
+          clsObserver.observe({ entryTypes: ['layout-shift'] });
+        } catch (e) {
+          console.log('CLS monitoring not supported');
+        }
+      }
     };
 
     // Optimize images
