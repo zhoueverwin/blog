@@ -122,12 +122,12 @@ export default function Post() {
 
   // Generate SEO data
   const getPostSEOData = () => {
-    const baseUrl = 'https://yourblog.com'; // Replace with your actual domain
+    const baseUrl = 'https://zhoueverwin.com'; // Updated to your actual domain
     const postUrl = `${baseUrl}/${post.slug}`;
     const postImage = post.cover_image || post.og_image || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=630&fit=crop';
     
-    // Clean up hashtag titles for better SEO
-    const cleanTitle = post.title ? post.title.replace(/^#+/, '').trim() : 'Untitled Post';
+    // Clean up hashtag titles for better SEO - remove all hashtags and clean up spaces
+    const cleanTitle = post.title ? post.title.replace(/#+/g, '').replace(/\s+/g, ' ').trim() : 'Untitled Post';
     
     // Generate focus keyword from title and tags
     const focusKeyword = post.focus_keyword || cleanTitle.toLowerCase().split(' ').slice(0, 3).join(' ');
@@ -163,7 +163,7 @@ export default function Post() {
       section: post.type || 'article',
       article: true,
       type: 'article', // Add this to ensure og:type is set correctly
-      author: 'Your Name' // Replace with actual author name
+      author: 'Zhou Everwin' // Updated to your actual name
     };
   };
 

@@ -83,7 +83,7 @@ export default function BookReviews() {
         title="Book Reviews - Thoughtful Analysis & Recommendations | Personal Blog"
         description="In-depth book reviews that challenge thinking, provide valuable insights, and help you discover your next great read. Honest analysis of books that matter."
         keywords="book reviews, book recommendations, reading list, book analysis, literature reviews, thoughtful reading, book insights, reading guide"
-        url="https://yourblog.com/book-reviews"
+        url="https://zhoueverwin.com/book-reviews"
         type="website"
         image="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&h=630&fit=crop"
       />

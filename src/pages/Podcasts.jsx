@@ -197,7 +197,7 @@ export default function Podcasts() {
         title="Podcast Recommendations - Curated Conversations & Insights | Personal Blog"
         description="Discover handpicked podcast episodes that challenge thinking, provide valuable insights, and spark meaningful conversations. Curated recommendations for personal growth and learning."
         keywords="podcast recommendations, curated podcasts, meaningful conversations, personal growth podcasts, learning podcasts, insightful discussions, podcast episodes"
-        url="https://yourblog.com/podcasts"
+        url="https://zhoueverwin.com/podcasts"
         type="website"
         image="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1200&h=630&fit=crop"
       />

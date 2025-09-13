@@ -66,7 +66,7 @@ export default function Videos() {
         title="Video Content - Educational Videos & Insights | Personal Blog"
         description="Discover curated videos, tutorials, and visual content on technology, personal growth, and insights. Watch educational videos and thought-provoking content."
         keywords="videos, educational content, tutorials, technology videos, personal growth videos, insights, visual learning, YouTube videos"
-        url="https://yourblog.com/videos"
+        url="https://zhoueverwin.com/videos"
         type="website"
       />
       <div className="min-h-screen bg-white">

@@ -61,7 +61,7 @@ export default function Home() {
         title="Personal Blog - Thoughtful Writing & Insights"
         description="Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth. Discover fresh perspectives and valuable content."
         keywords="blog, technology, book reviews, podcasts, personal growth, insights, articles, writing"
-        url="https://yourblog.com"
+        url="https://zhoueverwin.com"
       />
       <div className="min-h-screen">
       {/* Hero Section */}

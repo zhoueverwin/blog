@@ -301,7 +301,7 @@ export default function Layout({ children, currentPageName }) {
         <div className="max-w-7xl mx-auto px-8">
           <div className="flex items-center justify-between h-20">
             <Link to="/" className="font-heading font-bold text-2xl tracking-tight whitespace-nowrap">
-              Personal Blog
+              Zhou Everwin Blog
             </Link>
             
             <div className="flex items-center">
@@ -374,7 +374,7 @@ export default function Layout({ children, currentPageName }) {
         <div className="px-6">
           <div className="flex items-center justify-between h-16">
             <Link to="/" className="font-heading font-bold text-xl tracking-tight whitespace-nowrap">
-              Personal Blog
+              Zhou Everwin Blog
             </Link>
             
             <button
@@ -508,7 +508,7 @@ export default function Layout({ children, currentPageName }) {
         <div className="max-w-7xl mx-auto px-8 py-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             <div>
-              <h3 className="font-heading font-bold text-2xl mb-6">Personal Blog</h3>
+              <h3 className="font-heading font-bold text-2xl mb-6">Zhou Everwin Blog</h3>
               <p className="font-body text-gray-300 leading-relaxed">
                 Sharing thoughts, insights, and discoveries through writing, reviews, and conversations.
               </p>
@@ -547,7 +547,7 @@ export default function Layout({ children, currentPageName }) {
           
           <div className="border-t border-gray-800 mt-12 pt-8 text-center">
             <p className="font-body text-gray-400">
-              © 2024 Personal Blog. Crafted with attention to detail.
+              © 2024 Zhou Everwin Blog. Crafted with attention to detail.
             </p>
           </div>
         </div>

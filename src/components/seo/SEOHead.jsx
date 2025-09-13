@@ -5,9 +5,9 @@ const SEOHead = ({
   title = 'Personal Blog - Thoughtful Writing & Insights',
   description = 'Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth.',
   keywords = 'blog, technology, book reviews, podcasts, personal growth, insights',
-  author = 'Author Name',
+  author = 'Zhou Everwin',
   image = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=630&fit=crop',
-  url = 'https://yourblog.com',
+  url = 'https://zhoueverwin.com',
   type = 'website',
   publishedTime,
   modifiedTime,
@@ -18,8 +18,8 @@ const SEOHead = ({
   nofollow = false,
   article = false
 }) => {
-  const siteName = 'Personal Blog';
-  const twitterHandle = '@yourhandle';
+  const siteName = 'Zhou Everwin Blog';
+  const twitterHandle = '@zhoueverwin';
   const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
   
   const metaDescription = description || 'Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth.';
@@ -41,25 +41,25 @@ const SEOHead = ({
     author: {
       '@type': 'Person',
       name: author,
-      url: 'https://yourblog.com/about',
+      url: 'https://zhoueverwin.com/about',
       sameAs: [
-        'https://twitter.com/yourhandle',
-        'https://linkedin.com/in/yourprofile'
+        'https://twitter.com/zhoueverwin',
+        'https://linkedin.com/in/zhoueverwin'
       ]
     },
     publisher: {
       '@type': 'Organization',
       name: siteName,
-      url: 'https://yourblog.com',
+      url: 'https://zhoueverwin.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://yourblog.com/logo.png',
+        url: 'https://zhoueverwin.com/logo.png',
         width: 200,
         height: 200
       },
       sameAs: [
-        'https://twitter.com/yourhandle',
-        'https://linkedin.com/company/yourblog'
+        'https://twitter.com/zhoueverwin',
+        'https://linkedin.com/company/zhoueverwin'
       ]
     },
     datePublished: publishedTime,
@@ -76,33 +76,33 @@ const SEOHead = ({
     isPartOf: {
       '@type': 'WebSite',
       name: siteName,
-      url: 'https://yourblog.com'
+      url: 'https://zhoueverwin.com'
     }
   } : {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: siteName,
-    url: 'https://yourblog.com',
+    url: 'https://zhoueverwin.com',
     description: metaDescription,
     potentialAction: {
       '@type': 'SearchAction',
-      target: 'https://yourblog.com/search?q={search_term_string}',
+      target: 'https://zhoueverwin.com/search?q={search_term_string}',
       'query-input': 'required name=search_term_string'
     },
     publisher: {
       '@type': 'Organization',
       name: siteName,
-      url: 'https://yourblog.com',
+      url: 'https://zhoueverwin.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://yourblog.com/logo.png',
+        url: 'https://zhoueverwin.com/logo.png',
         width: 200,
         height: 200
       }
     },
     sameAs: [
-      'https://twitter.com/yourhandle',
-      'https://linkedin.com/company/yourblog'
+      'https://twitter.com/zhoueverwin',
+      'https://linkedin.com/company/zhoueverwin'
     ]
   };
 
@@ -195,13 +195,13 @@ const SEOHead = ({
                 '@type': 'ListItem',
                 position: 1,
                 name: 'Home',
-                item: 'https://yourblog.com'
+                item: 'https://zhoueverwin.com'
               },
               {
                 '@type': 'ListItem',
                 position: 2,
                 name: 'Blog',
-                item: 'https://yourblog.com/blog'
+                item: 'https://zhoueverwin.com/blog'
               },
               {
                 '@type': 'ListItem',

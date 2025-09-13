@@ -49,7 +49,7 @@ export default function About() {
         title="About Me - Personal Blog Author"
         description="Learn more about the author behind the blog. Discover my background, interests, and what drives me to share insights on technology, books, and personal growth."
         keywords="about author, blog writer, technology enthusiast, book reviewer, personal growth"
-        url="https://yourblog.com/about"
+        url="https://zhoueverwin.com/about"
       />
       <div className="min-h-screen bg-white">
       {/* Hero Section */}

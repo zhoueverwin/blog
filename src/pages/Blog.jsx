@@ -91,7 +91,7 @@ export default function Blog() {
         title="Blog - Articles, Reviews & Insights | Personal Blog"
         description="Explore our collection of insightful articles, book reviews, podcasts, and videos on technology, personal growth, and ideas. Discover fresh perspectives and valuable content."
         keywords="blog, articles, technology, book reviews, podcasts, videos, personal growth, insights, writing, analysis, reviews"
-        url="https://yourblog.com/blog"
+        url="https://zhoueverwin.com/blog"
         type="website"
       />
       <div className="min-h-screen bg-white">

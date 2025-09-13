@@ -1,7 +1,7 @@
 // Dynamic Sitemap Generator for SEO
 import { Post } from '@/api/supabaseEntities';
 
-const SITE_URL = 'https://yourblog.com';
+const SITE_URL = 'https://zhoueverwin.com';
 
 // Static pages that should always be in sitemap
 const STATIC_PAGES = [
