@@ -4,11 +4,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Post, ContactSubmission } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
-import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Edit3, Mail, User as UserIcon } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, FileText, CheckCircle, Edit3, Mail, User as UserIcon, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { useAuthContext } from "@/context/AuthContext";
+import AnalyticsDashboard from "@/components/analytics/AnalyticsDashboard";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,6 +27,7 @@ export default function Dashboard() {
   const [isLoading, setIsLoading] = useState(true);
   const [stats, setStats] = useState({ total: 0, published: 0, drafts: 0 });
   const [messageStats, setMessageStats] = useState({ unread: 0 });
+  const [activeTab, setActiveTab] = useState('content'); // 'content' or 'analytics'
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuthContext();
 
@@ -93,7 +95,7 @@ export default function Dashboard() {
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12"
+          className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8"
         >
           <div>
             <h1 className="font-heading font-bold text-4xl mb-2">Dashboard</h1>
@@ -115,7 +117,48 @@ export default function Dashboard() {
           </div>
         </motion.div>
 
-        {/* Stats Cards */}
+        {/* Tab Navigation */}
+        <div className="flex border-b border-gray-200 mb-8">
+          <button
+            onClick={() => setActiveTab('content')}
+            className={`px-4 py-3 font-body font-medium text-sm ${
+              activeTab === 'content'
+                ? 'text-black border-b-2 border-black'
+                : 'text-gray-500 hover:text-gray-700'
+            }`}
+          >
+            Content Management
+          </button>
+          <button
+            onClick={() => setActiveTab('analytics')}
+            className={`px-4 py-3 font-body font-medium text-sm ${
+              activeTab === 'analytics'
+                ? 'text-black border-b-2 border-black'
+                : 'text-gray-500 hover:text-gray-700'
+            }`}
+          >
+            <span className="flex items-center">
+              <BarChart3 className="w-4 h-4 mr-2" />
+              CloudFront RUM Analytics
+            </span>
+          </button>
+        </div>
+
+        {/* Analytics Dashboard */}
+        {activeTab === 'analytics' && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <AnalyticsDashboard />
+          </motion.div>
+        )}
+
+        {/* Content Management (original dashboard) */}
+        {activeTab === 'content' && (
+          <>
+            {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="bg-white p-8 rounded-2xl border border-gray-100">
             <div className="flex items-center justify-between">
@@ -225,6 +268,8 @@ export default function Dashboard() {
             </Table>
           </div>
         </motion.div>
+          </>
+        )}
       </div>
     </div>
   );
