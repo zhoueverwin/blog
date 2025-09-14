@@ -94,6 +94,7 @@ This document outlines the comprehensive technology stack used in the Ink Insigh
 - **Input validation** - Comprehensive form validation with Zod
 
 ### Infrastructure Security
+- **AWS WAF** - Web application firewall with Bot Control and rate limiting (ACTIVE)
 - **CloudFront security headers** - Enhanced security headers
 - **S3 bucket policies** - Secure static asset delivery
 
