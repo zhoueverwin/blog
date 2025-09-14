@@ -1,6 +1,6 @@
 # Personal Blog
 
-A modern, responsive personal blog built with React, Vite, and Tailwind CSS, featuring comprehensive analytics and CloudFront RUM integration.
+A modern, responsive personal blog built with React, Vite, and Tailwind CSS, featuring content management and basic analytics.
 
 ## Features
 
@@ -9,8 +9,8 @@ A modern, responsive personal blog built with React, Vite, and Tailwind CSS, fea
 - **SEO Optimized**: Built-in SEO features and meta tag management
 - **Performance**: Fast loading with Vite and optimized assets
 - **Authentication**: Secure user authentication system
-- **Analytics Dashboard**: Real-time CloudFront RUM analytics and metrics
-- **CloudFront Integration**: Direct CloudFront distribution metrics
+- **Analytics Dashboard**: Basic analytics visualization with mock data
+- **CloudFront Integration**: CDN delivery with S3 hosting
 
 ## Running the app
 
@@ -25,21 +25,15 @@ npm run dev
 npm run build
 ```
 
-## Analytics Setup
+## Analytics
 
-The blog includes a comprehensive analytics dashboard with:
-- CloudFront operational metrics
-- CloudWatch RUM user experience data
-- Real-time visitor tracking
-- Geographic distribution
-- Device and browser analytics
-
-See `CLOUDWATCH_RUM_SETUP.md` for detailed setup instructions.
+The blog includes an analytics dashboard with:
+- Basic page view tracking
+- Mock data visualization
+- Infrastructure ready for CloudFront RUM integration
 
 ## Deployment
 
 ```bash
 npm run deploy:prod
 ```
-
-For more information and support, please contact Base44 support at app@base44.com.

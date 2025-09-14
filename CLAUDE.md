@@ -20,7 +20,7 @@ npm run preview
 
 ## Architecture Overview
 
-This is a **Vite + React** application that serves as a personal blog/portfolio platform built on the **Base44** backend-as-a-service platform.
+This is a **Vite + React** application that serves as a personal blog/portfolio platform built on **Supabase** for backend services.
 
 ### Key Technologies
 - **Frontend**: React 18, Vite 6, Tailwind CSS
@@ -29,15 +29,15 @@ This is a **Vite + React** application that serves as a personal blog/portfolio 
 - **Forms**: React Hook Form with Zod validation
 - **Rich Text Editor**: React Quill with custom font support
 - **Animations**: Framer Motion
-- **Backend Integration**: @base44/sdk for API communication
+- **Backend Integration**: Supabase for database, auth, and storage
 
 ### Project Structure
 ```
 src/
-├── api/                 # Base44 API integration
-│   ├── base44Client.js  # Base44 client configuration
-│   ├── entities.js      # Data entities (Post, ContactSubmission, AuthorProfile)
-│   └── integrations.js  # API integrations (LLM, email, file upload)
+├── api/                 # API integration
+│   ├── supabaseClient.js  # Supabase client configuration
+│   ├── supabaseEntities.js # Data entities (Post, ContactSubmission, AuthorProfile)
+│   └── analyticsApi.js    # Analytics API integration
 ├── components/          # Reusable UI components
 │   ├── ui/             # Radix-based UI primitives
 │   ├── seo/            # SEO-related components
@@ -51,14 +51,12 @@ src/
 └── utils/              # Utility functions
 ```
 
-### Base44 Integration
+### Supabase Integration
 
-The app uses Base44 SDK for:
+The app uses Supabase for:
 - **Authentication**: User management and login flows
 - **Data Storage**: Post, contact submissions, author profiles
-- **File Uploads**: Image and file handling
-- **AI Integration**: LLM capabilities via Core.InvokeLLM
-- **Email**: SendEmail integration for notifications
+- **File Uploads**: Image and file handling via Supabase Storage
 
 ### Key Features
 - Multi-page blog with different content types (blog, review, podcast, video)
@@ -81,13 +79,13 @@ Pages are dynamically routed based on URL pathnames. The routing logic in `src/p
 
 ### Development Patterns
 - Components use React hooks for state management
-- API calls are handled through Base44 SDK entities
+- API calls are handled through Supabase client
 - Form validation with React Hook Form and custom validation
 - Error boundaries and loading states throughout
 - TypeScript-like patterns with JSDoc comments
 
 ### Important Files
-- `src/api/base44Client.js`: Base44 SDK configuration
+- `src/api/supabaseClient.js`: Supabase client configuration
 - `src/pages/Layout.jsx`: Main layout with navigation and auth
 - `src/pages/PostEditor.jsx`: Rich content editor
 - `src/components/seo/`: SEO optimization components
