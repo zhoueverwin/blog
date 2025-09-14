@@ -25,7 +25,6 @@ import ProfileEditor from "./ProfileEditor";
 import Login from "./Login";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
-import { AuthProvider } from "@/context/AuthContext";
 
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 
@@ -131,13 +130,11 @@ function PagesContent() {
 
 export default function Pages() {
     return (
-        <AuthProvider>
-            <Router>
-                <Routes>
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/*" element={<PagesContent />} />
-                </Routes>
-            </Router>
-        </AuthProvider>
+        <Router>
+            <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/*" element={<PagesContent />} />
+            </Routes>
+        </Router>
     );
 }

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { useAuthContext } from "@/context/AuthContext";
-import AnalyticsDashboard from "@/components/analytics/AnalyticsDashboard";
+import SimpleAnalyticsDashboard from "@/components/analytics/SimpleAnalyticsDashboard";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -151,7 +151,7 @@ export default function Dashboard() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <AnalyticsDashboard />
+            <SimpleAnalyticsDashboard />
           </motion.div>
         )}
 

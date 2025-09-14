@@ -8,11 +8,15 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuthContext } from "@/context/AuthContext";
 import PerformanceOptimizer from "@/components/seo/PerformanceOptimizer";
+import usePageTracking from "@/hooks/usePageTracking";
 
 export default function Layout({ children, currentPageName }) {
   const { user, loading: isLoading, logout } = useAuthContext();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  
+  // Track page views
+  usePageTracking();
 
   const handleLogout = () => {
     logout();
@@ -41,29 +45,7 @@ export default function Layout({ children, currentPageName }) {
     return false;
   };
 
-  useEffect(() => {
-    // CloudFront RUM JavaScript snippet
-    const script = document.createElement('script');
-    script.src = 'https://rum.aws.amazonaws.com/1.16.1/cwr.js';
-    script.async = true;
-    script.onload = () => {
-      window.cwr('init', {
-        appMonitorId: '7f8a4088-96c2-445a-bac4-bb3a076248f4',
-        appMonitorRegion: 'us-east-1',
-        allowCookies: true,
-        sessionSampleRate: 1.0,
-        enableXRay: false,
-        telemetries: ['errors', 'performance', 'http']
-      });
-    };
-    document.head.appendChild(script);
-
-    return () => {
-      if (document.head.contains(script)) {
-        document.head.removeChild(script);
-      }
-    };
-  }, []);
+  // Removed CloudFront RUM - now using PostHog and custom analytics
 
   return (
     <div className="min-h-screen bg-white">
