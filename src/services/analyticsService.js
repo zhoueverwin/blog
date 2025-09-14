@@ -16,6 +16,9 @@ class AnalyticsService {
     }
 
     try {
+      // Get location data
+      const locationData = await this.getLocationData()
+      
       const payload = {
         event: 'page_view',
         timestamp: new Date().toISOString(),
@@ -33,7 +36,8 @@ class AnalyticsService {
           height: typeof window !== 'undefined' ? window.innerHeight : 0
         },
         sessionId: this.getSessionId(),
-        userId: this.getUserId()
+        userId: this.getUserId(),
+        location: locationData
       }
 
       const response = await fetch(`${this.apiEndpoint}/analytics`, {
@@ -106,6 +110,52 @@ class AnalyticsService {
   // Get user ID (if available)
   getUserId() {
     return localStorage.getItem('user_id') || 'anonymous'
+  }
+
+  // Get location data using IP geolocation
+  async getLocationData() {
+    try {
+      // Check if we already have location data in session storage
+      const cachedLocation = sessionStorage.getItem('analytics_location')
+      if (cachedLocation) {
+        return JSON.parse(cachedLocation)
+      }
+
+      // Use a free IP geolocation service
+      const response = await fetch('https://ipapi.co/json/')
+      if (!response.ok) {
+        throw new Error('Location service unavailable')
+      }
+
+      const locationData = await response.json()
+      
+      // Cache the location data for the session
+      const locationInfo = {
+        country: locationData.country_name || 'Unknown',
+        countryCode: locationData.country_code || 'XX',
+        region: locationData.region || 'Unknown',
+        city: locationData.city || 'Unknown',
+        timezone: locationData.timezone || 'Unknown',
+        latitude: locationData.latitude || null,
+        longitude: locationData.longitude || null,
+        ip: locationData.ip || 'Unknown'
+      }
+
+      sessionStorage.setItem('analytics_location', JSON.stringify(locationInfo))
+      return locationInfo
+    } catch (error) {
+      console.warn('Failed to get location data:', error)
+      return {
+        country: 'Unknown',
+        countryCode: 'XX',
+        region: 'Unknown',
+        city: 'Unknown',
+        timezone: 'Unknown',
+        latitude: null,
+        longitude: null,
+        ip: 'Unknown'
+      }
+    }
   }
 
   // Fallback data for development

@@ -59,6 +59,8 @@ async function handleAnalyticsEvent(event) {
         gsi1sk: `EVENT#${body.event}#${timestamp}`,
         gsi2pk: `PAGE#${body.pathname || 'unknown'}`,
         gsi2sk: `EVENT#${timestamp}`,
+        gsi3pk: `COUNTRY#${body.location?.country || 'Unknown'}`,
+        gsi3sk: `EVENT#${timestamp}`,
         event: body.event,
         timestamp: timestamp,
         date: date,
@@ -71,6 +73,7 @@ async function handleAnalyticsEvent(event) {
         viewport: body.viewport,
         sessionId: body.sessionId,
         userId: body.userId,
+        location: body.location || {},
         ttl: Math.floor(Date.now() / 1000) + (365 * 24 * 60 * 60) // 1 year TTL
     };
 
@@ -115,6 +118,9 @@ async function handleAnalyticsQuery(event) {
     
     // Query time series data
     const timeSeries = await getTimeSeriesData(startTime, endTime);
+    
+    // Query location data
+    const locations = await getLocationData(startTime, endTime);
 
     const analyticsData = {
         pageViews: {
@@ -126,6 +132,7 @@ async function handleAnalyticsQuery(event) {
         pages: topPages,
         devices: devices,
         browsers: browsers,
+        locations: locations,
         timeSeries: timeSeries,
         lastUpdated: new Date().toISOString()
     };
@@ -330,4 +337,51 @@ async function getTimeSeriesData(startTime, endTime) {
     return Object.entries(hourlyCounts)
         .map(([time, count]) => ({ time, count }))
         .sort((a, b) => new Date(a.time) - new Date(b.time));
+}
+
+// Get location data
+async function getLocationData(startTime, endTime) {
+    const result = await dynamodb.scan({
+        TableName: TABLE_NAME,
+        FilterExpression: 'event = :event AND #ts BETWEEN :start AND :end',
+        ExpressionAttributeNames: {
+            '#ts': 'timestamp'
+        },
+        ExpressionAttributeValues: {
+            ':event': 'page_view',
+            ':start': startTime.toISOString(),
+            ':end': endTime.toISOString()
+        }
+    }).promise();
+
+    // Group by country
+    const countryCounts = {};
+    const cityCounts = {};
+    const regionCounts = {};
+
+    result.Items?.forEach(item => {
+        const location = item.location || {};
+        const country = location.country || 'Unknown';
+        const city = location.city || 'Unknown';
+        const region = location.region || 'Unknown';
+
+        countryCounts[country] = (countryCounts[country] || 0) + 1;
+        cityCounts[city] = (cityCounts[city] || 0) + 1;
+        regionCounts[region] = (regionCounts[region] || 0) + 1;
+    });
+
+    return {
+        countries: Object.entries(countryCounts)
+            .map(([name, count]) => ({ name, count }))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 10),
+        cities: Object.entries(cityCounts)
+            .map(([name, count]) => ({ name, count }))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 10),
+        regions: Object.entries(regionCounts)
+            .map(([name, count]) => ({ name, count }))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 10)
+    };
 }

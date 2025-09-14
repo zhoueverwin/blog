@@ -12,6 +12,7 @@ const SimpleAnalyticsDashboard = () => {
     pages: [],
     devices: [],
     browsers: [],
+    locations: { countries: [], cities: [], regions: [] },
     timeSeries: [],
     lastUpdated: null
   })
@@ -181,6 +182,75 @@ const SimpleAnalyticsDashboard = () => {
             ) : (
               <p className="text-muted-foreground text-center py-4">
                 No browser data available
+              </p>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Location Analytics */}
+      <div className="grid gap-4 md:grid-cols-3">
+        <Card>
+          <CardHeader>
+            <CardTitle>Countries</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {analyticsData.locations.countries.length > 0 ? (
+              <div className="space-y-2">
+                {analyticsData.locations.countries.map((country, index) => (
+                  <div key={index} className="flex items-center justify-between">
+                    <span className="text-sm">{country.name}</span>
+                    <Badge variant="outline">{country.count}</Badge>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-muted-foreground text-center py-4">
+                No location data available
+              </p>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Cities</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {analyticsData.locations.cities.length > 0 ? (
+              <div className="space-y-2">
+                {analyticsData.locations.cities.map((city, index) => (
+                  <div key={index} className="flex items-center justify-between">
+                    <span className="text-sm">{city.name}</span>
+                    <Badge variant="outline">{city.count}</Badge>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-muted-foreground text-center py-4">
+                No city data available
+              </p>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Regions</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {analyticsData.locations.regions.length > 0 ? (
+              <div className="space-y-2">
+                {analyticsData.locations.regions.map((region, index) => (
+                  <div key={index} className="flex items-center justify-between">
+                    <span className="text-sm">{region.name}</span>
+                    <Badge variant="outline">{region.count}</Badge>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-muted-foreground text-center py-4">
+                No region data available
               </p>
             )}
           </CardContent>
