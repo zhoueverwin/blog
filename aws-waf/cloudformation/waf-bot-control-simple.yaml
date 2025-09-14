@@ -1,0 +1,279 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'AWS WAF Bot Control with Custom Rules, CAPTCHA, and Rate Limiting for Ink Insight Blog'
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: ink-insight
+    Description: Name of the project, used as a prefix for resources.
+  
+  Environment:
+    Type: String
+    Default: prod
+    AllowedValues:
+      - dev
+      - prod
+      - staging
+    Description: The deployment environment (e.g., dev, prod).
+  
+  CloudFrontDistributionId:
+    Type: String
+    Description: CloudFront Distribution ID to protect
+    Default: E1N3PC6XPYD02W
+  
+  RateLimitPerMinute:
+    Type: Number
+    Default: 100
+    Description: Maximum requests per minute per IP
+  
+  RateLimitPerHour:
+    Type: Number
+    Default: 1000
+    Description: Maximum requests per hour per IP
+
+Resources:
+  # WAF Web ACL
+  WebACL:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: !Sub "${ProjectName}-waf-${Environment}"
+      Description: 'WAF Web ACL with Bot Control, Rate Limiting, and Custom Rules'
+      Scope: CLOUDFRONT
+      DefaultAction:
+        Allow: {}
+      
+      Rules:
+        # 1. AWS Managed Bot Control Rule
+        - Name: AWSManagedRulesBotControlRuleSet
+          Priority: 1
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesBotControlRuleSet
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: BotControlRuleSet
+        
+        # 2. Rate Limiting Rule - Per Minute
+        - Name: RateLimitPerMinute
+          Priority: 2
+          Action:
+            Block: {}
+          Statement:
+            RateBasedStatement:
+              Limit: !Ref RateLimitPerMinute
+              AggregateKeyType: IP
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: RateLimitPerMinute
+        
+        # 3. Rate Limiting Rule - Per Hour
+        - Name: RateLimitPerHour
+          Priority: 3
+          Action:
+            Block: {}
+          Statement:
+            RateBasedStatement:
+              Limit: !Ref RateLimitPerHour
+              AggregateKeyType: IP
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: RateLimitPerHour
+        
+        # 4. Block Requests with No User Agent
+        - Name: BlockNoUserAgent
+          Priority: 4
+          Action:
+            Block: {}
+          Statement:
+            NotStatement:
+              Statement:
+                ByteMatchStatement:
+                  SearchString: '.'
+                  FieldToMatch:
+                    SingleHeader:
+                      Name: user-agent
+                  TextTransformations:
+                    - Priority: 0
+                      Type: NONE
+                  PositionalConstraint: CONTAINS
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: BlockNoUserAgent
+        
+        # 5. Block Suspicious User Agents
+        - Name: BlockSuspiciousUserAgents
+          Priority: 5
+          Action:
+            Block: {}
+          Statement:
+            OrStatement:
+              Statements:
+                - ByteMatchStatement:
+                    SearchString: 'bot'
+                    FieldToMatch:
+                      SingleHeader:
+                        Name: user-agent
+                    TextTransformations:
+                      - Priority: 0
+                        Type: LOWERCASE
+                    PositionalConstraint: CONTAINS
+                - ByteMatchStatement:
+                    SearchString: 'crawler'
+                    FieldToMatch:
+                      SingleHeader:
+                        Name: user-agent
+                    TextTransformations:
+                      - Priority: 0
+                        Type: LOWERCASE
+                    PositionalConstraint: CONTAINS
+                - ByteMatchStatement:
+                    SearchString: 'spider'
+                    FieldToMatch:
+                      SingleHeader:
+                        Name: user-agent
+                    TextTransformations:
+                      - Priority: 0
+                        Type: LOWERCASE
+                    PositionalConstraint: CONTAINS
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: BlockSuspiciousUserAgents
+        
+        # 6. Allow Legitimate Bots
+        - Name: AllowLegitimateBots
+          Priority: 6
+          Action:
+            Allow: {}
+          Statement:
+            OrStatement:
+              Statements:
+                - ByteMatchStatement:
+                    SearchString: 'Googlebot'
+                    FieldToMatch:
+                      SingleHeader:
+                        Name: user-agent
+                    TextTransformations:
+                      - Priority: 0
+                        Type: LOWERCASE
+                    PositionalConstraint: CONTAINS
+                - ByteMatchStatement:
+                    SearchString: 'Bingbot'
+                    FieldToMatch:
+                      SingleHeader:
+                        Name: user-agent
+                    TextTransformations:
+                      - Priority: 0
+                        Type: LOWERCASE
+                    PositionalConstraint: CONTAINS
+                - ByteMatchStatement:
+                    SearchString: 'Slurp'
+                    FieldToMatch:
+                      SingleHeader:
+                        Name: user-agent
+                    TextTransformations:
+                      - Priority: 0
+                        Type: LOWERCASE
+                    PositionalConstraint: CONTAINS
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: AllowLegitimateBots
+      
+      VisibilityConfig:
+        SampledRequestsEnabled: true
+        CloudWatchMetricsEnabled: true
+        MetricName: !Sub "${ProjectName}-waf-${Environment}"
+  
+  # CloudWatch Log Group for WAF Logs
+  WAFLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/waf/${ProjectName}-${Environment}"
+      RetentionInDays: 30
+  
+  # WAF Logging Configuration
+  WAFLoggingConfiguration:
+    Type: AWS::WAFv2::LoggingConfiguration
+    Properties:
+      ResourceArn: !GetAtt WebACL.Arn
+      LogDestinationConfigs:
+        - !Sub "${WAFLogGroup.Arn}"
+  
+  # CloudWatch Dashboard for WAF Metrics
+  WAFDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub "${ProjectName}-waf-dashboard-${Environment}"
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 0,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/WAFV2", "AllowedRequests", "WebACL", "${WebACL}", "Region", "CloudFront" ],
+                  [ ".", "BlockedRequests", ".", ".", ".", "." ],
+                  [ ".", "CountedRequests", ".", ".", ".", "." ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "WAF Request Counts",
+                "period": 300
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12,
+              "y": 0,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/WAFV2", "RateBasedRuleName", "WebACL", "${WebACL}", "RuleName", "RateLimitPerMinute", "Region", "CloudFront" ],
+                  [ ".", ".", ".", ".", ".", "RateLimitPerHour", ".", "." ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "Rate Limiting",
+                "period": 300
+              }
+            }
+          ]
+        }
+
+Outputs:
+  WebACLArn:
+    Description: 'ARN of the WAF Web ACL'
+    Value: !GetAtt WebACL.Arn
+    Export:
+      Name: !Sub "${ProjectName}-waf-arn-${Environment}"
+  
+  WebACLId:
+    Description: 'ID of the WAF Web ACL'
+    Value: !Ref WebACL
+    Export:
+      Name: !Sub "${ProjectName}-waf-id-${Environment}"
+  
+  DashboardURL:
+    Description: 'CloudWatch Dashboard URL for WAF metrics'
+    Value: !Sub "https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=${WAFDashboard}"
+  
+  LogGroupName:
+    Description: 'CloudWatch Log Group for WAF logs'
+    Value: !Ref WAFLogGroup
+    Export:
+      Name: !Sub "${ProjectName}-waf-logs-${Environment}"

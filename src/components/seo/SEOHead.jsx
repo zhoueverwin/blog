@@ -20,7 +20,26 @@ const SEOHead = ({
 }) => {
   const siteName = 'ZhouEverwin Blog';
   const twitterHandle = '@zhoueverwin';
-  const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+  
+  // Clean and optimize title
+  const cleanTitle = (title) => {
+    if (!title || title === 'Modern wisdom blog - ') return 'ZhouEverwin Blog';
+    
+    return title
+      .replace(/#+/g, '') // Remove hashtags
+      .replace(/@\w+/g, '') // Remove @mentions
+      .replace(/\s+/g, ' ') // Replace multiple spaces
+      .replace(/[^\w\s\-.,!?]/g, '') // Remove special characters
+      .trim();
+  };
+  
+  const cleanedTitle = cleanTitle(title);
+  const fullTitle = cleanedTitle.includes(siteName) ? cleanedTitle : `${cleanedTitle} | ${siteName}`;
+  
+  // Ensure title is not too long for SEO
+  const optimizedTitle = fullTitle.length > 60 
+    ? fullTitle.substring(0, 57) + '...' 
+    : fullTitle;
   
   const metaDescription = description || 'Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth.';
   const metaKeywords = tags.length > 0 ? [...tags, ...keywords.split(', ')].join(', ') : keywords;
@@ -29,14 +48,14 @@ const SEOHead = ({
   const structuredData = article ? {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: title, 
+    headline: optimizedTitle, 
     description: metaDescription,
     image: {
       '@type': 'ImageObject',
       url: image,
       width: 1200,
       height: 630,
-      caption: title
+      caption: optimizedTitle
     },
     author: {
       '@type': 'Person',
@@ -109,7 +128,7 @@ const SEOHead = ({
   return (
     <Helmet>
       {/* Primary Meta Tags */}
-      <title>{fullTitle}</title>
+      <title>{optimizedTitle}</title>
       <meta name="description" content={metaDescription} />
       <meta name="keywords" content={metaKeywords} />
       <meta name="author" content={author} />
@@ -123,7 +142,7 @@ const SEOHead = ({
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={article ? "article" : type} />
       <meta property="og:site_name" content={siteName} />
-      <meta property="og:title" content={fullTitle} />
+      <meta property="og:title" content={optimizedTitle} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:image" content={image} />
       <meta property="og:url" content={url} />
@@ -132,7 +151,7 @@ const SEOHead = ({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:site" content={twitterHandle} />
       <meta name="twitter:creator" content={twitterHandle} />
-      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:title" content={optimizedTitle} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={image} />
       
@@ -206,7 +225,7 @@ const SEOHead = ({
               {
                 '@type': 'ListItem',
                 position: 3,
-                name: title,
+                name: optimizedTitle,
                 item: url
               }
             ]
