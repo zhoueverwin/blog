@@ -30,7 +30,7 @@ npm run build
 The blog includes an analytics dashboard with:
 - Basic page view tracking
 - Mock data visualization
-- Infrastructure ready for CloudFront RUM integration
+- Infrastructure ready for advanced analytics integration
 
 ## Deployment
 

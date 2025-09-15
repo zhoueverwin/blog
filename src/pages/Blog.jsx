@@ -164,11 +164,11 @@ export default function Blog() {
 
       {/* Posts Grid */}
       <section className="py-16">
-        <div className="max-w-6xl mx-auto px-8">
+        <div className="max-w-7xl mx-auto px-8">
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {Array(6).fill(0).map((_, i) => (
-                <div key={i} className="bg-gray-100 rounded-2xl h-96 animate-pulse"></div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {Array(8).fill(0).map((_, i) => (
+                <div key={i} className="bg-gray-100 rounded-xl h-80 animate-pulse"></div>
               ))}
             </div>
           ) : filteredPosts.length === 0 ? (
@@ -199,47 +199,53 @@ export default function Blog() {
               </motion.div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredPosts.map((post, index) => (
                 <motion.article
                   key={post.id}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="group cursor-pointer"
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: index * 0.05 }}
+                  className="group cursor-pointer h-full"
                 >
-                  <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`}>
-                    <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-500 transform group-hover:-translate-y-1">
+                  <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`} className="h-full">
+                    <div className="bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 transform group-hover:-translate-y-1 h-full flex flex-col">
                       {post.cover_image && (
-                        <div className="aspect-video bg-gray-200 overflow-hidden">
+                        <div className="aspect-[4/3] bg-gray-100 overflow-hidden flex-shrink-0">
                           <img
                             src={post.cover_image}
                             alt={post.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+                            loading="lazy"
                           />
                         </div>
                       )}
-                      <div className="p-6">
-                        <div className="flex items-center justify-between mb-4">
-                          <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-700">
+                      <div className="p-5 flex-1 flex flex-col">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
                             {getTypeIcon(post.type)}
-                            <span className="ml-2 capitalize">{post.type}</span>
+                            <span className="ml-1.5 capitalize">{post.type}</span>
                           </span>
-                          <time className="text-sm text-gray-500 font-body">
+                          <time className="text-xs text-gray-500 font-body">
                             {formatDate(post.created_at)}
                           </time>
                         </div>
                         
-                        <h3 className="font-heading font-bold text-xl mb-3 group-hover:text-gray-700 transition-colors line-clamp-2">
+                        <h3 className="font-heading font-bold text-lg mb-3 group-hover:text-gray-700 transition-colors line-clamp-2 leading-tight">
                           {post.title}
                         </h3>
                         
                         {post.excerpt && (
-                          <div className="prose prose-sm max-w-none text-gray-600 leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: post.excerpt }} />
+                          <div 
+                            className="text-sm text-gray-600 leading-relaxed mb-4 flex-1 line-clamp-3 prose prose-sm max-w-none" 
+                            dangerouslySetInnerHTML={{ 
+                              __html: post.excerpt.replace(/<[^>]*>/g, '').substring(0, 120) + (post.excerpt.length > 120 ? '...' : '') 
+                            }} 
+                          />
                         )}
                         
-                        <div className="flex items-center justify-between">
+                        <div className="mt-auto space-y-3">
                           {post.tags && post.tags.length > 0 && (
                             <div className="flex flex-wrap gap-1">
                               {post.tags.slice(0, 2).map(tag => (
@@ -258,17 +264,19 @@ export default function Blog() {
                             </div>
                           )}
                           
-                          {post.reading_time && (
-                            <div className="flex items-center text-sm text-gray-500 font-body">
-                              <Clock className="w-4 h-4 mr-1" />
-                              {post.reading_time} min
+                          <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                            {post.reading_time && (
+                              <div className="flex items-center text-xs text-gray-500 font-body">
+                                <Clock className="w-3 h-3 mr-1" />
+                                {post.reading_time} min
+                              </div>
+                            )}
+                            
+                            <div className="flex items-center text-black font-body font-medium text-sm group-hover:translate-x-0.5 transition-transform">
+                              Read More
+                              <ArrowRight className="w-3 h-3 ml-1" />
                             </div>
-                          )}
-                        </div>
-                        
-                        <div className="flex items-center text-black font-body font-semibold mt-4 group-hover:translate-x-1 transition-transform">
-                          Read More
-                          <ArrowRight className="w-4 h-4 ml-2" />
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -279,6 +287,55 @@ export default function Blog() {
           )}
         </div>
       </section>
+      
+      {/* Additional CSS for line clamping */}
+      <style>{`
+        .line-clamp-2 {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        
+        .line-clamp-3 {
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        
+        .group-hover\:scale-102 {
+          transition: transform 0.3s ease;
+        }
+        
+        .group-hover\:scale-102:hover {
+          transform: scale(1.02);
+        }
+        
+        @media (max-width: 640px) {
+          .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+          }
+        }
+        
+        @media (min-width: 640px) and (max-width: 1024px) {
+          .sm\:grid-cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        
+        @media (min-width: 1024px) and (max-width: 1280px) {
+          .lg\:grid-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+        }
+        
+        @media (min-width: 1280px) {
+          .xl\:grid-cols-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+          }
+        }
+      `}</style>
     </div>
     </>
   );

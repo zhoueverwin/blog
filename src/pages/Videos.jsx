@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
-import { Play, ArrowRight, Search, ExternalLink } from "lucide-react";
+import { Play, ArrowRight, Search, ExternalLink, Clock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import SEOHead from "@/components/seo/SEOHead";
 
@@ -111,11 +111,11 @@ export default function Videos() {
 
       {/* Videos Grid */}
       <section className="py-16">
-        <div className="max-w-6xl mx-auto px-8">
+        <div className="max-w-7xl mx-auto px-8">
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {Array(4).fill(0).map((_, i) => (
-                <div key={i} className="bg-gray-100 rounded-2xl h-96 animate-pulse"></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {Array(8).fill(0).map((_, i) => (
+                <div key={i} className="bg-gray-100 rounded-xl h-80 animate-pulse"></div>
               ))}
             </div>
           ) : filteredVideos.length === 0 ? (
@@ -129,25 +129,31 @@ export default function Videos() {
                   <Play className="w-8 h-8 text-gray-400" />
                 </div>
                 <h3 className="font-heading font-bold text-2xl mb-4">No videos found</h3>
-                <p className="font-body text-gray-600">
+                <p className="font-body text-gray-600 mb-6">
                   {searchTerm ? "Try a different search term." : "Check back soon for video content."}
                 </p>
+                <button
+                  onClick={() => setSearchTerm("")}
+                  className="bg-black text-white px-4 py-2 rounded font-body"
+                >
+                  Clear Search
+                </button>
               </motion.div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredVideos.map((video, index) => (
                 <motion.article
                   key={video.id}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="group"
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: index * 0.05 }}
+                  className="group cursor-pointer h-full"
                 >
-                  <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-500">
+                  <div className="bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 transform group-hover:-translate-y-1 h-full flex flex-col">
                     {/* Video Embed */}
-                    <div className="aspect-video bg-gray-200 overflow-hidden">
+                    <div className="aspect-video bg-gray-200 overflow-hidden flex-shrink-0">
                       {video.youtube_id ? (
                         <iframe
                           src={getYouTubeEmbed(video.youtube_id)}
@@ -160,67 +166,88 @@ export default function Videos() {
                           referrerPolicy="strict-origin-when-cross-origin"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center">
+                        <div className="w-full h-full flex items-center justify-center bg-gray-100">
                           <div className="text-center">
-                            <Play className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                            <Play className="w-8 h-8 text-gray-400 mx-auto mb-2" />
                             <p className="text-gray-500 font-body text-sm">No YouTube ID</p>
                           </div>
                         </div>
                       )}
                     </div>
                     
-                    <div className="p-6">
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-700">
-                          <Play className="w-4 h-4 mr-2" />
-                          Video
+                    <div className="p-5 flex-1 flex flex-col">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
+                          <Play className="w-4 h-4" />
+                          <span className="ml-1.5 capitalize">Video</span>
                         </span>
-                        <time className="text-sm text-gray-500 font-body">
+                        <time className="text-xs text-gray-500 font-body">
                           {formatDate(video.created_date)}
                         </time>
                       </div>
                       
-                      <h3 className="font-heading font-bold text-xl mb-3 group-hover:text-gray-700 transition-colors line-clamp-2">
+                      <h3 className="font-heading font-bold text-lg mb-3 group-hover:text-gray-700 transition-colors line-clamp-2 leading-tight">
                         {video.title}
                       </h3>
                       
                       {video.excerpt && (
-                        <div className="prose prose-sm max-w-none text-gray-600 leading-relaxed mb-6" dangerouslySetInnerHTML={{ __html: video.excerpt }} />
+                        <div 
+                          className="text-sm text-gray-600 leading-relaxed mb-4 flex-1 line-clamp-3 prose prose-sm max-w-none" 
+                          dangerouslySetInnerHTML={{ 
+                            __html: video.excerpt.replace(/<[^>]*>/g, '').substring(0, 120) + (video.excerpt.length > 120 ? '...' : '') 
+                          }} 
+                        />
                       )}
                       
-                      <div className="flex items-center justify-between">
-                        <Link to={video.slug ? `/${video.slug}` : `/Post?id=${video.id}`}>
-                          <div className="flex items-center text-black font-body font-semibold hover:translate-x-1 transition-transform">
-                            Read Notes
-                            <ArrowRight className="w-4 h-4 ml-2" />
+                      <div className="mt-auto space-y-3">
+                        {video.tags && video.tags.length > 0 && (
+                          <div className="flex flex-wrap gap-1">
+                            {video.tags.slice(0, 2).map(tag => (
+                              <span
+                                key={tag}
+                                className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full font-body"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                            {video.tags.length > 2 && (
+                              <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full font-body">
+                                +{video.tags.length - 2}
+                              </span>
+                            )}
                           </div>
-                        </Link>
-                        
-                        {video.youtube_id && (
-                          <a
-                            href={`https://www.youtube.com/watch?v=${video.youtube_id}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center text-gray-500 hover:text-black transition-colors font-body text-sm"
-                          >
-                            <ExternalLink className="w-4 h-4 mr-1" />
-                            YouTube
-                          </a>
                         )}
-                      </div>
-                      
-                      {video.tags && video.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mt-4">
-                          {video.tags.slice(0, 3).map(tag => (
-                            <span
-                              key={tag}
-                              className="text-xs px-3 py-1 bg-gray-100 text-gray-600 rounded-full font-body"
-                            >
-                              {tag}
-                            </span>
-                          ))}
+                        
+                        <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                          {video.reading_time && (
+                            <div className="flex items-center text-xs text-gray-500 font-body">
+                              <Clock className="w-3 h-3 mr-1" />
+                              {video.reading_time} min
+                            </div>
+                          )}
+                          
+                          <div className="flex items-center">
+                            <Link to={video.slug ? `/${video.slug}` : `/Post?id=${video.id}`}>
+                              <div className="flex items-center text-black font-body font-medium text-sm group-hover:translate-x-0.5 transition-transform mr-4">
+                                Read Notes
+                                <ArrowRight className="w-3 h-3 ml-1" />
+                              </div>
+                            </Link>
+                            
+                            {video.youtube_id && (
+                              <a
+                                href={`https://www.youtube.com/watch?v=${video.youtube_id}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center text-gray-500 hover:text-black transition-colors font-body text-xs"
+                              >
+                                <ExternalLink className="w-3 h-3 mr-1" />
+                                YouTube
+                              </a>
+                            )}
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </div>
                   </div>
                 </motion.article>

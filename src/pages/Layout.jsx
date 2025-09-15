@@ -376,7 +376,7 @@ export default function Layout({ children, currentPageName }) {
       </nav>
 
       {/* Mobile Navigation */}
-      <nav className="lg:hidden border-b border-gray-100 bg-white/80 backdrop-blur-xl sticky top-0 z-50">
+      <nav className="lg:hidden border-b border-gray-100 bg-white/80 backdrop-blur-xl sticky top-0 z-40">
         <div className="px-6">
           <div className="flex items-center justify-between h-16">
             <Link to="/" className="font-heading font-bold text-xl tracking-tight whitespace-nowrap">
@@ -402,7 +402,7 @@ export default function Layout({ children, currentPageName }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="lg:hidden fixed inset-0 z-40 mobile-menu-overlay"
+            className="lg:hidden fixed inset-0 z-50 mobile-menu-overlay"
             onClick={() => setMobileMenuOpen(false)}
           >
             <motion.div
@@ -419,7 +419,7 @@ export default function Layout({ children, currentPageName }) {
                 <CloseIcon className="w-8 h-8" />
               </button>
               
-              <div className="text-center space-y-8">
+              <div className="text-center space-y-8 pt-16">
                 {publicPages.map((page, index) => (
                   <motion.div
                     key={page.name}

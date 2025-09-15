@@ -139,7 +139,7 @@ export default function Dashboard() {
           >
             <span className="flex items-center">
               <BarChart3 className="w-4 h-4 mr-2" />
-              CloudFront RUM Analytics
+              Page View Analytics
             </span>
           </button>
         </div>

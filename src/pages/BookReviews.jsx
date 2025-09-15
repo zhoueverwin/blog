@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Post } from "@/api/supabaseEntities";
 import { motion } from "framer-motion";
-import { Star, BookOpen, ArrowRight, Search } from "lucide-react";
+import { Star, BookOpen, ArrowRight, Search, Clock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import SEOHead from "@/components/seo/SEOHead";
 
@@ -129,11 +129,11 @@ export default function BookReviews() {
 
       {/* Reviews Grid */}
       <section className="py-16">
-        <div className="max-w-6xl mx-auto px-8">
+        <div className="max-w-7xl mx-auto px-8">
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {Array(6).fill(0).map((_, i) => (
-                <div key={i} className="bg-gray-100 rounded-2xl h-96 animate-pulse"></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {Array(8).fill(0).map((_, i) => (
+                <div key={i} className="bg-gray-100 rounded-xl h-80 animate-pulse"></div>
               ))}
             </div>
           ) : filteredReviews.length === 0 ? (
@@ -147,66 +147,106 @@ export default function BookReviews() {
                   <BookOpen className="w-8 h-8 text-gray-400" />
                 </div>
                 <h3 className="font-heading font-bold text-2xl mb-4">No reviews found</h3>
-                <p className="font-body text-gray-600">
+                <p className="font-body text-gray-600 mb-6">
                   {searchTerm ? "Try a different search term." : "Check back soon for book reviews."}
                 </p>
+                <button
+                  onClick={() => setSearchTerm("")}
+                  className="bg-black text-white px-4 py-2 rounded font-body"
+                >
+                  Clear Search
+                </button>
               </motion.div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredReviews.map((review, index) => (
                 <motion.article
                   key={review.id}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="group cursor-pointer"
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: index * 0.05 }}
+                  className="group cursor-pointer h-full"
                 >
-                  <Link to={review.slug ? `/${review.slug}` : `/Post?id=${review.id}`}>
-                    <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-500 transform group-hover:-translate-y-1">
+                  <Link to={review.slug ? `/${review.slug}` : `/Post?id=${review.id}`} className="h-full">
+                    <div className="bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 transform group-hover:-translate-y-1 h-full flex flex-col">
                       {review.cover_image && (
-                        <div className="aspect-[3/4] bg-gray-200 overflow-hidden">
+                        <div className="aspect-[4/3] bg-gray-100 overflow-hidden flex-shrink-0">
                           <img
                             src={review.cover_image}
                             alt={review.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+                            loading="lazy"
                           />
                         </div>
                       )}
-                      <div className="p-6">
-                        <div className="mb-4">
-                          {review.book_rating && renderStars(review.book_rating)}
+                      <div className="p-5 flex-1 flex flex-col">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
+                            <BookOpen className="w-4 h-4" />
+                            <span className="ml-1.5 capitalize">Review</span>
+                          </span>
+                          <time className="text-xs text-gray-500 font-body">
+                            {formatDate(review.created_date)}
+                          </time>
                         </div>
                         
-                        <h3 className="font-heading font-bold text-xl mb-2 group-hover:text-gray-700 transition-colors line-clamp-2">
+                        <h3 className="font-heading font-bold text-lg mb-3 group-hover:text-gray-700 transition-colors line-clamp-2 leading-tight">
                           {review.title}
                         </h3>
                         
                         {review.book_author && (
-                          <p className="font-body text-gray-600 mb-3">
+                          <p className="text-sm text-gray-600 mb-3 font-body">
                             by {review.book_author}
                           </p>
                         )}
                         
-                        {review.excerpt && (
-                          <div className="ql-editor text-gray-600 mb-4" dangerouslySetInnerHTML={{ __html: review.excerpt }} />
-                        )}
-                        
-                        <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                          <time className="font-body">
-                            {formatDate(review.created_date)}
-                          </time>
-                          {review.reading_time && (
-                            <span className="font-body">
-                              {review.reading_time} min read
-                            </span>
-                          )}
+                        <div className="mb-4">
+                          {review.book_rating && renderStars(review.book_rating)}
                         </div>
                         
-                        <div className="flex items-center text-black font-body font-semibold group-hover:translate-x-1 transition-transform">
-                          Read Review
-                          <ArrowRight className="w-4 h-4 ml-2" />
+                        {review.excerpt && (
+                          <div 
+                            className="text-sm text-gray-600 leading-relaxed mb-4 flex-1 line-clamp-3 prose prose-sm max-w-none" 
+                            dangerouslySetInnerHTML={{ 
+                              __html: review.excerpt.replace(/<[^>]*>/g, '').substring(0, 120) + (review.excerpt.length > 120 ? '...' : '') 
+                            }} 
+                          />
+                        )}
+                        
+                        <div className="mt-auto space-y-3">
+                          {review.tags && review.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1">
+                              {review.tags.slice(0, 2).map(tag => (
+                                <span
+                                  key={tag}
+                                  className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full font-body"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                              {review.tags.length > 2 && (
+                                <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full font-body">
+                                  +{review.tags.length - 2}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                          
+                          <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                            {review.reading_time && (
+                              <div className="flex items-center text-xs text-gray-500 font-body">
+                                <Clock className="w-3 h-3 mr-1" />
+                                {review.reading_time} min
+                              </div>
+                            )}
+                            
+                            <div className="flex items-center text-black font-body font-medium text-sm group-hover:translate-x-0.5 transition-transform">
+                              Read Review
+                              <ArrowRight className="w-3 h-3 ml-1" />
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
