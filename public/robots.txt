@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://yourblog.com/sitemap.xml
+Sitemap: https://zhoueverwin.com/sitemap.xml
 
 # Disallow admin areas
 Disallow: /dashboard

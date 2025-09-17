@@ -19,7 +19,6 @@ import PostEditor from "./PostEditor";
 import Messages from "./Messages";
 
 import BookReviews from "./BookReviews";
-import Sitemap from "./Sitemap";
 import Robots from "./Robots";
 import ProfileEditor from "./ProfileEditor";
 import Login from "./Login";
@@ -114,7 +113,6 @@ function PagesContent() {
                 
                 <Route path="/BookReviews" element={<BookReviews />} />
                 
-                <Route path="/sitemap.xml" element={<Sitemap />} />
                 <Route path="/robots.txt" element={<Robots />} />
                 
                 <Route path="/ProfileEditor" element={

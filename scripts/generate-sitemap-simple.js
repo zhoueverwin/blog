@@ -1,7 +1,11 @@
 import { writeFileSync } from 'fs';
+import { config } from 'dotenv';
+
+// Load environment variables
+config();
 
 async function generateSitemap() {
-  const baseUrl = process.env.SITE_URL || 'https://yourblog.com';
+  const baseUrl = process.env.VITE_SITE_URL || 'https://zhoueverwin.com';
   
   // Static pages - these will always exist
   const pages = [

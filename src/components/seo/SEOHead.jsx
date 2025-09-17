@@ -6,6 +6,8 @@ const SEOHead = ({
   description = 'Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth.',
   keywords = 'blog, technology, book reviews, podcasts, personal growth, insights',
   author = 'Zhou Everwin',
+  authorCredentials = 'Senior Software Engineer & Technology Writer',
+  authorBio = 'Experienced software engineer with 10+ years in full-stack development and technology consulting.',
   image = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=630&fit=crop',
   url = 'https://zhoueverwin.com',
   type = 'website',
@@ -16,7 +18,10 @@ const SEOHead = ({
   canonicalUrl,
   noindex = false,
   nofollow = false,
-  article = false
+  article = false,
+  faqData = [],
+  howToData = null,
+  reviewData = null
 }) => {
   const siteName = 'ZhouEverwin Blog';
   const twitterHandle = '@zhoueverwin';
@@ -41,15 +46,22 @@ const SEOHead = ({
     ? fullTitle.substring(0, 57) + '...' 
     : fullTitle;
   
+  // Enhanced meta description for AI optimization
   const metaDescription = description || 'Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth.';
   const metaKeywords = tags.length > 0 ? [...tags, ...keywords.split(', ')].join(', ') : keywords;
   
+  // AI-optimized description with clear value proposition
+  const aiOptimizedDescription = metaDescription.length > 160 
+    ? metaDescription.substring(0, 157) + '...' 
+    : metaDescription;
   
+  
+  // Enhanced structured data for 2025 with E-E-A-T signals
   const structuredData = article ? {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: optimizedTitle, 
-    description: metaDescription,
+    description: aiOptimizedDescription,
     image: {
       '@type': 'ImageObject',
       url: image,
@@ -60,11 +72,20 @@ const SEOHead = ({
     author: {
       '@type': 'Person',
       name: author,
+      jobTitle: authorCredentials,
+      description: authorBio,
       url: 'https://zhoueverwin.com/about',
       sameAs: [
         'https://twitter.com/zhoueverwin',
-        'https://linkedin.com/in/zhoueverwin'
-      ]
+        'https://linkedin.com/in/zhoueverwin',
+        'https://github.com/zhoueverwin'
+      ],
+      knowsAbout: ['Software Engineering', 'Technology', 'Web Development', 'React', 'Node.js'],
+      hasCredential: {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Computer Science Degree',
+        credentialCategory: 'degree'
+      }
     },
     publisher: {
       '@type': 'Organization',
@@ -79,7 +100,9 @@ const SEOHead = ({
       sameAs: [
         'https://twitter.com/zhoueverwin',
         'https://linkedin.com/company/zhoueverwin'
-      ]
+      ],
+      foundingDate: '2020',
+      description: 'A technology blog focused on software engineering, personal growth, and industry insights.'
     },
     datePublished: publishedTime,
     dateModified: modifiedTime || publishedTime,
@@ -95,8 +118,23 @@ const SEOHead = ({
     isPartOf: {
       '@type': 'WebSite',
       name: siteName,
-      url: 'https://zhoueverwin.com'
-    }
+      url: 'https://zhoueverwin.com',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: 'https://zhoueverwin.com/search?q={search_term_string}',
+        'query-input': 'required name=search_term_string'
+      }
+    },
+    // E-E-A-T signals for 2025
+    about: {
+      '@type': 'Thing',
+      name: section || 'Technology',
+      description: `Expert insights on ${section || 'technology'} and software development`
+    },
+    mentions: tags.map(tag => ({
+      '@type': 'Thing',
+      name: tag
+    }))
   } : {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -127,11 +165,13 @@ const SEOHead = ({
 
   return (
     <Helmet>
-      {/* Primary Meta Tags */}
+      {/* Primary Meta Tags - 2025 Optimized */}
       <title>{optimizedTitle}</title>
-      <meta name="description" content={metaDescription} />
+      <meta name="description" content={aiOptimizedDescription} />
       <meta name="keywords" content={metaKeywords} />
       <meta name="author" content={author} />
+      <meta name="author.credentials" content={authorCredentials} />
+      <meta name="author.bio" content={authorBio} />
       
       {/* Canonical URL */}
       {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
@@ -229,6 +269,83 @@ const SEOHead = ({
                 item: url
               }
             ]
+          })}
+        </script>
+      )}
+
+      {/* FAQ Schema for AI Overviews - 2025 */}
+      {faqData && faqData.length > 0 && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqData.map(faq => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+                author: {
+                  '@type': 'Person',
+                  name: author,
+                  jobTitle: authorCredentials
+                }
+              }
+            }))
+          })}
+        </script>
+      )}
+
+      {/* How-to Schema for AI Overviews - 2025 */}
+      {howToData && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'HowTo',
+            name: howToData.name,
+            description: howToData.description,
+            author: {
+              '@type': 'Person',
+              name: author,
+              jobTitle: authorCredentials
+            },
+            totalTime: howToData.totalTime,
+            estimatedCost: howToData.estimatedCost,
+            supply: howToData.supply,
+            tool: howToData.tool,
+            step: howToData.steps.map((step, index) => ({
+              '@type': 'HowToStep',
+              position: index + 1,
+              name: step.name,
+              text: step.text,
+              image: step.image
+            }))
+          })}
+        </script>
+      )}
+
+      {/* Review Schema for E-E-A-T - 2025 */}
+      {reviewData && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Review',
+            itemReviewed: {
+              '@type': 'Thing',
+              name: reviewData.itemName
+            },
+            reviewRating: {
+              '@type': 'Rating',
+              ratingValue: reviewData.rating,
+              bestRating: 5
+            },
+            author: {
+              '@type': 'Person',
+              name: author,
+              jobTitle: authorCredentials
+            },
+            reviewBody: reviewData.reviewBody,
+            datePublished: publishedTime
           })}
         </script>
       )}
