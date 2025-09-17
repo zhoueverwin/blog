@@ -4,7 +4,7 @@
   "description": "AWS Lambda function for analytics data collection",
   "main": "analytics.js",
   "scripts": {
-    "deploy": "zip -r analytics-lambda.zip . && aws lambda update-function-code --function-name ink-insight-analytics --zip-file fileb://analytics-lambda.zip"
+    "deploy": "zip -r analytics-lambda.zip . && aws lambda update-function-code --function-name ink-insight-analytics-prod --zip-file fileb://analytics-lambda.zip"
   },
   "dependencies": {
     "aws-sdk": "^2.1691.0"

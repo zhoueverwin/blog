@@ -176,11 +176,6 @@ async function getPageViewsByDateRange(startTime, endTime) {
         TableName: TABLE_NAME,
         IndexName: 'GSI1',
         KeyConditionExpression: 'gsi1pk = :pk AND gsi1sk BETWEEN :start AND :end',
-        ExpressionAttributeValues: {
-            ':pk': `DATE#${startDate}`,
-            ':start': `EVENT#page_view#${startTime.toISOString()}`,
-            ':end': `EVENT#page_view#${endTime.toISOString()}`
-        },
         FilterExpression: 'event = :event',
         ExpressionAttributeValues: {
             ':pk': `DATE#${startDate}`,
@@ -195,9 +190,6 @@ async function getPageViewsByDateRange(startTime, endTime) {
         TableName: TABLE_NAME,
         IndexName: 'GSI1',
         KeyConditionExpression: 'gsi1pk = :pk',
-        ExpressionAttributeValues: {
-            ':pk': `DATE#${today}`
-        },
         FilterExpression: 'event = :event',
         ExpressionAttributeValues: {
             ':pk': `DATE#${today}`,
@@ -205,36 +197,82 @@ async function getPageViewsByDateRange(startTime, endTime) {
         }
     }).promise();
 
+    // For date ranges spanning multiple days, we need to query each day individually
+    // This is a simplified approach - in production you'd use a more efficient method
+    let totalCount = totalResult.Items?.length || 0;
+    
+    // If the range spans multiple days, query each day
+    if (startDate !== endDate) {
+        const days = Math.ceil((endTime - startTime) / (24 * 60 * 60 * 1000));
+        if (days > 1) {
+            // Query each day in the range
+            const datePromises = [];
+            const currentDate = new Date(startTime);
+            
+            while (currentDate <= endTime) {
+                const dateStr = currentDate.toISOString().split('T')[0];
+                if (dateStr !== startDate) { // Skip the first day we already queried
+                    datePromises.push(
+                        dynamodb.query({
+                            TableName: TABLE_NAME,
+                            IndexName: 'GSI1',
+                            KeyConditionExpression: 'gsi1pk = :pk',
+                            FilterExpression: 'event = :event',
+                            ExpressionAttributeValues: {
+                                ':pk': `DATE#${dateStr}`,
+                                ':event': 'page_view'
+                            }
+                        }).promise()
+                    );
+                }
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            const dateResults = await Promise.all(datePromises);
+            dateResults.forEach(result => {
+                totalCount += result.Items?.length || 0;
+            });
+        }
+    }
+    
     return {
-        total: totalResult.Items?.length || 0,
+        total: totalCount,
         today: todayResult.Items?.length || 0,
-        thisWeek: 0, // Simplified for now
-        thisMonth: 0  // Simplified for now
+        thisWeek: 0, // Will be calculated based on time range
+        thisMonth: 0  // Will be calculated based on time range
     };
 }
 
 // Get top pages
 async function getTopPages(startTime, endTime) {
-    // This is a simplified version - in production, you'd use a more sophisticated aggregation
-    const result = await dynamodb.scan({
-        TableName: TABLE_NAME,
-        FilterExpression: 'event = :event AND #ts BETWEEN :start AND :end',
-        ExpressionAttributeNames: {
-            '#ts': 'timestamp'
-        },
-        ExpressionAttributeValues: {
-            ':event': 'page_view',
-            ':start': startTime.toISOString(),
-            ':end': endTime.toISOString()
-        }
-    }).promise();
-
-    // Group by pathname and count
+    // For proper aggregation, we'd need a different data model or use a stream processor
+    // This simplified version queries by date and aggregates manually
     const pageCounts = {};
-    result.Items?.forEach(item => {
-        const pathname = item.pathname || 'unknown';
-        pageCounts[pathname] = (pageCounts[pathname] || 0) + 1;
-    });
+    const currentDate = new Date(startTime);
+    
+    while (currentDate <= endTime) {
+        const dateStr = currentDate.toISOString().split('T')[0];
+        
+        // Query events for this date
+        const result = await dynamodb.query({
+            TableName: TABLE_NAME,
+            IndexName: 'GSI1',
+            KeyConditionExpression: 'gsi1pk = :pk',
+            FilterExpression: 'event = :event',
+            ExpressionAttributeValues: {
+                ':pk': `DATE#${dateStr}`,
+                ':event': 'page_view'
+            }
+        }).promise();
+        
+        // Aggregate page views
+        result.Items?.forEach(item => {
+            const pathname = item.pathname || 'unknown';
+            pageCounts[pathname] = (pageCounts[pathname] || 0) + 1;
+        });
+        
+        currentDate.setDate(currentDate.getDate() + 1);
+    }
 
     return Object.entries(pageCounts)
         .map(([pathname, views]) => ({ pathname, views }))
@@ -244,33 +282,40 @@ async function getTopPages(startTime, endTime) {
 
 // Get device data
 async function getDeviceData(startTime, endTime) {
-    const result = await dynamodb.scan({
-        TableName: TABLE_NAME,
-        FilterExpression: 'event = :event AND #ts BETWEEN :start AND :end',
-        ExpressionAttributeNames: {
-            '#ts': 'timestamp'
-        },
-        ExpressionAttributeValues: {
-            ':event': 'page_view',
-            ':start': startTime.toISOString(),
-            ':end': endTime.toISOString()
-        }
-    }).promise();
-
-    // Simple device detection based on screen size
     const deviceCounts = {};
-    result.Items?.forEach(item => {
-        const screen = item.screen || {};
-        let deviceType = 'desktop';
+    const currentDate = new Date(startTime);
+    
+    while (currentDate <= endTime) {
+        const dateStr = currentDate.toISOString().split('T')[0];
         
-        if (screen.width && screen.width < 768) {
-            deviceType = 'mobile';
-        } else if (screen.width && screen.width < 1024) {
-            deviceType = 'tablet';
-        }
+        // Query events for this date
+        const result = await dynamodb.query({
+            TableName: TABLE_NAME,
+            IndexName: 'GSI1',
+            KeyConditionExpression: 'gsi1pk = :pk',
+            FilterExpression: 'event = :event',
+            ExpressionAttributeValues: {
+                ':pk': `DATE#${dateStr}`,
+                ':event': 'page_view'
+            }
+        }).promise();
         
-        deviceCounts[deviceType] = (deviceCounts[deviceType] || 0) + 1;
-    });
+        // Simple device detection based on screen size
+        result.Items?.forEach(item => {
+            const screen = item.screen || {};
+            let deviceType = 'desktop';
+            
+            if (screen.width && screen.width < 768) {
+                deviceType = 'mobile';
+            } else if (screen.width && screen.width < 1024) {
+                deviceType = 'tablet';
+            }
+            
+            deviceCounts[deviceType] = (deviceCounts[deviceType] || 0) + 1;
+        });
+        
+        currentDate.setDate(currentDate.getDate() + 1);
+    }
 
     return Object.entries(deviceCounts)
         .map(([name, count]) => ({ name, count }))
@@ -279,32 +324,39 @@ async function getDeviceData(startTime, endTime) {
 
 // Get browser data
 async function getBrowserData(startTime, endTime) {
-    const result = await dynamodb.scan({
-        TableName: TABLE_NAME,
-        FilterExpression: 'event = :event AND #ts BETWEEN :start AND :end',
-        ExpressionAttributeNames: {
-            '#ts': 'timestamp'
-        },
-        ExpressionAttributeValues: {
-            ':event': 'page_view',
-            ':start': startTime.toISOString(),
-            ':end': endTime.toISOString()
-        }
-    }).promise();
-
-    // Simple browser detection
     const browserCounts = {};
-    result.Items?.forEach(item => {
-        const userAgent = item.userAgent || '';
-        let browser = 'unknown';
+    const currentDate = new Date(startTime);
+    
+    while (currentDate <= endTime) {
+        const dateStr = currentDate.toISOString().split('T')[0];
         
-        if (userAgent.includes('Chrome')) browser = 'Chrome';
-        else if (userAgent.includes('Firefox')) browser = 'Firefox';
-        else if (userAgent.includes('Safari')) browser = 'Safari';
-        else if (userAgent.includes('Edge')) browser = 'Edge';
+        // Query events for this date
+        const result = await dynamodb.query({
+            TableName: TABLE_NAME,
+            IndexName: 'GSI1',
+            KeyConditionExpression: 'gsi1pk = :pk',
+            FilterExpression: 'event = :event',
+            ExpressionAttributeValues: {
+                ':pk': `DATE#${dateStr}`,
+                ':event': 'page_view'
+            }
+        }).promise();
         
-        browserCounts[browser] = (browserCounts[browser] || 0) + 1;
-    });
+        // Simple browser detection
+        result.Items?.forEach(item => {
+            const userAgent = item.userAgent || '';
+            let browser = 'unknown';
+            
+            if (userAgent.includes('Chrome')) browser = 'Chrome';
+            else if (userAgent.includes('Firefox')) browser = 'Firefox';
+            else if (userAgent.includes('Safari')) browser = 'Safari';
+            else if (userAgent.includes('Edge')) browser = 'Edge';
+            
+            browserCounts[browser] = (browserCounts[browser] || 0) + 1;
+        });
+        
+        currentDate.setDate(currentDate.getDate() + 1);
+    }
 
     return Object.entries(browserCounts)
         .map(([name, count]) => ({ name, count }))
@@ -313,26 +365,32 @@ async function getBrowserData(startTime, endTime) {
 
 // Get time series data
 async function getTimeSeriesData(startTime, endTime) {
-    // Simplified time series - in production, you'd use more sophisticated aggregation
-    const result = await dynamodb.scan({
-        TableName: TABLE_NAME,
-        FilterExpression: 'event = :event AND #ts BETWEEN :start AND :end',
-        ExpressionAttributeNames: {
-            '#ts': 'timestamp'
-        },
-        ExpressionAttributeValues: {
-            ':event': 'page_view',
-            ':start': startTime.toISOString(),
-            ':end': endTime.toISOString()
-        }
-    }).promise();
-
-    // Group by hour
     const hourlyCounts = {};
-    result.Items?.forEach(item => {
-        const hour = new Date(item.timestamp).toISOString().substring(0, 13) + ':00:00Z';
-        hourlyCounts[hour] = (hourlyCounts[hour] || 0) + 1;
-    });
+    const currentDate = new Date(startTime);
+    
+    while (currentDate <= endTime) {
+        const dateStr = currentDate.toISOString().split('T')[0];
+        
+        // Query events for this date
+        const result = await dynamodb.query({
+            TableName: TABLE_NAME,
+            IndexName: 'GSI1',
+            KeyConditionExpression: 'gsi1pk = :pk',
+            FilterExpression: 'event = :event',
+            ExpressionAttributeValues: {
+                ':pk': `DATE#${dateStr}`,
+                ':event': 'page_view'
+            }
+        }).promise();
+        
+        // Group by hour
+        result.Items?.forEach(item => {
+            const hour = new Date(item.timestamp).toISOString().substring(0, 13) + ':00:00Z';
+            hourlyCounts[hour] = (hourlyCounts[hour] || 0) + 1;
+        });
+        
+        currentDate.setDate(currentDate.getDate() + 1);
+    }
 
     return Object.entries(hourlyCounts)
         .map(([time, count]) => ({ time, count }))
@@ -341,34 +399,40 @@ async function getTimeSeriesData(startTime, endTime) {
 
 // Get location data
 async function getLocationData(startTime, endTime) {
-    const result = await dynamodb.scan({
-        TableName: TABLE_NAME,
-        FilterExpression: 'event = :event AND #ts BETWEEN :start AND :end',
-        ExpressionAttributeNames: {
-            '#ts': 'timestamp'
-        },
-        ExpressionAttributeValues: {
-            ':event': 'page_view',
-            ':start': startTime.toISOString(),
-            ':end': endTime.toISOString()
-        }
-    }).promise();
-
-    // Group by country
     const countryCounts = {};
     const cityCounts = {};
     const regionCounts = {};
+    const currentDate = new Date(startTime);
+    
+    while (currentDate <= endTime) {
+        const dateStr = currentDate.toISOString().split('T')[0];
+        
+        // Query events for this date
+        const result = await dynamodb.query({
+            TableName: TABLE_NAME,
+            IndexName: 'GSI1',
+            KeyConditionExpression: 'gsi1pk = :pk',
+            FilterExpression: 'event = :event',
+            ExpressionAttributeValues: {
+                ':pk': `DATE#${dateStr}`,
+                ':event': 'page_view'
+            }
+        }).promise();
+        
+        // Group by country, city, and region
+        result.Items?.forEach(item => {
+            const location = item.location || {};
+            const country = location.country || 'Unknown';
+            const city = location.city || 'Unknown';
+            const region = location.region || 'Unknown';
 
-    result.Items?.forEach(item => {
-        const location = item.location || {};
-        const country = location.country || 'Unknown';
-        const city = location.city || 'Unknown';
-        const region = location.region || 'Unknown';
-
-        countryCounts[country] = (countryCounts[country] || 0) + 1;
-        cityCounts[city] = (cityCounts[city] || 0) + 1;
-        regionCounts[region] = (regionCounts[region] || 0) + 1;
-    });
+            countryCounts[country] = (countryCounts[country] || 0) + 1;
+            cityCounts[city] = (cityCounts[city] || 0) + 1;
+            regionCounts[region] = (regionCounts[region] || 0) + 1;
+        });
+        
+        currentDate.setDate(currentDate.getDate() + 1);
+    }
 
     return {
         countries: Object.entries(countryCounts)

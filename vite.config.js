@@ -27,7 +27,14 @@ export default defineConfig({
   server: {
     allowedHosts: true,
     port: 5173,
-    host: true
+    host: true,
+    proxy: {
+      '/api/analytics': {
+        target: 'https://ws1r2fyc6h.execute-api.us-east-1.amazonaws.com/prod',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/analytics/, '/analytics')
+      }
+    }
   },
   resolve: {
     alias: {
