@@ -54,24 +54,25 @@ export default function About() {
       <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-4xl mx-auto px-8">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <div className="relative w-32 h-32 bg-gray-200 rounded-full mx-auto mb-8 overflow-hidden group">
+            <div className="relative w-40 h-40 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full mx-auto mb-8 overflow-hidden group shadow-lg ring-4 ring-white/50">
               <img
                 src={displayProfile.avatar_url}
                 alt="Profile"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
-            <h1 className="font-heading font-bold text-5xl lg:text-6xl mb-6">
+            <h1 className="font-heading font-bold text-4xl sm:text-5xl lg:text-6xl mb-6">
               Hello, I'm {displayProfile.name}
             </h1>
-            <p className="font-body text-xl lg:text-2xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
+            <p className="font-body text-lg sm:text-xl lg:text-2xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
               {displayProfile.tagline || "Writer, thinker, and perpetual learner..."}
             </p>
           </motion.div>
@@ -80,18 +81,20 @@ export default function About() {
 
       {/* Main Content */}
       <section className="py-16">
-        <div className="max-w-4xl mx-auto px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
             {/* Main Story */}
             <div className="lg:col-span-2 space-y-8">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="prose prose-lg max-w-none"
+                className="space-y-8"
               >
-                <h2 className="font-heading font-bold text-3xl mb-6">My Story</h2>
-                <div className="font-body text-gray-700 leading-relaxed space-y-6 ql-editor" dangerouslySetInnerHTML={{ __html: displayProfile.bio }} />
+                <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                  <h2 className="font-heading font-bold text-3xl mb-6 text-gray-900">About Me</h2>
+                  <div className="font-body text-gray-700 leading-relaxed space-y-6 text-lg ql-editor" dangerouslySetInnerHTML={{ __html: displayProfile.bio }} />
+                </div>
               </motion.div>
 
               <motion.div
@@ -101,27 +104,27 @@ export default function About() {
                 transition={{ delay: 0.2 }}
               >
                 <h3 className="font-heading font-bold text-2xl mb-6">What I Write About</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="bg-gray-50 rounded-xl p-6">
-                    <h4 className="font-heading font-semibold text-lg mb-3">Technology</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                  <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <h4 className="font-heading font-semibold text-lg mb-3 text-blue-900">Technology</h4>
                     <p className="font-body text-gray-600">
                       Exploring emerging trends, tools, and their impact on how we work and live.
                     </p>
                   </div>
-                  <div className="bg-gray-50 rounded-xl p-6">
-                    <h4 className="font-heading font-semibold text-lg mb-3">Book Reviews</h4>
+                  <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <h4 className="font-heading font-semibold text-lg mb-3 text-green-900">Book Reviews</h4>
                     <p className="font-body text-gray-600">
                       Deep dives into books that challenge thinking and provide new perspectives.
                     </p>
                   </div>
-                  <div className="bg-gray-50 rounded-xl p-6">
-                    <h4 className="font-heading font-semibold text-lg mb-3">Ideas & Insights</h4>
+                  <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <h4 className="font-heading font-semibold text-lg mb-3 text-purple-900">Ideas & Insights</h4>
                     <p className="font-body text-gray-600">
                       Thoughts on creativity, productivity, and the intersection of disciplines.
                     </p>
                   </div>
-                  <div className="bg-gray-50 rounded-xl p-6">
-                    <h4 className="font-heading font-semibold text-lg mb-3">Conversations</h4>
+                  <div className="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+                    <h4 className="font-heading font-semibold text-lg mb-3 text-orange-900">Conversations</h4>
                     <p className="font-body text-gray-600">
                       Podcast recommendations and insights from meaningful discussions.
                     </p>
@@ -136,7 +139,7 @@ export default function About() {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="bg-gray-50 rounded-2xl p-8"
+                className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100"
               >
                 <h3 className="font-heading font-bold text-xl mb-6">Quick Facts</h3>
                 <div className="space-y-4">
@@ -164,7 +167,7 @@ export default function About() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="bg-black text-white rounded-2xl p-8"
+                className="bg-gradient-to-br from-gray-900 to-black text-white rounded-2xl p-6 sm:p-8 shadow-xl"
               >
                 <h3 className="font-heading font-bold text-xl mb-4">Let's Connect</h3>
                 <p className="font-body text-gray-300 mb-6 leading-relaxed">
@@ -172,7 +175,7 @@ export default function About() {
                 </p>
                 <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                   <DialogTrigger asChild>
-                    <button className="bg-white text-black px-6 py-3 font-body font-semibold tracking-wide hover:bg-gray-100 transition-colors w-full">
+                    <button className="bg-white text-black px-6 py-3 font-body font-semibold tracking-wide hover:bg-gray-50 transition-all duration-200 w-full rounded-lg hover:shadow-md transform hover:-translate-y-0.5">
                       Send Message
                     </button>
                   </DialogTrigger>
