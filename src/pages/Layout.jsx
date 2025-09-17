@@ -303,11 +303,17 @@ export default function Layout({ children, currentPageName }) {
       `}</style>
 
       {/* Desktop Navigation */}
-      <nav className="hidden lg:block border-b border-gray-100 bg-white/80 backdrop-blur-xl sticky top-0 z-50">
+      <nav className="hidden lg:block border-b border-gray-100 bg-gradient-to-r from-white/90 via-white/85 to-white/90 backdrop-blur-xl sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-8">
           <div className="flex items-center justify-between h-20">
-            <Link to="/" className="font-heading font-bold text-2xl tracking-tight whitespace-nowrap">
-              Zhou Everwin Blog
+            <Link to="/" className="flex items-center group">
+              <div className="relative p-2 rounded-lg bg-gradient-to-r from-teal-50/80 to-blue-50/80 backdrop-blur-sm border border-teal-100/50 group-hover:from-teal-100/90 group-hover:to-blue-100/90 group-hover:border-teal-200/70 transition-all duration-300">
+                <img 
+                  src="https://blog-contents-196342190780.s3.amazonaws.com/logo.png" 
+                  alt="Zhou Everwin Blog" 
+                  className="h-6 w-auto drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300"
+                />
+              </div>
             </Link>
             
             <div className="flex items-center">
@@ -376,11 +382,17 @@ export default function Layout({ children, currentPageName }) {
       </nav>
 
       {/* Mobile Navigation */}
-      <nav className="lg:hidden border-b border-gray-100 bg-white/80 backdrop-blur-xl sticky top-0 z-40">
+      <nav className="lg:hidden border-b border-gray-100 bg-gradient-to-r from-white/90 via-white/85 to-white/90 backdrop-blur-xl sticky top-0 z-40">
         <div className="px-6">
           <div className="flex items-center justify-between h-16">
-            <Link to="/" className="font-heading font-bold text-xl tracking-tight whitespace-nowrap">
-              Zhou Everwin Blog
+            <Link to="/" className="flex items-center group">
+              <div className="relative p-1.5 rounded-lg bg-gradient-to-r from-teal-50/80 to-blue-50/80 backdrop-blur-sm border border-teal-100/50 group-hover:from-teal-100/90 group-hover:to-blue-100/90 group-hover:border-teal-200/70 transition-all duration-300">
+                <img 
+                  src="https://blog-contents-196342190780.s3.amazonaws.com/logo.png" 
+                  alt="Zhou Everwin Blog" 
+                  className="h-6 w-auto drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300"
+                />
+              </div>
             </Link>
             
             <button
