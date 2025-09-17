@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:seo": "vite build && node scripts/generate-sitemap-simple.js",
+    "build": "npm run process:html && vite build",
+    "build:seo": "npm run process:html && vite build && node scripts/generate-sitemap-simple.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy:prod": "npm run build:seo && ./deploy-aws.sh",
-    "deploy:staging": "npm run build:seo && AWS_PROFILE=staging ./deploy-aws.sh"
+    "deploy:staging": "npm run build:seo && AWS_PROFILE=staging ./deploy-aws.sh",
+    "process:html": "node scripts/process-html.js"
   },
   "dependencies": {
     "@aws-sdk/client-cloudwatch": "^3.888.0",

@@ -37,6 +37,37 @@
     <meta name="apple-mobile-web-app-title" content="Personal Blog" />
     <meta name="application-name" content="Personal Blog" />
     
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://zhoueverwin.com" />
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Personal Blog",
+      "url": "https://zhoueverwin.com",
+      "description": "Explore insightful articles, book reviews, podcasts, and videos on technology, ideas, and personal growth",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://zhoueverwin.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="your-verification-code" />
+    
   </head>
   <body>
     <div id="root"></div>
