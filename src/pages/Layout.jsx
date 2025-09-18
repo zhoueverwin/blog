@@ -153,35 +153,39 @@ export default function Layout({ children, currentPageName }) {
           line-height: 1.7;
         }
         
-        /* Fix ordered list numbering */
+        /* Fix ordered list numbering with higher specificity */
         .prose ol {
-          counter-reset: list-counter;
+          counter-reset: list-counter !important;
+          list-style: none !important;
         }
         
         .prose ol li {
-          counter-increment: list-counter;
-          list-style: none;
-          position: relative;
+          counter-increment: list-counter !important;
+          list-style: none !important;
+          position: relative !important;
+          display: list-item !important;
         }
         
         .prose ol li::before {
-          content: counter(list-counter) ".";
-          position: absolute;
-          left: -2rem;
-          font-weight: 600;
-          color: #374151;
+          content: counter(list-counter) "." !important;
+          position: absolute !important;
+          left: -2rem !important;
+          font-weight: 600 !important;
+          color: #374151 !important;
+          width: 1.5rem !important;
+          text-align: right !important;
         }
         
         .prose ol ol {
-          counter-reset: sub-counter;
+          counter-reset: sub-counter !important;
         }
         
         .prose ol ol li {
-          counter-increment: sub-counter;
+          counter-increment: sub-counter !important;
         }
         
         .prose ol ol li::before {
-          content: counter(list-counter) "." counter(sub-counter) ".";
+          content: counter(list-counter) "." counter(sub-counter) "." !important;
         }
         
         .prose img {
@@ -254,8 +258,12 @@ export default function Layout({ children, currentPageName }) {
             line-height: 1.6;
           }
           
-          .prose ol li::before {
-            left: -1.5rem;
+          .prose ol li::before, .ql-editor ol li::before {
+            left: -1.5rem !important;
+          }
+          
+          .prose ol > li::before, .ql-editor ol > li::before {
+            left: -1.5rem !important;
           }
           
           .prose blockquote {
@@ -406,35 +414,73 @@ export default function Layout({ children, currentPageName }) {
           line-height: 1.7;
         }
         
-        /* Fix Quill editor ordered list numbering */
+        /* Fix Quill editor ordered list numbering with higher specificity */
         .ql-editor ol {
-          counter-reset: ql-list-counter;
+          counter-reset: ql-list-counter !important;
+          list-style: none !important;
         }
         
         .ql-editor ol li {
-          counter-increment: ql-list-counter;
-          list-style: none;
-          position: relative;
+          counter-increment: ql-list-counter !important;
+          list-style: none !important;
+          position: relative !important;
+          display: list-item !important;
         }
         
         .ql-editor ol li::before {
-          content: counter(ql-list-counter) ".";
-          position: absolute;
-          left: -2rem;
-          font-weight: 600;
-          color: #374151;
+          content: counter(ql-list-counter) "." !important;
+          position: absolute !important;
+          left: -2rem !important;
+          font-weight: 600 !important;
+          color: #374151 !important;
+          width: 1.5rem !important;
+          text-align: right !important;
         }
         
         .ql-editor ol ol {
-          counter-reset: ql-sub-counter;
+          counter-reset: ql-sub-counter !important;
         }
         
         .ql-editor ol ol li {
-          counter-increment: ql-sub-counter;
+          counter-increment: ql-sub-counter !important;
         }
         
         .ql-editor ol ol li::before {
-          content: counter(ql-list-counter) "." counter(ql-sub-counter) ".";
+          content: counter(ql-list-counter) "." counter(ql-sub-counter) "." !important;
+        }
+        
+        /* Additional comprehensive fix for all ordered lists */
+        .ql-editor ol, .prose ol {
+          counter-reset: main-counter !important;
+        }
+        
+        .ql-editor ol > li, .prose ol > li {
+          counter-increment: main-counter !important;
+          list-style: none !important;
+          position: relative !important;
+        }
+        
+        .ql-editor ol > li::before, .prose ol > li::before {
+          content: counter(main-counter) "." !important;
+          position: absolute !important;
+          left: -2rem !important;
+          font-weight: 600 !important;
+          color: #374151 !important;
+          width: 1.5rem !important;
+          text-align: right !important;
+        }
+        
+        /* Reset counter for nested lists */
+        .ql-editor ol ol, .prose ol ol {
+          counter-reset: sub-counter !important;
+        }
+        
+        .ql-editor ol ol > li, .prose ol ol > li {
+          counter-increment: sub-counter !important;
+        }
+        
+        .ql-editor ol ol > li::before, .prose ol ol > li::before {
+          content: counter(main-counter) "." counter(sub-counter) "." !important;
         }
         
         .ql-editor blockquote {
