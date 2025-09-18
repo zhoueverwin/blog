@@ -213,8 +213,12 @@ export default function PostEditor() {
       reading_time: Math.ceil(data.content.split(' ').length / 200),
     };
     
-    // Remove the youtube_embed field from the final data since we only need youtube_id
+    // Remove fields that don't exist in the database schema
     delete postData.youtube_embed;
+    delete postData.author_credentials;
+    delete postData.author_bio;
+    delete postData.faq_questions;
+    delete postData.how_to_title;
 
     console.log("Submitting post data:", postData);
     console.log("Is editing:", isEditing);
