@@ -14,21 +14,9 @@ export const supabaseAdmin = SUPABASE_SERVICE_ROLE_KEY
 // Simple file upload function for Supabase storage
 export const uploadFileToSupabase = async (file, bucketName = 'images') => {
   try {
-    // First, check if the bucket exists
-    const { data: buckets, error: bucketsError } = await supabase.storage.listBuckets();
-    
-    if (bucketsError) {
-      console.error('Error checking buckets:', bucketsError);
-      throw new Error('Unable to access storage. Please check your configuration.');
-    }
-    
-    const bucketExists = buckets.some(bucket => bucket.name === bucketName);
-    
-    if (!bucketExists) {
-      throw new Error(`Storage bucket '${bucketName}' does not exist. Please create it in your Supabase dashboard.`);
-    }
-    
     const fileName = `${Date.now()}-${file.name}`;
+    
+    // Use Supabase storage API directly
     const { data, error } = await supabase.storage
       .from(bucketName)
       .upload(fileName, file);
@@ -38,7 +26,10 @@ export const uploadFileToSupabase = async (file, bucketName = 'images') => {
       if (error.message.includes('new row violates row-level security policy')) {
         throw new Error('Permission denied. Please check your storage policies in Supabase.');
       }
-      throw error;
+      if (error.message.includes('Bucket not found')) {
+        throw new Error(`Storage bucket '${bucketName}' does not exist. Please create it in your Supabase dashboard.`);
+      }
+      throw new Error(`Upload failed: ${error.message}`);
     }
     
     // Get public URL
