@@ -34,9 +34,11 @@ WEBSITE_URL="http://$BUCKET_NAME.s3-website-$REGION.amazonaws.com"
 # Invalidate CloudFront cache for immediate updates
 echo "🔄 Invalidating CloudFront cache..."
 CLOUDFRONT_DISTRIBUTION_ID="E1N3PC6XPYD02W"
-aws cloudfront create-invalidation \
+INVALIDATION_ID=$(aws cloudfront create-invalidation \
   --distribution-id $CLOUDFRONT_DISTRIBUTION_ID \
-  --paths "/*"
+  --paths "/*" \
+  --query 'Invalidation.Id' \
+  --output text)
 
 echo "✅ Deployment complete!"
 echo "🌍 Your website is available at: $WEBSITE_URL"
@@ -45,5 +47,10 @@ echo "   - https://zhoueverwin.com (apex domain)"
 echo "   - https://www.zhoueverwin.com (www subdomain)"
 echo ""
 echo "📝 CloudFront cache invalidation initiated:"
+echo "- Invalidation ID: $INVALIDATION_ID"
 echo "- The update may take 5-15 minutes to propagate globally"
-echo "- You can check status with: aws cloudfront get-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --id <invalidation-id>"
+echo "- Check status with: aws cloudfront get-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --id $INVALIDATION_ID"
+echo ""
+echo "🔍 Health check:"
+echo "- Run './scripts/monitor-cloudfront.sh monitor' to check site health"
+echo "- If CloudFront is down, use S3 URL: $WEBSITE_URL"
