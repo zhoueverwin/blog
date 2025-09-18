@@ -154,16 +154,42 @@ export default function Layout({ children, currentPageName }) {
         }
         
         .prose ul li {
-          padding-left: 1.5rem;
+          padding-left: 1.25rem;
           position: relative;
         }
         
         .prose ul li::before {
           content: "•";
           position: absolute;
-          left: 0;
+          left: 0.25rem;
           color: #374151;
           font-weight: bold;
+          font-size: 1.125rem;
+        }
+        
+        /* Nested unordered lists */
+        .prose ul ul {
+          margin: 0.5rem 0;
+        }
+        
+        .prose ul ul li {
+          padding-left: 1.5rem;
+        }
+        
+        .prose ul ul li::before {
+          content: "◦";
+          left: 0.5rem;
+          font-size: 1rem;
+        }
+        
+        .prose ul ul ul li {
+          padding-left: 1.75rem;
+        }
+        
+        .prose ul ul ul li::before {
+          content: "▪";
+          left: 0.75rem;
+          font-size: 0.875rem;
         }
         
         /* Clean ordered list styling with proper alignment */
@@ -281,6 +307,33 @@ export default function Layout({ children, currentPageName }) {
             line-height: 1.6;
           }
           
+          .prose ul li {
+            padding-left: 1rem;
+          }
+          
+          .prose ul li::before {
+            left: 0.125rem;
+            font-size: 1rem;
+          }
+          
+          .prose ul ul li {
+            padding-left: 1.25rem;
+          }
+          
+          .prose ul ul li::before {
+            left: 0.375rem;
+            font-size: 0.875rem;
+          }
+          
+          .prose ul ul ul li {
+            padding-left: 1.5rem;
+          }
+          
+          .prose ul ul ul li::before {
+            left: 0.625rem;
+            font-size: 0.75rem;
+          }
+          
           .prose ol li {
             padding-left: 2rem !important;
           }
@@ -288,6 +341,33 @@ export default function Layout({ children, currentPageName }) {
           .prose ol li::before {
             width: 1.5rem !important;
             font-size: 1rem !important;
+          }
+          
+          .ql-editor ul li {
+            padding-left: 1rem;
+          }
+          
+          .ql-editor ul li::before {
+            left: 0.125rem;
+            font-size: 1rem;
+          }
+          
+          .ql-editor ul ul li {
+            padding-left: 1.25rem;
+          }
+          
+          .ql-editor ul ul li::before {
+            left: 0.375rem;
+            font-size: 0.875rem;
+          }
+          
+          .ql-editor ul ul ul li {
+            padding-left: 1.5rem;
+          }
+          
+          .ql-editor ul ul ul li::before {
+            left: 0.625rem;
+            font-size: 0.75rem;
           }
           
           .ql-editor ol li {
@@ -448,16 +528,42 @@ export default function Layout({ children, currentPageName }) {
         }
         
         .ql-editor ul li {
-          padding-left: 1.5rem;
+          padding-left: 1.25rem;
           position: relative;
         }
         
         .ql-editor ul li::before {
           content: "•";
           position: absolute;
-          left: 0;
+          left: 0.25rem;
           color: #374151;
           font-weight: bold;
+          font-size: 1.125rem;
+        }
+        
+        /* Nested Quill editor unordered lists */
+        .ql-editor ul ul {
+          margin: 0.5rem 0;
+        }
+        
+        .ql-editor ul ul li {
+          padding-left: 1.5rem;
+        }
+        
+        .ql-editor ul ul li::before {
+          content: "◦";
+          left: 0.5rem;
+          font-size: 1rem;
+        }
+        
+        .ql-editor ul ul ul li {
+          padding-left: 1.75rem;
+        }
+        
+        .ql-editor ul ul ul li::before {
+          content: "▪";
+          left: 0.75rem;
+          font-size: 0.875rem;
         }
         
         /* Clean Quill editor ordered list styling */
