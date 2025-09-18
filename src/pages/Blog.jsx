@@ -8,6 +8,8 @@ import { Search, Filter, Calendar, Clock, ArrowRight, BookOpen, Headphones, Play
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/seo/SEOHead";
+import { cacheUtils } from "@/utils/cache";
+import { usePrefetch } from "@/hooks/usePrefetch";
 
 export default function Blog() {
   const [posts, setPosts] = useState([]);
@@ -16,6 +18,7 @@ export default function Blog() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedType, setSelectedType] = useState("all");
   const [selectedTag, setSelectedTag] = useState("all");
+  const { prefetchPost, cancelPrefetch } = usePrefetch();
 
   useEffect(() => {
     loadPosts();
@@ -27,7 +30,21 @@ export default function Blog() {
 
   const loadPosts = async () => {
     try {
+      // Check cache first
+      const cachedPosts = cacheUtils.getCachedPostsList();
+      if (cachedPosts) {
+        setPosts(cachedPosts);
+        setIsLoading(false);
+        return;
+      }
+
+      // Load from database if not in cache
       const allPosts = await Post.findMany({ status: "published" });
+      
+      // Cache individual posts and the list
+      allPosts.forEach(post => cacheUtils.cachePost(post));
+      cacheUtils.cachePostsList(allPosts);
+      
       setPosts(allPosts);
     } catch (error) {
       console.error("Error loading posts:", error);
@@ -209,7 +226,12 @@ export default function Blog() {
                   transition={{ delay: index * 0.05 }}
                   className="group cursor-pointer h-full"
                 >
-                  <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`} className="h-full">
+                  <Link 
+                    to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`} 
+                    className="h-full"
+                    onMouseEnter={() => prefetchPost(post.id, post.slug)}
+                    onMouseLeave={cancelPrefetch}
+                  >
                     <div className="bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 transform group-hover:-translate-y-1 h-full flex flex-col">
                       {post.cover_image && (
                         <div className="aspect-[4/3] bg-gray-100 overflow-hidden flex-shrink-0">

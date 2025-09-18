@@ -1,31 +1,30 @@
 import Layout from "./Layout.jsx";
-
-import Home from "./Home";
-
-import About from "./About";
-
-import Blog from "./Blog";
-
-import Podcasts from "./Podcasts";
-
-import Videos from "./Videos";
-
-import Post from "./Post";
-
-import Dashboard from "./Dashboard";
-
-import PostEditor from "./PostEditor";
-
-import Messages from "./Messages";
-
-import BookReviews from "./BookReviews";
-import Robots from "./Robots";
-import ProfileEditor from "./ProfileEditor";
-import Login from "./Login";
+import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 import ErrorBoundary from "@/components/ErrorBoundary";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+// Lazy load components for code splitting
+const Home = lazy(() => import("./Home"));
+const About = lazy(() => import("./About"));
+const Blog = lazy(() => import("./Blog"));
+const Podcasts = lazy(() => import("./Podcasts"));
+const Videos = lazy(() => import("./Videos"));
+const Post = lazy(() => import("./Post"));
+const Dashboard = lazy(() => import("./Dashboard"));
+const PostEditor = lazy(() => import("./PostEditor"));
+const Messages = lazy(() => import("./Messages"));
+const BookReviews = lazy(() => import("./BookReviews"));
+const Robots = lazy(() => import("./Robots"));
+const ProfileEditor = lazy(() => import("./ProfileEditor"));
+const Login = lazy(() => import("./Login"));
+
+// Loading component for Suspense fallback
+const LoadingSpinner = () => (
+  <div className="min-h-screen flex items-center justify-center">
+    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
+  </div>
+);
 
 const PAGES = {
     
@@ -73,55 +72,47 @@ function PagesContent() {
     
     return (
         <Layout currentPageName={currentPage}>
-            <Routes>            
-                
+            <Suspense fallback={<LoadingSpinner />}>
+                <Routes>            
                     <Route path="/" element={<Home />} />
-                
-                
-                <Route path="/Home" element={<Home />} />
-                
-                <Route path="/About" element={<About />} />
-                
-                <Route path="/Blog" element={<Blog />} />
-                
-                <Route path="/Podcasts" element={<Podcasts />} />
-                
-                <Route path="/Videos" element={<Videos />} />
-                
-                <Route path="/Post" element={<Post />} />
-                <Route path="/:slug" element={<Post />} />
-                
-                <Route path="/Dashboard" element={
-                  <ProtectedRoute>
-                    <Dashboard />
-                  </ProtectedRoute>
-                } />
-                
-                <Route path="/PostEditor" element={
-                  <ProtectedRoute>
-                    <ErrorBoundary>
-                      <PostEditor />
-                    </ErrorBoundary>
-                  </ProtectedRoute>
-                } />
-                
-                <Route path="/Messages" element={
-                  <ProtectedRoute>
-                    <Messages />
-                  </ProtectedRoute>
-                } />
-                
-                <Route path="/BookReviews" element={<BookReviews />} />
-                
-                <Route path="/robots.txt" element={<Robots />} />
-                
-                <Route path="/ProfileEditor" element={
-                  <ProtectedRoute>
-                    <ProfileEditor />
-                  </ProtectedRoute>
-                } />
-                
-            </Routes>
+                    <Route path="/Home" element={<Home />} />
+                    <Route path="/About" element={<About />} />
+                    <Route path="/Blog" element={<Blog />} />
+                    <Route path="/Podcasts" element={<Podcasts />} />
+                    <Route path="/Videos" element={<Videos />} />
+                    <Route path="/Post" element={<Post />} />
+                    <Route path="/:slug" element={<Post />} />
+                    
+                    <Route path="/Dashboard" element={
+                      <ProtectedRoute>
+                        <Dashboard />
+                      </ProtectedRoute>
+                    } />
+                    
+                    <Route path="/PostEditor" element={
+                      <ProtectedRoute>
+                        <ErrorBoundary>
+                          <PostEditor />
+                        </ErrorBoundary>
+                      </ProtectedRoute>
+                    } />
+                    
+                    <Route path="/Messages" element={
+                      <ProtectedRoute>
+                        <Messages />
+                      </ProtectedRoute>
+                    } />
+                    
+                    <Route path="/BookReviews" element={<BookReviews />} />
+                    <Route path="/robots.txt" element={<Robots />} />
+                    
+                    <Route path="/ProfileEditor" element={
+                      <ProtectedRoute>
+                        <ProfileEditor />
+                      </ProtectedRoute>
+                    } />
+                </Routes>
+            </Suspense>
         </Layout>
     );
 }
@@ -129,10 +120,12 @@ function PagesContent() {
 export default function Pages() {
     return (
         <Router>
-            <Routes>
-                <Route path="/login" element={<Login />} />
-                <Route path="/*" element={<PagesContent />} />
-            </Routes>
+            <Suspense fallback={<LoadingSpinner />}>
+                <Routes>
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/*" element={<PagesContent />} />
+                </Routes>
+            </Suspense>
         </Router>
     );
 }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Post as PostEntity } from "@/api/supabaseEntities";
 import { createPageUrl } from "@/utils";
@@ -6,6 +6,7 @@ import { useAuthContext } from "@/context/AuthContext";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Clock, Star, BookOpen, Headphones, Play, Edit, Info } from "lucide-react";
 import SEOHead from "@/components/seo/SEOHead";
+import { cacheUtils } from "@/utils/cache";
 
 export default function Post() {
   const [post, setPost] = useState(null);
@@ -14,7 +15,8 @@ export default function Post() {
   const location = useLocation();
   const { user } = useAuthContext();
 
-  useEffect(() => {
+  // Memoize post identifier extraction to avoid recalculation
+  const postIdentifier = useMemo(() => {
     const params = new URLSearchParams(location.search);
     const postId = params.get("id");
     const postSlug = params.get("slug");
@@ -23,23 +25,55 @@ export default function Post() {
     const pathSlug = location.pathname.split('/').pop();
     const isCleanUrl = !location.pathname.startsWith('/Post') && pathSlug && pathSlug !== '';
 
+    if (isCleanUrl) {
+      return { type: 'slug', value: pathSlug };
+    } else if (postSlug) {
+      return { type: 'slug', value: postSlug };
+    } else if (postId) {
+      return { type: 'id', value: postId };
+    } else if (location.pathname === '/Post') {
+      return { type: 'redirect' };
+    } else {
+      return { type: 'error' };
+    }
+  }, [location.search, location.pathname]);
+
+  useEffect(() => {
     setIsLoading(true);
     setError(null);
 
-    if (isCleanUrl) {
-      loadPostBySlug(pathSlug);
-    } else if (postSlug) {
-      loadPostBySlug(postSlug);
-    } else if (postId) {
-      loadPostById(postId);
-    } else if (location.pathname === '/Post') {
-      // If someone accesses /Post directly without parameters, redirect to blog
+    if (postIdentifier.type === 'redirect') {
       window.location.href = '/Blog';
-    } else {
+      return;
+    }
+
+    if (postIdentifier.type === 'error') {
       setError("No post identifier provided.");
       setIsLoading(false);
+      return;
     }
-  }, [location.search, location.pathname]);
+
+    // Check cache first
+    let cachedPost = null;
+    if (postIdentifier.type === 'id') {
+      cachedPost = cacheUtils.getCachedPostById(postIdentifier.value);
+    } else if (postIdentifier.type === 'slug') {
+      cachedPost = cacheUtils.getCachedPostBySlug(postIdentifier.value);
+    }
+
+    if (cachedPost) {
+      setPost(cachedPost);
+      setIsLoading(false);
+      return;
+    }
+
+    // Load from database if not in cache
+    if (postIdentifier.type === 'id') {
+      loadPostById(postIdentifier.value);
+    } else if (postIdentifier.type === 'slug') {
+      loadPostBySlug(postIdentifier.value);
+    }
+  }, [postIdentifier]);
 
   useEffect(() => {
     if (post) {
@@ -54,8 +88,15 @@ export default function Post() {
   const loadPostById = async (id) => {
     try {
       const fetchedPost = await PostEntity.findUnique(id);
-      setPost(fetchedPost);
+      if (fetchedPost) {
+        // Cache the post for future requests
+        cacheUtils.cachePost(fetchedPost);
+        setPost(fetchedPost);
+      } else {
+        setError("Post not found.");
+      }
     } catch (err) {
+      console.error("Error loading post by ID:", err);
       setError("Could not load the post.");
     } finally {
       setIsLoading(false);
@@ -66,11 +107,15 @@ export default function Post() {
     try {
       const posts = await PostEntity.findMany({ slug: slug, status: "published" });
       if (posts.length > 0) {
-        setPost(posts[0]);
+        const fetchedPost = posts[0];
+        // Cache the post for future requests
+        cacheUtils.cachePost(fetchedPost);
+        setPost(fetchedPost);
       } else {
         setError("Post not found.");
       }
     } catch (err) {
+      console.error("Error loading post by slug:", err);
       setError("Could not load the post.");
     } finally {
       setIsLoading(false);
