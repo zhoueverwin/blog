@@ -127,6 +127,7 @@ export default function PostEditor() {
   const loadPost = async (id) => {
     try {
       const post = await Post.findUnique(id);
+      console.log("Loaded post data:", post); // Debug log
       reset({
         ...post,
         youtube_embed: post.youtube_id || '', // Map youtube_id to youtube_embed for the form

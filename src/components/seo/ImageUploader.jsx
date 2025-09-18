@@ -1,10 +1,11 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Controller } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Image as ImageIcon, X, Loader2 } from 'lucide-react';
+import { uploadFileToSupabase } from '@/api/supabaseClient';
 
 export default function ImageUploader({
   control,
@@ -16,6 +17,16 @@ export default function ImageUploader({
   const [preview, setPreview] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
 
+  // Initialize preview with existing value when editing
+  useEffect(() => {
+    const subscription = control.watch((value, { name: fieldName }) => {
+      if (fieldName === name && value[name] && !preview) {
+        setPreview(value[name]);
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [control, name, preview]);
+
   const handleImageUpload = async (e, field) => {
     const file = e.target.files[0];
     if (file) {
@@ -25,12 +36,12 @@ export default function ImageUploader({
       reader.readAsDataURL(file);
 
       try {
-        // const { file_url } = await UploadFile({ file }); // Base44 integration - disabled
-        // TODO: Replace with Supabase Storage implementation
-        // setValue(name, file_url, { shouldValidate: true });
-        // field.onChange(file_url);
+        const { file_url } = await uploadFileToSupabase(file);
+        setValue(name, file_url, { shouldValidate: true });
+        field.onChange(file_url);
       } catch (error) {
         console.error("Error uploading image:", error);
+        alert("Failed to upload image. Please try again.");
       }
       setIsUploading(false);
     }
