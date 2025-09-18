@@ -8,6 +8,7 @@ import 'react-quill/dist/quill.snow.css';
 import { Post } from "@/api/supabaseEntities";
 import { uploadFileToSupabase } from "@/api/supabaseClient";
 import { useAuthContext } from "@/context/AuthContext";
+import { customImageHandler, createQuillModules, setupQuillImageHandler } from "@/utils/quillImageHandler";
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,9 @@ import SEOPreview from '../components/seo/SEOPreview';
 const Font = Quill.import('formats/font');
 Font.whitelist = [false, 'inter', 'lora', 'noto-sans-jp', 'roboto-mono']; // false is for the default font
 Quill.register(Font, true);
+
+// Setup custom image handler for Quill
+setupQuillImageHandler(Quill);
 
 // Utility functions for slug generation and validation
 const generateSlug = (title) => {
@@ -256,19 +260,8 @@ export default function PostEditor() {
     ],
   }), []);
 
-  const fullQuillModules = useMemo(() => ({
-    toolbar: {
-      container: [
-        [{ 'header': [1, 2, 3, 4, false] }],
-        [{ 'font': [false, 'inter', 'lora', 'noto-sans-jp', 'roboto-mono'] }],
-        ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-        [{'list': 'ordered'}, {'list': 'bullet'}, {'indent': '-1'}, {'indent': '+1'}],
-        ['link', 'image', 'video'],
-        [{ 'code-block': true }],
-        ['clean']
-      ],
-    }
-  }), []);
+  const fullQuillModules = useMemo(() => 
+    createQuillModules(customImageHandler), []);
 
   return (
     <div className="min-h-screen bg-gray-50 py-12">
