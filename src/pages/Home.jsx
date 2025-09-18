@@ -126,13 +126,25 @@ export default function Home() {
           </motion.div>
 
           {isLoading ? (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {Array(3).fill(0).map((_, i) => (
-                <div key={i} className="bg-gray-100 rounded-2xl h-96 animate-pulse"></div>
+                <div key={i} className="bg-white border border-gray-100 rounded-xl overflow-hidden h-full flex flex-col animate-pulse">
+                  <div className="aspect-[4/3] bg-gray-200"></div>
+                  <div className="p-6 flex-1 flex flex-col">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="h-6 w-20 bg-gray-200 rounded-full"></div>
+                      <div className="h-4 w-16 bg-gray-200 rounded"></div>
+                    </div>
+                    <div className="h-6 bg-gray-200 rounded mb-3"></div>
+                    <div className="h-4 bg-gray-200 rounded mb-2"></div>
+                    <div className="h-4 bg-gray-200 rounded mb-4 w-3/4"></div>
+                    <div className="mt-auto h-4 w-20 bg-gray-200 rounded"></div>
+                  </div>
+                </div>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {featuredPosts.map((post, index) => (
                 <motion.article
                   key={post.id}
@@ -140,40 +152,51 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="group cursor-pointer"
+                  className="group cursor-pointer h-full"
                 >
-                  <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`}>
-                    <div className="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-500 transform group-hover:-translate-y-2">
+                  <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`} className="h-full">
+                    <div className="bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 transform group-hover:-translate-y-1 h-full flex flex-col">
                       {post.cover_image && (
-                        <div className="aspect-video bg-gray-200 overflow-hidden">
+                        <div className="aspect-[4/3] bg-gray-100 overflow-hidden flex-shrink-0">
                           <img
                             src={post.cover_image}
                             alt={post.title}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
                           />
                         </div>
                       )}
-                      <div className="p-8">
-                        <div className="flex items-center space-x-3 mb-4">
-                          <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getTypeColor(post.type)}`}>
+                      <div className="p-6 flex-1 flex flex-col">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
                             {getTypeIcon(post.type)}
-                            <span className="ml-2 capitalize">{post.type}</span>
+                            <span className="ml-1.5 capitalize">{post.type}</span>
                           </span>
                           {post.reading_time && (
-                            <span className="text-sm text-gray-500 font-body">
+                            <span className="text-xs text-gray-500 font-body">
                               {post.reading_time} min read
                             </span>
                           )}
                         </div>
-                        <h3 className="font-heading font-bold text-2xl mb-4 group-hover:text-gray-700 transition-colors">
+                        
+                        <h3 className="font-heading font-bold text-xl mb-3 group-hover:text-gray-700 transition-colors line-clamp-2 leading-tight">
                           {post.title}
                         </h3>
+                        
                         {post.excerpt && (
-                          <div className="prose prose-sm max-w-none text-gray-600 leading-relaxed mb-6" dangerouslySetInnerHTML={{ __html: post.excerpt }} />
+                          <div 
+                            className="text-sm text-gray-600 leading-relaxed mb-4 flex-1 line-clamp-3 prose prose-sm max-w-none" 
+                            dangerouslySetInnerHTML={{ 
+                              __html: post.excerpt.replace(/<[^>]*>/g, '').substring(0, 120) + (post.excerpt.length > 120 ? '...' : '') 
+                            }} 
+                          />
                         )}
-                        <div className="flex items-center text-black font-body font-semibold group-hover:translate-x-2 transition-transform">
-                          Read More
-                          <ArrowRight className="w-4 h-4 ml-2" />
+                        
+                        <div className="mt-auto">
+                          <div className="flex items-center text-black font-body font-medium text-sm group-hover:translate-x-0.5 transition-transform">
+                            Read More
+                            <ArrowRight className="w-3 h-3 ml-1" />
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -214,46 +237,59 @@ export default function Home() {
           </motion.div>
 
           {!isLoading && (
-            <div className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {recentPosts.map((post, index) => (
                 <motion.article
                   key={post.id}
-                  initial={{ opacity: 0, x: -30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="group"
+                  className="group cursor-pointer h-full"
                 >
-                  <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`}>
-                    <div className="bg-white rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-gray-100">
-                      <div className="flex flex-col lg:flex-row lg:items-center lg:space-x-8">
-                        {post.cover_image && (
-                          <div className="w-full aspect-[3/2] lg:w-48 lg:aspect-auto lg:h-32 bg-gray-200 rounded-xl overflow-hidden mb-6 lg:mb-0 flex-shrink-0">
-                            <img
-                              src={post.cover_image}
-                              alt={post.title}
-                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                            />
-                          </div>
-                        )}
-                        <div className="flex-1">
-                          <div className="flex items-center space-x-3 mb-3">
-                            <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getTypeColor(post.type)}`}>
-                              {getTypeIcon(post.type)}
-                              <span className="ml-2 capitalize">{post.type}</span>
+                  <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`} className="h-full">
+                    <div className="bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 transform group-hover:-translate-y-1 h-full flex flex-col">
+                      {post.cover_image && (
+                        <div className="aspect-[4/3] bg-gray-100 overflow-hidden flex-shrink-0">
+                          <img
+                            src={post.cover_image}
+                            alt={post.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+                      <div className="p-5 flex-1 flex flex-col">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
+                            {getTypeIcon(post.type)}
+                            <span className="ml-1.5 capitalize">{post.type}</span>
+                          </span>
+                          {post.reading_time && (
+                            <span className="text-xs text-gray-500 font-body">
+                              {post.reading_time} min read
                             </span>
-                            {post.reading_time && (
-                              <span className="text-sm text-gray-500 font-body">
-                                {post.reading_time} min read
-                              </span>
-                            )}
-                          </div>
-                          <h3 className="font-heading font-bold text-2xl mb-3 group-hover:text-gray-700 transition-colors">
-                            {post.title}
-                          </h3>
-                          {post.excerpt && (
-                            <div className="prose prose-sm max-w-none text-gray-600 leading-relaxed" dangerouslySetInnerHTML={{ __html: post.excerpt }} />
                           )}
+                        </div>
+                        
+                        <h3 className="font-heading font-bold text-lg mb-3 group-hover:text-gray-700 transition-colors line-clamp-2 leading-tight">
+                          {post.title}
+                        </h3>
+                        
+                        {post.excerpt && (
+                          <div 
+                            className="text-sm text-gray-600 leading-relaxed mb-4 flex-1 line-clamp-3 prose prose-sm max-w-none" 
+                            dangerouslySetInnerHTML={{ 
+                              __html: post.excerpt.replace(/<[^>]*>/g, '').substring(0, 120) + (post.excerpt.length > 120 ? '...' : '') 
+                            }} 
+                          />
+                        )}
+                        
+                        <div className="mt-auto">
+                          <div className="flex items-center text-black font-body font-medium text-sm group-hover:translate-x-0.5 transition-transform">
+                            Read More
+                            <ArrowRight className="w-3 h-3 ml-1" />
+                          </div>
                         </div>
                       </div>
                     </div>
