@@ -31,7 +31,8 @@ export default function ImageUploader({
         field.onChange(file_url);
       } catch (error) {
         console.error("Error uploading image:", error);
-        alert("Failed to upload image. Please try again.");
+        const errorMessage = error.message || "Failed to upload image. Please try again.";
+        alert(`Upload failed: ${errorMessage}`);
       }
       setIsUploading(false);
     }
