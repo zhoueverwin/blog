@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -16,16 +16,6 @@ export default function ImageUploader({
 }) {
   const [preview, setPreview] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
-
-  // Initialize preview with existing value when editing
-  useEffect(() => {
-    const subscription = control.watch((value, { name: fieldName }) => {
-      if (fieldName === name && value[name] && !preview) {
-        setPreview(value[name]);
-      }
-    });
-    return () => subscription.unsubscribe();
-  }, [control, name, preview]);
 
   const handleImageUpload = async (e, field) => {
     const file = e.target.files[0];
