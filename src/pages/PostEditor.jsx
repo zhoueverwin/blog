@@ -131,6 +131,12 @@ export default function PostEditor() {
         ...post,
         youtube_embed: post.youtube_id || '', // Map youtube_id to youtube_embed for the form
         tags: post.tags ? post.tags.join(', ') : '',
+        cover_image: post.cover_image || '', // Set cover_image form value
+        meta_title: post.meta_title || '',
+        meta_description: post.meta_description || '',
+        og_image: post.og_image || '',
+        canonical_url: post.canonical_url || '',
+        focus_keyword: post.focus_keyword || '',
       });
       if (post.cover_image) {
         setCoverImagePreview(post.cover_image);
