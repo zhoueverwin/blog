@@ -27,7 +27,8 @@ check_status() {
     local url=$1
     local name=$2
     
-    local status=$(curl -s -o /dev/null -w "%{http_code}" "$url" --max-time 10)
+    local status=$(curl -s -o /dev/null -w "%{http_code}" "$url" --max-time 10 \
+        -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36")
     echo "$status"
 }
 
