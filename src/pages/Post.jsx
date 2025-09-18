@@ -194,7 +194,7 @@ export default function Post() {
     <>
       <SEOHead {...seoData} />
       <div className="bg-white">
-        <article className="max-w-4xl mx-auto px-8 py-16">
+        <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <div className="mb-12">
             <Link to={createPageUrl("Blog")} className="group flex items-center text-gray-500 hover:text-black transition-colors font-body mb-8">
@@ -202,13 +202,13 @@ export default function Post() {
               Back to all articles
             </Link>
           </div>
-          <header className="mb-12 text-center">
+          <header className="mb-8 sm:mb-12 text-center">
             <div className="flex items-center justify-center space-x-3 mb-4">
               {getTypeIcon(post.type)}
               <span className="font-body text-sm uppercase tracking-widest text-gray-500">{post.type}</span>
             </div>
-            <h1 className="font-heading font-bold text-4xl md:text-6xl mb-6">{post.title}</h1>
-            <div className="flex items-center justify-center space-x-6 text-gray-500 font-body">
+            <h1 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight px-4">{post.title}</h1>
+            <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6 text-gray-500 font-body text-sm sm:text-base">
               <div className="flex items-center space-x-2"><Calendar className="w-4 h-4" /><span>{formatDate(post.created_at)}</span></div>
               {post.reading_time && <div className="flex items-center space-x-2"><Clock className="w-4 h-4" /><span>{post.reading_time} min read</span></div>}
             </div>
@@ -220,13 +220,13 @@ export default function Post() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.5 }}
-              className="my-12"
+              className="my-8 sm:my-12"
             >
               <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200/50 shadow-sm hover:shadow-md transition-shadow duration-300">
                 <div className="absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b from-gray-300 to-gray-400 rounded-l-xl opacity-80"></div>
-                <Info className="absolute top-5 right-5 w-5 h-5 text-gray-400" />
+                <Info className="absolute top-4 right-4 sm:top-5 sm:right-5 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
                 <div 
-                  className="p-6 sm:p-8 pl-10 sm:pl-12 font-lora text-lg text-gray-800 leading-relaxed tracking-wide text-justify hyphens-auto ql-editor"
+                  className="p-4 sm:p-6 lg:p-8 pl-8 sm:pl-10 lg:pl-12 font-lora text-base sm:text-lg text-gray-800 leading-relaxed tracking-wide text-justify hyphens-auto ql-editor"
                   dangerouslySetInnerHTML={{ __html: post.excerpt }}
                 />
               </div>
@@ -234,25 +234,25 @@ export default function Post() {
           )}
 
           {post.cover_image && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mb-12">
-              <img src={post.cover_image} alt={post.title} className="w-full h-auto rounded-2xl object-cover" />
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mb-8 sm:mb-12">
+              <img src={post.cover_image} alt={post.title} className="w-full h-auto rounded-xl sm:rounded-2xl object-cover shadow-sm" />
             </motion.div>
           )}
           
           {post.type === 'review' && post.book_rating && (
-            <div className="flex justify-center mb-12">
+            <div className="flex justify-center mb-8 sm:mb-12">
               {renderStars(post.book_rating)}
             </div>
           )}
           
           {post.type === 'video' && (
-            <div className="mb-12">
+            <div className="mb-8 sm:mb-12">
               {post.youtube_id ? (
                 <div className="aspect-video">
                   <iframe 
                     src={`https://www.youtube.com/embed/${post.youtube_id}?rel=0&modestbranding=1&showinfo=0`} 
                     title={post.title} 
-                    className="w-full h-full rounded-2xl" 
+                    className="w-full h-full rounded-xl sm:rounded-2xl" 
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
@@ -261,11 +261,11 @@ export default function Post() {
                   />
                 </div>
               ) : (
-                <div className="aspect-video bg-gray-100 rounded-2xl flex items-center justify-center">
-                  <div className="text-center">
-                    <Play className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                    <p className="text-gray-500 font-body">No YouTube ID provided for this video post</p>
-                    <p className="text-sm text-gray-400 mt-2">Post type: {post.type}</p>
+                <div className="aspect-video bg-gray-100 rounded-xl sm:rounded-2xl flex items-center justify-center">
+                  <div className="text-center p-4">
+                    <Play className="w-12 h-12 sm:w-16 sm:h-16 text-gray-400 mx-auto mb-4" />
+                    <p className="text-gray-500 font-body text-sm sm:text-base">No YouTube ID provided for this video post</p>
+                    <p className="text-xs sm:text-sm text-gray-400 mt-2">Post type: {post.type}</p>
                   </div>
                 </div>
               )}
@@ -273,23 +273,23 @@ export default function Post() {
           )}
           
           {post.type === 'podcast' && post.podcast_embed && (
-            <div className="mb-12 bg-gray-50 rounded-2xl p-2 sm:p-4 overflow-hidden">
+            <div className="mb-8 sm:mb-12 bg-gray-50 rounded-xl sm:rounded-2xl p-2 sm:p-4 overflow-hidden">
               <div className="w-full overflow-hidden" style={{ maxWidth: '100%', height: 'auto' }}>
-                <div className="w-full [&>iframe]:w-full [&>iframe]:max-w-full [&>iframe]:h-auto [&>iframe]:min-h-[200px] sm:[&>iframe]:min-h-[300px] lg:[&>iframe]:min-h-[352px] [&>iframe]:rounded-xl" dangerouslySetInnerHTML={{ __html: post.podcast_embed }} />
+                <div className="w-full [&>iframe]:w-full [&>iframe]:max-w-full [&>iframe]:h-auto [&>iframe]:min-h-[200px] sm:[&>iframe]:min-h-[300px] lg:[&>iframe]:min-h-[352px] [&>iframe]:rounded-lg sm:[&>iframe]:rounded-xl" dangerouslySetInnerHTML={{ __html: post.podcast_embed }} />
               </div>
             </div>
           )}
           
-          <div className="mb-12">
-            <div className="ql-editor" dangerouslySetInnerHTML={{ __html: post.content }} />
+          <div className="mb-8 sm:mb-12">
+            <div className="ql-editor prose prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: post.content }} />
           </div>
           
           {post.tags && post.tags.length > 0 && (
-            <div className="mt-16 pt-8 border-t border-gray-100">
-              <h3 className="font-heading font-semibold text-lg mb-4">Tags</h3>
-              <div className="flex flex-wrap gap-3">
+            <div className="mt-12 sm:mt-16 pt-6 sm:pt-8 border-t border-gray-100">
+              <h3 className="font-heading font-semibold text-base sm:text-lg mb-4">Tags</h3>
+              <div className="flex flex-wrap gap-2 sm:gap-3">
                 {post.tags.map(tag => (
-                  <span key={tag} className="bg-gray-100 text-gray-700 px-4 py-2 rounded-full font-body text-sm">
+                  <span key={tag} className="bg-gray-100 text-gray-700 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-body text-xs sm:text-sm">
                     {tag}
                   </span>
                 ))}

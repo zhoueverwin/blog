@@ -72,6 +72,225 @@ export default function Layout({ children, currentPageName }) {
           font-family: var(--font-body);
           line-height: 1.8;
           color: #374151;
+          max-width: none;
+        }
+        
+        /* Enhanced prose styling for better readability */
+        .prose {
+          max-width: none;
+          color: #374151;
+        }
+        
+        .prose-lg {
+          font-size: 1.125rem;
+          line-height: 1.8;
+        }
+        
+        .prose p {
+          margin: 1.5rem 0;
+          font-size: 1.125rem;
+          line-height: 1.8;
+        }
+        
+        .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+          font-family: var(--font-heading);
+          color: #111827;
+          margin-top: 2rem;
+          margin-bottom: 1rem;
+        }
+        
+        .prose h1 {
+          font-size: 2.5rem;
+          font-weight: 700;
+          line-height: 1.2;
+        }
+        
+        .prose h2 {
+          font-size: 2rem;
+          font-weight: 600;
+          line-height: 1.3;
+        }
+        
+        .prose h3 {
+          font-size: 1.5rem;
+          font-weight: 600;
+          line-height: 1.4;
+        }
+        
+        .prose h4 {
+          font-size: 1.25rem;
+          font-weight: 600;
+          line-height: 1.4;
+        }
+        
+        .prose a {
+          color: #2563eb !important;
+          text-decoration: underline !important;
+          font-weight: 500 !important;
+        }
+        
+        .prose a:hover {
+          color: #1d4ed8 !important;
+        }
+        
+        .prose blockquote {
+          border-left: 4px solid #e5e7eb;
+          padding-left: 1.5rem;
+          margin: 2rem 0;
+          font-style: italic;
+          color: #6b7280;
+          font-size: 1.125rem;
+        }
+        
+        .prose ul, .prose ol {
+          margin: 1.5rem 0;
+          padding-left: 2rem;
+        }
+        
+        .prose ul li, .prose ol li {
+          margin: 0.5rem 0;
+          font-size: 1.125rem;
+          line-height: 1.7;
+        }
+        
+        /* Fix ordered list numbering */
+        .prose ol {
+          counter-reset: list-counter;
+        }
+        
+        .prose ol li {
+          counter-increment: list-counter;
+          list-style: none;
+          position: relative;
+        }
+        
+        .prose ol li::before {
+          content: counter(list-counter) ".";
+          position: absolute;
+          left: -2rem;
+          font-weight: 600;
+          color: #374151;
+        }
+        
+        .prose ol ol {
+          counter-reset: sub-counter;
+        }
+        
+        .prose ol ol li {
+          counter-increment: sub-counter;
+        }
+        
+        .prose ol ol li::before {
+          content: counter(list-counter) "." counter(sub-counter) ".";
+        }
+        
+        .prose img {
+          max-width: 100%;
+          height: auto;
+          border-radius: 0.75rem;
+          margin: 2rem 0;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .prose pre {
+          background-color: #f9fafb;
+          border: 1px solid #e5e7eb;
+          border-radius: 0.75rem;
+          padding: 1.5rem;
+          margin: 2rem 0;
+          overflow-x: auto;
+          font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+          font-size: 0.875rem;
+          line-height: 1.6;
+        }
+        
+        .prose code {
+          background-color: #f3f4f6;
+          padding: 0.25rem 0.5rem;
+          border-radius: 0.375rem;
+          font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+          font-size: 0.875rem;
+          color: #374151;
+        }
+        
+        /* Responsive typography improvements */
+        @media (max-width: 640px) {
+          .prose {
+            font-size: 1rem;
+          }
+          
+          .prose p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 1.25rem 0;
+          }
+          
+          .prose h1 {
+            font-size: 2rem;
+            line-height: 1.2;
+          }
+          
+          .prose h2 {
+            font-size: 1.75rem;
+            line-height: 1.3;
+          }
+          
+          .prose h3 {
+            font-size: 1.375rem;
+            line-height: 1.4;
+          }
+          
+          .prose h4 {
+            font-size: 1.125rem;
+            line-height: 1.4;
+          }
+          
+          .prose ul, .prose ol {
+            padding-left: 1.5rem;
+          }
+          
+          .prose ul li, .prose ol li {
+            font-size: 1rem;
+            line-height: 1.6;
+          }
+          
+          .prose ol li::before {
+            left: -1.5rem;
+          }
+          
+          .prose blockquote {
+            padding-left: 1rem;
+            font-size: 1rem;
+          }
+          
+          .prose pre {
+            padding: 1rem;
+            font-size: 0.8rem;
+          }
+          
+          .prose img {
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+          }
+        }
+        
+        @media (min-width: 641px) and (max-width: 1024px) {
+          .prose p {
+            font-size: 1.125rem;
+            line-height: 1.75;
+          }
+          
+          .prose h1 {
+            font-size: 2.25rem;
+          }
+          
+          .prose h2 {
+            font-size: 1.875rem;
+          }
+          
+          .prose h3 {
+            font-size: 1.5rem;
+          }
         }
 
         /* Add Quill font styles */
@@ -185,6 +404,37 @@ export default function Layout({ children, currentPageName }) {
           margin: 0.5rem 0;
           font-size: 1.125rem;
           line-height: 1.7;
+        }
+        
+        /* Fix Quill editor ordered list numbering */
+        .ql-editor ol {
+          counter-reset: ql-list-counter;
+        }
+        
+        .ql-editor ol li {
+          counter-increment: ql-list-counter;
+          list-style: none;
+          position: relative;
+        }
+        
+        .ql-editor ol li::before {
+          content: counter(ql-list-counter) ".";
+          position: absolute;
+          left: -2rem;
+          font-weight: 600;
+          color: #374151;
+        }
+        
+        .ql-editor ol ol {
+          counter-reset: ql-sub-counter;
+        }
+        
+        .ql-editor ol ol li {
+          counter-increment: ql-sub-counter;
+        }
+        
+        .ql-editor ol ol li::before {
+          content: counter(ql-list-counter) "." counter(ql-sub-counter) ".";
         }
         
         .ql-editor blockquote {

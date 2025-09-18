@@ -96,18 +96,18 @@ export default function Blog() {
       />
       <div className="min-h-screen bg-white">
       {/* Header */}
-      <section className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-6xl mx-auto px-8">
+      <section className="pt-20 sm:pt-24 pb-12 sm:pb-16 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <h1 className="font-heading font-bold text-5xl lg:text-6xl mb-6">
+            <h1 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 sm:mb-6">
               All Articles
             </h1>
-            <p className="font-body text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
+            <p className="font-body text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto px-4">
               Thoughts, insights, and discoveries across technology, books, and ideas worth exploring.
             </p>
           </motion.div>
@@ -115,8 +115,8 @@ export default function Blog() {
       </section>
 
       {/* Filters */}
-      <section className="py-8 bg-white border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-8">
+      <section className="py-6 sm:py-8 bg-white border-b border-gray-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-6 items-center justify-between">
             {/* Search */}
             <div className="relative flex-1 max-w-md">
@@ -163,8 +163,8 @@ export default function Blog() {
       </section>
 
       {/* Posts Grid */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-8">
+      <section className="py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {isLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {Array(8).fill(0).map((_, i) => (
@@ -199,7 +199,7 @@ export default function Blog() {
               </motion.div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
               {filteredPosts.map((post, index) => (
                 <motion.article
                   key={post.id}
