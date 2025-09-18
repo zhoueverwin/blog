@@ -16,8 +16,8 @@ export const uploadFileToSupabase = async (file, bucketName = 'images') => {
   try {
     const fileName = `${Date.now()}-${file.name}`;
     
-    // Use Supabase storage API directly
-    const { data, error } = await supabase.storage
+    // Use Supabase storage API with admin client for uploads
+    const { data, error } = await supabaseAdmin.storage
       .from(bucketName)
       .upload(fileName, file);
     
@@ -33,7 +33,7 @@ export const uploadFileToSupabase = async (file, bucketName = 'images') => {
     }
     
     // Get public URL
-    const { data: { publicUrl } } = supabase.storage
+    const { data: { publicUrl } } = supabaseAdmin.storage
       .from(bucketName)
       .getPublicUrl(fileName);
     

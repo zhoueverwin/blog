@@ -1,0 +1,225 @@
+{
+  "summary": {
+    "totalPosts": 8,
+    "validPosts": 8,
+    "invalidPosts": 0,
+    "totalBase64Images": 0,
+    "totalStorageUrls": 4,
+    "totalBrokenUrls": 0,
+    "migrationSuccessful": true,
+    "timestamp": "2025-09-18T15:02:01.660Z"
+  },
+  "storageValidation": {
+    "totalFiles": 7,
+    "accessibleFiles": 7,
+    "brokenFiles": 0,
+    "sampleSize": 7
+  },
+  "detailedValidations": [
+    {
+      "postId": "68cba89e44f17108e46de5b9",
+      "title": "Why Good Ideas Always Die in Your Head: The Harsh Truth from Neuroscience",
+      "slug": "why-good-ideas-always-die-in-your-head",
+      "type": "blog",
+      "status": "published",
+      "contentValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": true,
+        "base64Count": 0,
+        "storageUrlCount": 4,
+        "brokenUrls": [],
+        "accessibleUrls": [
+          "https://mcgrvexdrjkawtfxqckf.supabase.co/storage/v1/object/public/images/post-68cba89e44f17108e46de5b9-0-1758207709050-1799bd61.png",
+          "https://mcgrvexdrjkawtfxqckf.supabase.co/storage/v1/object/public/images/post-68cba89e44f17108e46de5b9-1-1758207709313-1fd8504c.png",
+          "https://mcgrvexdrjkawtfxqckf.supabase.co/storage/v1/object/public/images/post-68cba89e44f17108e46de5b9-2-1758207709613-6b514ea3.png",
+          "https://mcgrvexdrjkawtfxqckf.supabase.co/storage/v1/object/public/images/post-68cba89e44f17108e46de5b9-3-1758207710066-f73fe52c.png"
+        ]
+      },
+      "excerptValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "isValid": true,
+      "errors": []
+    },
+    {
+      "postId": "68c6c8d1c808a9e7cf00fc29",
+      "title": "How Love Dies: The Psychology of Cheating & Attraction - Esther Perel",
+      "slug": "how-love-dies-the-psychology-of-cheating-attraction",
+      "type": "video",
+      "status": "published",
+      "contentValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "excerptValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "isValid": true,
+      "errors": []
+    },
+    {
+      "postId": "68c4c358b771f7790255c765",
+      "title": "How to Use Your Intuition as a Superpower",
+      "slug": "how-to-use-your-intuition-as-a-superpower",
+      "type": "video",
+      "status": "published",
+      "contentValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "excerptValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "isValid": true,
+      "errors": []
+    },
+    {
+      "postId": "68a95ec80f259dcb6ad2adeb",
+      "title": "拒绝被设计的人生：成为你人生的「第一性原理」战略家",
+      "slug": "how-to-plan-your-life",
+      "type": "blog",
+      "status": "published",
+      "contentValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "excerptValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "isValid": true,
+      "errors": []
+    },
+    {
+      "postId": "687f81d51d2be1cf7a026922",
+      "title": "You Make Money So Hard... But You Spend It So Easy.",
+      "slug": "you-make-money-so-hard",
+      "type": "blog",
+      "status": "published",
+      "contentValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "excerptValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "isValid": true,
+      "errors": []
+    },
+    {
+      "postId": "687dc862e0d8b857cb4af798",
+      "title": "The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness",
+      "slug": "the-psychology-of-money-timeless-lessons-on-wealth-greed-and-happiness",
+      "type": "review",
+      "status": "published",
+      "contentValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "excerptValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "isValid": true,
+      "errors": []
+    },
+    {
+      "postId": "687dc32210beeb750538b179",
+      "title": "Harsh Truths About The Game Of Life - Naval Ravikant ",
+      "slug": "harsh-truths-about-the-game-of-life-naval-ravikant",
+      "type": "podcast",
+      "status": "published",
+      "contentValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "excerptValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "isValid": true,
+      "errors": []
+    },
+    {
+      "postId": "687dc19d2d217f69d22c6d34",
+      "title": "How to get rich -Naval",
+      "slug": "how-to-get-rich-naval",
+      "type": "podcast",
+      "status": "published",
+      "contentValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "excerptValidation": {
+        "hasBase64Images": false,
+        "hasStorageUrls": false,
+        "base64Count": 0,
+        "storageUrlCount": 0,
+        "brokenUrls": [],
+        "accessibleUrls": []
+      },
+      "isValid": true,
+      "errors": []
+    }
+  ]
+}
