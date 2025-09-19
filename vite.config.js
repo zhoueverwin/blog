@@ -28,6 +28,28 @@ export default defineConfig({
     allowedHosts: true,
     port: 5173,
     host: true,
+    watch: {
+      usePolling: false,
+      ignored: [
+        '**/node_modules/**', 
+        '**/dist/**', 
+        '**/.git/**', 
+        '**/aws-waf/**', 
+        '**/analytics-backend/**', 
+        '**/scripts/**',
+        '**/migration*',
+        '**/*.log',
+        '**/*.json',
+        '**/public/**',
+        '**/docs/**',
+        '**/test/**',
+        '**/tests/**',
+        '**/spec/**',
+        '**/coverage/**',
+        '**/tmp/**',
+        '**/temp/**'
+      ]
+    },
     proxy: {
       '/api/analytics': {
         target: 'https://ws1r2fyc6h.execute-api.us-east-1.amazonaws.com/prod',
