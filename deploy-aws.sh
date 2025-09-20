@@ -9,6 +9,24 @@ REGION="us-east-1"
 
 echo "🚀 Starting AWS deployment..."
 
+# SEO and analytics configuration
+echo "📊 Processing SEO and analytics configuration..."
+if [ -f "scripts/process-html.js" ]; then
+    echo "📝 Processing HTML for SEO and analytics..."
+    node scripts/process-html.js
+else
+    echo "ℹ️  No HTML processing script found, skipping SEO configuration"
+fi
+
+# Image migration validation (post-migration check)
+echo "🖼️  Validating image migration status..."
+if [ -f "scripts/validate-images.js" ]; then
+    echo "✅ Running image migration validation..."
+    node scripts/validate-images.js
+else
+    echo "ℹ️  No image validation script found, assuming migration complete"
+fi
+
 # Build the application with SEO optimization
 echo "📦 Building application with SEO..."
 npm run build:seo

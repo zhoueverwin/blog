@@ -11,7 +11,10 @@
     "preview": "vite preview",
     "deploy:prod": "npm run build:seo && ./deploy-aws.sh",
     "deploy:staging": "npm run build:seo && AWS_PROFILE=staging ./deploy-aws.sh",
-    "process:html": "node scripts/process-html.js"
+    "process:html": "node scripts/process-html.js",
+    "data:transfer": "node scripts/data-transfer.js",
+    "data:backup": "node scripts/data-transfer.js backup",
+    "data:validate": "node scripts/data-transfer.js validate"
   },
   "dependencies": {
     "@aws-sdk/client-cloudwatch": "^3.888.0",

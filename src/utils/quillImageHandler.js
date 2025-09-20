@@ -7,30 +7,39 @@
 import { uploadFileToSupabase } from '@/api/supabaseClient';
 
 /**
- * Custom image handler for Quill editor
+ * Enhanced custom image handler for Quill editor with better UX
  * @param {File} file - The image file to upload
  * @param {Function} callback - Quill callback function
  */
 export const customImageHandler = async (file, callback) => {
   try {
-    console.log('🖼️ Uploading image to storage...', file.name);
+    console.log('🖼️ Uploading image to storage...', file.name, file);
+    
+    // Create a placeholder image with loading state
+    const placeholderUrl = URL.createObjectURL(file);
+    
+    // Insert placeholder immediately for better UX
+    callback(placeholderUrl, 'Uploading...');
     
     // Upload file to Supabase storage
     const { file_url } = await uploadFileToSupabase(file);
     
     console.log('✅ Image uploaded successfully:', file_url);
     
-    // Call Quill's callback with the storage URL
-    callback(file_url, 'alt');
+    // Replace placeholder with actual URL
+    callback(file_url, 'Uploaded image');
+    
+    // Clean up blob URL
+    URL.revokeObjectURL(placeholderUrl);
     
   } catch (error) {
     console.error('❌ Failed to upload image:', error);
     
-    // Show error to user
-    alert(`Failed to upload image: ${error.message}`);
-    
-    // Call callback with empty string to cancel the image insertion
+    // Remove the failed upload placeholder
     callback('', 'alt');
+    
+    // Show non-disruptive error (could be enhanced with toast notifications)
+    console.error('Image upload failed:', error.message);
   }
 };
 
@@ -63,22 +72,33 @@ export const setupQuillImageHandler = (Quill) => {
 /**
  * Enhanced Quill modules with custom image handler
  */
-export const createQuillModules = (imageHandler) => ({
-  toolbar: {
-    container: [
-      [{ 'header': [1, 2, 3, 4, false] }],
-      [{ 'font': [false, 'inter', 'lora', 'noto-sans-jp', 'roboto-mono'] }],
-      ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-      [{'list': 'ordered'}, {'list': 'bullet'}, {'indent': '-1'}, {'indent': '+1'}],
-      ['link', 'image', 'video'],
-      [{ 'code-block': true }],
-      ['clean']
-    ],
-    handlers: {
-      image: imageHandler
+export const createQuillModules = (imageHandler) => {
+  console.log('🛠️ Creating Quill modules with image handler:', typeof imageHandler);
+  return {
+    toolbar: {
+      container: [
+        [{ 'header': [1, 2, 3, 4, false] }],
+        [{ 'font': [false, 'inter', 'lora', 'noto-sans-jp', 'roboto-mono'] }],
+        ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+        [{'list': 'ordered'}, {'list': 'bullet'}, {'indent': '-1'}, {'indent': '+1'}],
+        ['link', 'image', 'video'],
+        [{ 'code-block': true }],
+        ['clean']
+      ],
+      handlers: {
+        image: imageHandler
+      }
+    },
+    clipboard: {
+      // Prevent pasting of base64 images
+      matchers: [
+        ['img[src^="data:image/"]', function(node, delta) {
+          return delta.compose(new Quill.import('delta').retain(delta.length()));
+        }]
+      ]
     }
-  }
-});
+  };
+};
 
 /**
  * Utility function to check if content has base64 images

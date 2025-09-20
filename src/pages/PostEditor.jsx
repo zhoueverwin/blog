@@ -8,7 +8,6 @@ import 'react-quill/dist/quill.snow.css';
 import { Post } from "@/api/supabaseEntities";
 import { uploadFileToSupabase } from "@/api/supabaseClient";
 import { useAuthContext } from "@/context/AuthContext";
-import { customImageHandler, createQuillModules, setupQuillImageHandler } from "@/utils/quillImageHandler";
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -22,14 +21,6 @@ import { Save, Loader2, ArrowLeft, Image as ImageIcon, X } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import SEOEditorPanel from '../components/seo/SEOEditorPanel';
 import SEOPreview from '../components/seo/SEOPreview';
-
-// Whitelist the new fonts for Quill
-const Font = Quill.import('formats/font');
-Font.whitelist = [false, 'inter', 'lora', 'noto-sans-jp', 'roboto-mono']; // false is for the default font
-Quill.register(Font, true);
-
-// Setup custom image handler for Quill
-setupQuillImageHandler(Quill);
 
 // Utility functions for slug generation and validation
 const generateSlug = (title) => {
@@ -109,6 +100,13 @@ export default function PostEditor() {
     }
   }, [navigate, location.search, user, authLoading]);
 
+  // Whitelist the new fonts for Quill
+  useEffect(() => {
+    const Font = Quill.import('formats/font');
+    Font.whitelist = [false, 'inter', 'lora', 'noto-sans-jp', 'roboto-mono']; // false is for the default font
+    Quill.register(Font, true);
+  }, []);
+
   // Auto-generate slug when title changes, only if not in editing mode and slug is empty or matches auto-generated
   // This prevents overwriting a manually set slug when editing.
   useEffect(() => {
@@ -131,7 +129,6 @@ export default function PostEditor() {
   const loadPost = async (id) => {
     try {
       const post = await Post.findUnique(id);
-      console.log("Loaded post data:", post); // Debug log
       reset({
         ...post,
         youtube_embed: post.youtube_id || '', // Map youtube_id to youtube_embed for the form
@@ -215,6 +212,7 @@ export default function PostEditor() {
       setIsSubmitting(false);
       return;
     }
+    
 
     const postData = {
       ...data,
@@ -231,21 +229,25 @@ export default function PostEditor() {
     delete postData.faq_questions;
     delete postData.how_to_title;
 
-    console.log("Submitting post data:", postData);
-    console.log("Is editing:", isEditing);
-    console.log("Post ID:", postId);
 
     try {
       if (isEditing) {
-        console.log("Updating existing post");
         const result = await Post.update(postId, postData);
-        console.log("Update result:", result);
       } else {
-        console.log("Creating new post");
         const result = await Post.create(postData);
-        console.log("Create result:", result);
+        
+        // Navigate to the newly created post using slug
+        if (result && result.slug) {
+          navigate(`/${result.slug}`);
+        } else {
+          // Fallback: navigate to dashboard if slug is missing
+          navigate(createPageUrl("Dashboard"));
+        }
       }
-      navigate(createPageUrl("Dashboard"));
+      // For edits, navigate back to dashboard
+      if (isEditing) {
+        navigate(createPageUrl("Dashboard"));
+      }
     } catch (error) {
       console.error("Failed to save post:", error);
       alert(`Failed to save post: ${error.message}. Full error: ${JSON.stringify(error)}`);
@@ -260,8 +262,19 @@ export default function PostEditor() {
     ],
   }), []);
 
-  const fullQuillModules = useMemo(() => 
-    createQuillModules(customImageHandler), []);
+  const fullQuillModules = useMemo(() => ({
+    toolbar: {
+      container: [
+        [{ 'header': [1, 2, 3, 4, false] }],
+        [{ 'font': [false, 'inter', 'lora', 'noto-sans-jp', 'roboto-mono'] }],
+        ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+        [{'list': 'ordered'}, {'list': 'bullet'}, {'indent': '-1'}, {'indent': '+1'}],
+        ['link', 'image', 'video'],
+        [{ 'code-block': true }],
+        ['clean']
+      ],
+    }
+  }), []);
 
   return (
     <div className="min-h-screen bg-gray-50 py-12">

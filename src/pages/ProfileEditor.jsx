@@ -4,13 +4,9 @@ import { useForm, Controller } from "react-hook-form";
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
-// Setup custom image handler for Quill
-setupQuillImageHandler(Quill);
-
 import { AuthorProfile } from "@/api/supabaseEntities";
 import { uploadFileToSupabase } from "@/api/supabaseClient";
 import { useAuthContext } from "@/context/AuthContext";
-import { customImageHandler, createQuillModules, setupQuillImageHandler } from "@/utils/quillImageHandler";
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -96,8 +92,12 @@ export default function ProfileEditor() {
     setIsSubmitting(false);
   };
   
-  const quillModules = useMemo(() => 
-    createQuillModules(customImageHandler), []);
+  const quillModules = useMemo(() => ({
+    toolbar: [
+      ['bold', 'italic', 'underline'],
+      ['link']
+    ],
+  }), []);
 
   return (
     <div className="min-h-screen bg-gray-50 py-12">

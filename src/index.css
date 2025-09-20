@@ -156,3 +156,24 @@ button:focus-visible {
     @apply bg-background text-foreground;
   }
 }
+
+/* Quill editor image upload styles */
+.ql-editor img.uploading {
+  opacity: 0.7;
+  filter: grayscale(50%);
+  position: relative;
+}
+
+.ql-editor img.uploading::after {
+  content: 'Uploading...';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+}
