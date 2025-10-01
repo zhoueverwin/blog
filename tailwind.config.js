@@ -3,11 +3,7 @@ module.exports = {
     darkMode: ["class"],
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
-    extend: {
-      fontFamily: {
-        inter: ["'Inter'", "sans-serif"],
-        lora: ["'Lora'", "serif"],
-      },
+  	extend: {
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',

@@ -82,7 +82,7 @@ button:focus-visible {
     --card-foreground: 0 0% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 3.9%;
-    --primary: 221.2 83.2% 53.3%; /* New primary accent blue */
+    --primary: 0 0% 9%;
     --primary-foreground: 0 0% 98%;
     --secondary: 0 0% 96.1%;
     --secondary-foreground: 0 0% 9%;
@@ -153,17 +153,7 @@ button:focus-visible {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-inter;
-    line-height: 1.6;
-  }
-}
-
-@layer base {
-  .prose {
-    @apply font-lora text-lg leading-relaxed;
-  }
-  .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
-    @apply font-inter font-bold;
+    @apply bg-background text-foreground;
   }
 }
 
