@@ -92,58 +92,58 @@ export default function Dashboard() {
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-8 py-12">
         {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8"
-        >
-          <div>
-            <h1 className="font-heading font-bold text-4xl mb-2">Dashboard</h1>
-            <p className="font-body text-gray-600">Manage your content and view site statistics.</p>
-          </div>
-          <div className="flex items-center space-x-4 mt-4 md:mt-0">
-             <Link to={createPageUrl("ProfileEditor")}>
-                <Button variant="outline" className="font-body">
-                  <UserIcon className="w-4 h-4 mr-2" />
-                  Edit Profile
-                </Button>
-              </Link>
-            <Link to={createPageUrl("PostEditor")}>
-              <Button className="bg-black hover:bg-gray-800 text-white font-body">
-                <Plus className="w-4 h-4 mr-2" />
-                Create New Post
-              </Button>
-            </Link>
-          </div>
-        </motion.div>
-
-        {/* Tab Navigation */}
-        <div className="flex border-b border-gray-200 mb-8">
-          <button
-            onClick={() => setActiveTab('content')}
-            className={`px-4 py-3 font-body font-medium text-sm ${
-              activeTab === 'content'
-                ? 'text-black border-b-2 border-black'
-                : 'text-gray-500 hover:text-gray-700'
-            }`}
-          >
-            Content Management
-          </button>
-          <button
-            onClick={() => setActiveTab('analytics')}
-            className={`px-4 py-3 font-body font-medium text-sm ${
-              activeTab === 'analytics'
-                ? 'text-black border-b-2 border-black'
-                : 'text-gray-500 hover:text-gray-700'
-            }`}
-          >
-            <span className="flex items-center">
-              <BarChart3 className="w-4 h-4 mr-2" />
-              Page View Analytics
-            </span>
-          </button>
-        </div>
-
+                <motion.div 
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8"
+                >
+                  <div>
+                    <h1 className="font-inter font-bold text-4xl mb-1">Dashboard</h1>
+                    <p className="font-inter text-gray-600">Manage your content and view site statistics.</p>
+                  </div>
+                  <div className="flex items-center space-x-2 mt-4 md:mt-0">
+                     <Link to={createPageUrl("ProfileEditor")}>
+                        <Button variant="outline">
+                          <UserIcon className="w-4 h-4 mr-2" />
+                          Edit Profile
+                        </Button>
+                      </Link>
+                    <Link to={createPageUrl("PostEditor")}>
+                      <Button>
+                        <Plus className="w-4 h-4 mr-2" />
+                        New Post
+                      </Button>
+                    </Link>
+                  </div>
+                </motion.div>
+        
+                {/* Tab Navigation */}
+                <div className="border-b border-gray-200 mb-8">
+                  <div className="flex space-x-6">
+                    <button
+                      onClick={() => setActiveTab('content')}
+                      className={`px-1 py-3 font-inter font-medium text-sm relative ${ 
+                        activeTab === 'content'
+                          ? 'text-primary'
+                          : 'text-gray-500 hover:text-gray-800'
+                      }`}
+                    >
+                      Content
+                      {activeTab === 'content' && <motion.div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary" layoutId="underline" />}
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('analytics')}
+                      className={`px-1 py-3 font-inter font-medium text-sm relative ${
+                        activeTab === 'analytics'
+                          ? 'text-primary'
+                          : 'text-gray-500 hover:text-gray-800'
+                      }`}
+                    >
+                      Analytics
+                      {activeTab === 'analytics' && <motion.div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary" layoutId="underline" />}
+                    </button>
+                  </div>
+                </div>
         {/* Analytics Dashboard */}
         {activeTab === 'analytics' && (
           <motion.div
@@ -159,51 +159,51 @@ export default function Dashboard() {
         {activeTab === 'content' && (
           <>
             {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="bg-white p-8 rounded-2xl border border-gray-100">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="bg-white p-6 rounded-lg border border-gray-200">
             <div className="flex items-center justify-between">
-              <h3 className="font-heading text-lg font-semibold">Total Posts</h3>
-              <FileText className="w-6 h-6 text-gray-400" />
+              <h3 className="font-inter text-sm font-medium text-gray-500">Total Posts</h3>
+              <FileText className="w-5 h-5 text-gray-400" />
             </div>
-            <p className="font-heading font-bold text-5xl mt-4">{stats.total}</p>
+            <p className="font-inter font-bold text-3xl mt-2">{stats.total}</p>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }} className="bg-white p-8 rounded-2xl border border-gray-100">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }} className="bg-white p-6 rounded-lg border border-gray-200">
             <div className="flex items-center justify-between">
-              <h3 className="font-heading text-lg font-semibold">Published</h3>
-              <CheckCircle className="w-6 h-6 text-green-500" />
+              <h3 className="font-inter text-sm font-medium text-gray-500">Published</h3>
+              <CheckCircle className="w-5 h-5 text-green-500" />
             </div>
-            <p className="font-heading font-bold text-5xl mt-4">{stats.published}</p>
+            <p className="font-inter font-bold text-3xl mt-2">{stats.published}</p>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }} className="bg-white p-8 rounded-2xl border border-gray-100">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }} className="bg-white p-6 rounded-lg border border-gray-200">
             <div className="flex items-center justify-between">
-              <h3 className="font-heading text-lg font-semibold">Drafts</h3>
-              <Edit3 className="w-6 h-6 text-yellow-500" />
+              <h3 className="font-inter text-sm font-medium text-gray-500">Drafts</h3>
+              <Edit3 className="w-5 h-5 text-yellow-500" />
             </div>
-            <p className="font-heading font-bold text-5xl mt-4">{stats.drafts}</p>
+            <p className="font-inter font-bold text-3xl mt-2">{stats.drafts}</p>
           </motion.div>
-          <Link to={createPageUrl("Messages")}>
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 }} className="bg-white p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow h-full">
+          <Link to={createPageUrl("Messages")} className="block">
+            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 }} className="bg-white p-6 rounded-lg border border-gray-200 hover:border-primary transition-colors h-full">
               <div className="flex items-center justify-between">
-                <h3 className="font-heading text-lg font-semibold">Unread Messages</h3>
-                <Mail className="w-6 h-6 text-blue-500" />
+                <h3 className="font-inter text-sm font-medium text-gray-500">Unread Messages</h3>
+                <Mail className="w-5 h-5 text-primary" />
               </div>
-              <p className="font-heading font-bold text-5xl mt-4">{messageStats.unread}</p>
+              <p className="font-inter font-bold text-3xl mt-2">{messageStats.unread}</p>
             </motion.div>
           </Link>
         </div>
 
         {/* Posts Table */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
-          <h2 className="font-heading font-bold text-2xl mb-6">All Content</h2>
-          <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+          <h2 className="font-inter font-bold text-2xl mb-4">All Content</h2>
+          <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
             <Table>
               <TableHeader>
-                <TableRow className="bg-gray-50 border-b-0">
-                  <TableHead className="font-heading">Title</TableHead>
-                  <TableHead className="font-heading">Type</TableHead>
-                  <TableHead className="font-heading">Status</TableHead>
-                  <TableHead className="font-heading">Date Created</TableHead>
-                  <TableHead className="text-right font-heading">Actions</TableHead>
+                <TableRow className="bg-gray-50">
+                  <TableHead className="font-inter">Title</TableHead>
+                  <TableHead className="font-inter">Type</TableHead>
+                  <TableHead className="font-inter">Status</TableHead>
+                  <TableHead className="font-inter">Date Created</TableHead>
+                  <TableHead className="text-right font-inter">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -218,30 +218,30 @@ export default function Dashboard() {
                     </TableRow>
                   ))
                 ) : posts.map(post => (
-                  <TableRow key={post.id} className="font-body">
+                  <TableRow key={post.id} className="font-inter">
                     <TableCell className="font-medium max-w-xs truncate">{post.title}</TableCell>
-                    <TableCell className="capitalize">{post.type || 'blog'}</TableCell>
+                    <TableCell className="capitalize text-gray-600">{post.type || 'blog'}</TableCell>
                     <TableCell>
                       <Badge variant={post.status === 'published' ? 'default' : 'secondary'} className={post.status === 'published' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}>
                         {post.status}
                       </Badge>
                     </TableCell>
-                    <TableCell>{formatDate(post.created_at)}</TableCell>
+                    <TableCell className="text-gray-600">{formatDate(post.created_at)}</TableCell>
                     <TableCell className="text-right">
-                      <div className="flex justify-end items-center space-x-2">
+                      <div className="flex justify-end items-center space-x-1">
                         <Link to={post.slug ? `/${post.slug}` : `/Post?id=${post.id}`} target="_blank">
-                          <Button variant="ghost" size="sm" className="p-2 h-8 w-8">
+                          <Button variant="ghost" size="sm">
                             <Eye className="w-4 h-4" />
                           </Button>
                         </Link>
                         <Link to={createPageUrl(`PostEditor?id=${post.id}`)}>
-                          <Button variant="ghost" size="sm" className="p-2 h-8 w-8">
+                          <Button variant="ghost" size="sm">
                             <Edit className="w-4 h-4" />
                           </Button>
                         </Link>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button variant="ghost" size="sm" className="p-2 h-8 w-8 text-red-500 hover:text-red-700">
+                            <Button variant="ghost" size="sm" className="text-red-500 hover:text-red-700">
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           </AlertDialogTrigger>

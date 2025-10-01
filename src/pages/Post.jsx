@@ -247,17 +247,16 @@ export default function Post() {
               Back to all articles
             </Link>
           </div>
-          <header className="mb-8 sm:mb-12 text-center">
+          <header className="mb-12 text-center">
             <div className="flex items-center justify-center space-x-3 mb-4">
-              {getTypeIcon(post.type)}
-              <span className="font-body text-sm uppercase tracking-widest text-gray-500">{post.type}</span>
+              <span className="font-inter text-sm font-medium text-primary uppercase tracking-wider">{post.type}</span>
             </div>
-            <h1 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight px-4">{post.title}</h1>
-            <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6 text-gray-500 font-body text-sm sm:text-base">
+            <h1 className="font-lora font-bold text-4xl sm:text-5xl md:text-6xl mb-6 leading-tight">{post.title}</h1>
+            <div className="flex flex-col sm:flex-row items-center justify-center space-y-3 sm:space-y-0 sm:space-x-6 text-gray-500 font-inter text-sm">
               <div className="flex items-center space-x-2"><Calendar className="w-4 h-4" /><span>{formatDate(post.created_at)}</span></div>
               {post.reading_time && <div className="flex items-center space-x-2"><Clock className="w-4 h-4" /><span>{post.reading_time} min read</span></div>}
             </div>
-            {user && <Link to={createPageUrl(`PostEditor?id=${post.id}`)} className="mt-6 inline-flex items-center text-sm font-body text-gray-600 hover:text-black"><Edit className="w-4 h-4 mr-2" />Edit this post</Link>}
+            {user && <Link to={createPageUrl(`PostEditor?id=${post.id}`)} className="mt-6 inline-flex items-center text-sm font-inter text-gray-600 hover:text-primary"><Edit className="w-4 h-4 mr-2" />Edit this post</Link>}
           </header>
 
           {post.excerpt && (
@@ -265,16 +264,11 @@ export default function Post() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.5 }}
-              className="my-8 sm:my-12"
+              className="my-12"
             >
-              <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200/50 shadow-sm hover:shadow-md transition-shadow duration-300">
-                <div className="absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b from-gray-300 to-gray-400 rounded-l-xl opacity-80"></div>
-                <Info className="absolute top-4 right-4 sm:top-5 sm:right-5 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
-                <div 
-                  className="p-4 sm:p-6 lg:p-8 pl-8 sm:pl-10 lg:pl-12 font-lora text-base sm:text-lg text-gray-800 leading-relaxed tracking-wide text-justify hyphens-auto ql-editor"
-                  dangerouslySetInnerHTML={{ __html: post.excerpt }}
-                />
-              </div>
+              <blockquote className="prose prose-lg max-w-prose mx-auto border-l-4 border-primary pl-8 italic text-gray-600">
+                <div className="ql-editor" dangerouslySetInnerHTML={{ __html: post.excerpt }} />
+              </blockquote>
             </motion.div>
           )}
 
@@ -325,8 +319,8 @@ export default function Post() {
             </div>
           )}
           
-          <div className="mb-8 sm:mb-12">
-            <div className="ql-editor prose prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: post.content }} />
+          <div className="prose prose-lg max-w-prose mx-auto mb-12">
+            <div className="ql-editor" dangerouslySetInnerHTML={{ __html: post.content }} />
           </div>
           
           {post.tags && post.tags.length > 0 && (
