@@ -5,16 +5,13 @@ import { createPageUrl } from "@/utils";
 import { Post } from "@/api/supabaseEntities";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, BookOpen, Headphones, Play, Clock, ChevronLeft, ChevronRight } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
 import SEOHead from "@/components/seo/SEOHead";
-import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const [featuredPosts, setFeaturedPosts] = useState([]);
   const [recentPosts, setRecentPosts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const isMobile = useIsMobile(1024); // Using the hook to check for lg breakpoint
 
   useEffect(() => {
     loadPosts();
@@ -50,6 +47,15 @@ export default function Home() {
     }
   };
 
+  const getTypeColor = (type) => {
+    switch (type) {
+      case "review": return "bg-gray-100 text-gray-700";
+      case "podcast": return "bg-gray-100 text-gray-700";
+      case "video": return "bg-gray-100 text-gray-700";
+      default: return "bg-gray-100 text-gray-700";
+    }
+  };
+
   const handlePrevious = () => {
     setCurrentIndex((prevIndex) => 
       prevIndex === 0 ? featuredPosts.length - 1 : prevIndex - 1
@@ -64,8 +70,8 @@ export default function Home() {
 
   // Get the posts to display based on current index and screen size
   const getVisiblePosts = () => {
-    if (!featuredPosts.length) return [];
     const posts = [];
+    const isMobile = window.innerWidth < 1024; // lg breakpoint
     const cardCount = isMobile ? 1 : 3;
     
     for (let i = 0; i < cardCount; i++) {
